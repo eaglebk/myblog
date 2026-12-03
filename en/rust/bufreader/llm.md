@@ -61,40 +61,40 @@ use std::path::Path;
 fn ensure_file() -> io::Result<()> {
     if !Path::new("hello.txt").exists() {
         let mut f = OpenOptions::new().create(true).write(true).open("hello.txt")?;
-        writeln!(f, "Знакомство с BufReader!")?;
+        writeln!(f, "Getting started with BufReader!")?;
     }
     Ok(())
 }
 fn main() -> io::Result<()> {
-    // Проверяем, что файл существует (создаём при необходимости)
+    // Ensure the file exists (create it if needed)
     ensure_file()?;
-    
-    // Открываем файл
+
+    // Open the file
     let file = File::open("hello.txt")?;
-    
-    // Оборачиваем его в BufReader
+
+    // Wrap it in BufReader
     let mut reader = BufReader::new(file);
 
-    // Читаем содержимое в строку
+    // Read contents into a String
     let mut contents = String::new();
     reader.read_to_string(&mut contents)?;
 
-    println!("Содержимое файла: {}", contents);
+    println!("File contents: {}", contents);
 
     Ok(())
 }
 ```
 
-**Разберем подробнее:**
-1. Функция `ensure_file` проверяет наличие файла `hello.txt`. 
-Если его нет — создаём и записываем туда строку "Знакомство с BufReader!".
-2. В `main` открываем файл и оборачиваем его в `BufReader`. 
-Буферизованное чтение делает работу эффективной.
-3. С помощью `read_to_string` считываем всё содержимое в строку.
-4. Результат печатаем в консоль.
-Это самый простой пример: мы просто читаем файл целиком.
-Но ключевая идея уже видна - `BufReader` используется как оболочка
-вокруг файла, которая делает операции ввода-вывода более эффективными.
+**Let's break it down:**
+1. `ensure_file` checks if `hello.txt` exists.
+If not, it creates the file and writes "Getting started with BufReader!".
+2. In `main`, we open the file and wrap it in `BufReader`.
+Buffered reading makes I/O much more efficient.
+3. Using `read_to_string`, we read the entire contents into a `String`.
+4. Finally, we print the result to the console.
+This is the simplest example: reading the whole file at once.
+Still, the core idea is clear — `BufReader` acts as a wrapper
+around a file to make I/O operations faster.
 
 
 #### Step 2
@@ -104,18 +104,16 @@ use std::fs::{File, OpenOptions};
 use std::io::{self, BufReader, BufRead, Write};
 use std::path::Path;
 
-
 fn ensure_file() -> io::Result<()> {
     if !Path::new("app.log").exists() {
         let mut f = OpenOptions::new().create(true).write(true).open("app.log")?;
-        writeln!(f, "[2025-08-27 10:00:01] INFO  — Приложение запущено")?;
-        writeln!(f, "[2025-08-27 10:00:03] WARN  — Соединение нестабильно")?;
-        writeln!(f, "[2025-08-27 10:00:05] ERROR — Ошибка чтения конфигурации")?;
-        writeln!(f, "[2025-08-27 10:00:07] INFO  — Перезапуск сервиса")?;
+        writeln!(f, "[2025-08-27 10:00:01] INFO  — Application started")?;
+        writeln!(f, "[2025-08-27 10:00:03] WARN  — Connection unstable")?;
+        writeln!(f, "[2025-08-27 10:00:05] ERROR — Failed to read config")?;
+        writeln!(f, "[2025-08-27 10:00:07] INFO  — Service restarted")?;
     }
     Ok(())
 }
-
 
 fn main() -> io::Result<()> {
     ensure_file()?;
@@ -135,23 +133,23 @@ fn main() -> io::Result<()> {
         println!(">> {}", line);
     }
 
-    println!("\nВ логе {} строки. Из них {} с ошибками.", line_count, error_count);
+    println!("\nThe log has {} lines. {} of them contain errors.", line_count, error_count);
 
     Ok(())
 }
 ```
 
-**Разберем подробнее что же тут происходит.**
-_Мы читаем лог-файл с помощью `BufReader`:_
-1. Функция `ensure_file` имитирует создание файла с логом приложения. Если файла `app.log` нет — создаём его и записываем несколько строк с метками времени, уровнями логов (`INFO`, `WARN`, `ERROR`) и сообщениями.
-2. В `main` открываем файл и оборачиваем его в `BufReader` чтобы читать эффективно.
-3. С помощью `reader.lines()` проходим построчно в цикле:
-- считаем общее количество строк
-- ищем вхождения слова `"ERROR"` и увеличиваем отдельный счётчик ошибок
-- печатаем строку с префиксом `>>`
-4. После цикла выводим статистику: сколько строк всего и сколько среди них сообщений об ошибках.
-Такой приём реально полезен: BufReader позволяет работать даже с огромными логами построчно,
-без необходимости загружать их целиком в память.
+**Let's see what happens here:**
+_We read a log file using `BufReader`:_
+1. `ensure_file` simulates creating an application log file. If `app.log` does not exist, it creates one with timestamps, log levels (`INFO`, `WARN`, `ERROR`), and messages.
+2. In `main`, we open the file and wrap it in `BufReader` for efficient reading.
+3. Using `reader.lines()`, we iterate line by line:
+- count the total number of lines
+- look for `"ERROR"` and increment a separate error counter
+- print each line with a `>>` prefix
+4. After the loop, we print summary stats: total lines and error count.
+This pattern is super practical: `BufReader` lets you process even huge log files line by line
+without loading the entire file into memory.
 
 
 ## BufRead versus Read
@@ -171,13 +169,13 @@ For instance, the `.lines()` method returns an iterator over newline-delimited s
 use std::fs::{File, OpenOptions};
 use std::io::{self, BufReader, BufRead, Write};
 
-// Создадим файл
+// Create a sample file
 fn ensure_file() -> io::Result<()> {
     if !std::path::Path::new("data.txt").exists() {
         let mut f = OpenOptions::new().create(true).write(true).open("data.txt")?;
-        writeln!(f, "Первая строка")?;
-        writeln!(f, "Вторая строка")?;
-        writeln!(f, "Третья строка")?;
+        writeln!(f, "First line")?;
+        writeln!(f, "Second line")?;
+        writeln!(f, "Third line")?;
     }
     Ok(())
 }
@@ -196,11 +194,11 @@ fn main() -> io::Result<()> {
 }
 ```
 
-**Разберем подробнее:**
-1. BufReader читает файл большими блоками и хранит их в своём буфере.
-2. Трейт BufRead добавляет методы, которые работают не с файловым дескриптором напрямую, а с этим буфером в памяти.
-3. Метод .lines() ищет символ перевода строки \n в буфере и возвращает готовые строки.
-Если бы у нас был только Read, то для поиска конца строки пришлось бы каждый раз вызывать .read() → это означало бы больше системных вызовов и ненужных копирований.
+**Let's break it down:**
+1. `BufReader` reads the file in large chunks and stores them in its internal buffer.
+2. The `BufRead` trait provides methods that work on that in-memory buffer instead of hitting the file descriptor directly.
+3. `.lines()` scans the buffer for `\n` newlines and yields complete lines.
+With only `Read`, finding line endings would require calling `.read()` repeatedly → meaning many more syscalls and extra copies.
 
 
 ### Key Methods of BufRead:
@@ -226,23 +224,22 @@ use std::io::{self, Write, Read};
 use std::path::Path;
 use std::fs::File;
 
-
-/// Создаём файл big.txt, если его ещё нет.
-/// 100_0 строк с текстом и номерами.
+/// Create big.txt if it does not exist yet.
+/// 100_0 lines with text and line numbers.
 fn ensure_file() -> io::Result<()> {
     if Path::new("big.txt").exists() {
         return Ok(());
     }
-    println!("Создается файл big.txt...");
+    println!("Creating big.txt...");
     let mut f = OpenOptions::new().create(true).write(true).open("big.txt")?;
     for i in 0..100_0 {
-        writeln!(f, "Строка номер {i:06} — пример содержимого файла для BufReader")?;
+        writeln!(f, "Line number {i:06} — sample file content for BufReader")?;
     }
-    println!("Файл создан!");
+    println!("File created!");
     Ok(())
 }
 fn main() -> io::Result<()> {
-    ensure_file()?; // создаём файл
+    ensure_file()?; // create file
 
     let start = std::time::Instant::now();
     let mut file = File::open("big.txt")?;
@@ -258,16 +255,16 @@ fn main() -> io::Result<()> {
         }
     }
     let end = std::time::Instant::now();
-    println!("Время выполнения: {:?}", end - start);
+    println!("Elapsed time: {:?}", end - start);
 
     Ok(())
 }
 ```
 
-1. **Небуферизованное чтение по одному символу**
-❌ Очень медленно {{< badge >}} ~123 миллисекунды {{< /badge >}}
-Здесь каждая операция read идёт напрямую к ОС.
-Удобно для понимания, но не для реальной работы.
+1. **Unbuffered byte-by-byte reading**
+❌ Very slow {{< badge >}} ~123 ms {{< /badge >}}
+Every read operation hits the OS directly.
+Good for understanding how it works, not for production code.
 
 
 #### Step 2
@@ -278,22 +275,22 @@ use std::io::{self, Write, BufRead, BufReader};
 use std::path::Path;
 use std::fs::File;
 
-/// Создаём файл big.txt, если его ещё нет.
-/// 100_0 строк с текстом и номерами.
+/// Create big.txt if it does not exist yet.
+/// 100_0 lines with text and line numbers.
 fn ensure_file() -> io::Result<()> {
     if Path::new("big.txt").exists() {
         return Ok(());
     }
-    println!("Создается файл big.txt...");
+    println!("Creating big.txt...");
     let mut f = OpenOptions::new().create(true).write(true).open("big.txt")?;
     for i in 0..100_0 {
-        writeln!(f, "Строка номер {i:06}")?;
+        writeln!(f, "Line number {i:06}")?;
     }
-    println!("Файл создан!");
+    println!("File created!");
     Ok(())
 }
 fn main() -> io::Result<()> {
-    ensure_file()?; // создаём файл
+    ensure_file()?; // create file
     let start = std::time::Instant::now();
     let mut lines_count = 0;
 
@@ -305,15 +302,15 @@ fn main() -> io::Result<()> {
     }
 
     let end = std::time::Instant::now();
-    println!("Время выполнения: {:?}", end - start);
+    println!("Elapsed time: {:?}", end - start);
 
     Ok(())
 }
 ```
 
 2. **BufReader + .lines()**
-⚡ Гораздо быстрее {{< badge >}} ~500µs {{< /badge >}}
-Это стандартный способ, удобный и быстрый.
+⚡ Much faster {{< badge >}} ~500µs {{< /badge >}}
+This is the standard approach — clean and fast.
 
 
 #### Step 3
@@ -324,24 +321,22 @@ use std::io::{self, Write, BufRead, BufReader};
 use std::path::Path;
 use std::fs::File;
 
-
-
-/// Создаём файл big.txt, если его ещё нет.
-/// 100_0 строк с текстом и номерами.
+/// Create big.txt if it does not exist yet.
+/// 100_0 lines with text and line numbers.
 fn ensure_file() -> io::Result<()> {
     if Path::new("big.txt").exists() {
         return Ok(());
     }
-    println!("Создается файл big.txt...");
+    println!("Creating big.txt...");
     let mut f = OpenOptions::new().create(true).write(true).open("big.txt")?;
     for i in 0..100_0 {
-        writeln!(f, "Строка номер {i:06}")?;
+        writeln!(f, "Line number {i:06}")?;
     }
-    println!("Файл создан!");
+    println!("File created!");
     Ok(())
 }
 fn main() -> io::Result<()> {
-    ensure_file()?; // создаём файл
+    ensure_file()?; // create file
 
     let start = std::time::Instant::now();
     let mut lines_count = 0;
@@ -351,20 +346,20 @@ fn main() -> io::Result<()> {
 
     while reader.read_line(&mut line)? > 0 {
         lines_count += 1;
-        line.clear(); // строка очищается, но не выделяется заново
+        line.clear(); // clears the string without reallocating
     }
 
     let end = std::time::Instant::now();
-    println!("Время выполнения: {:?}", end - start);
+    println!("Elapsed time: {:?}", end - start);
 
     Ok(())
 }
 ```
 
-3. *BufReader + переиспользование строки*
-⚡ Ещё быстрее {{< badge >}} ~360µs {{< /badge >}}
-read_line записывает прямо в существующую строку.
-Нет лишних аллокаций памяти, работает эффективнее.
+3. *BufReader + reusing the String buffer*
+⚡ Even faster {{< badge >}} ~360µs {{< /badge >}}
+`read_line` writes directly into the existing string.
+Avoids extra heap allocations for better efficiency.
 
 
 #### Step 4
@@ -375,23 +370,22 @@ use std::io::{self, Write, Read};
 use std::path::Path;
 use std::fs::File;
 
-/// Создаём файл big.txt, если его ещё нет.
-/// 100_0 строк с текстом и номерами.
+/// Create big.txt if it does not exist yet.
+/// 100_0 lines with text and line numbers.
 fn ensure_file() -> io::Result<()> {
     if Path::new("big.txt").exists() {
         return Ok(());
     }
-    println!("Создается файл big.txt...");
+    println!("Creating big.txt...");
     let mut f = OpenOptions::new().create(true).write(true).open("big.txt")?;
     for i in 0..100_0 {
-        writeln!(f, "Строка номер {i:06}")?;
+        writeln!(f, "Line number {i:06}")?;
     }
-    println!("Файл создан!");
+    println!("File created!");
     Ok(())
 }
 fn main() -> io::Result<()> {
-
-    ensure_file()?; // создаём файл
+    ensure_file()?; // create file
     let start = std::time::Instant::now();
 
     let mut lines_count = 0;
@@ -404,17 +398,17 @@ fn main() -> io::Result<()> {
     }
 
     let end = std::time::Instant::now();
-    println!("Время выполнения: {:?}", end - start);
+    println!("Elapsed time: {:?}", end - start);
 
     Ok(())
 }
 ```
 
-*4. Еще один вариант*
+*4. Another option*
 ⚡ {{< badge >}} ~270µs {{< /badge >}}
-Всё содержимое читается за раз, а потом разбивается на строки. 
-Время выполнения у вас может отличаться от представленного здесь.
-Минус: выделяется объём памяти равный размеру файла.
+Reads the entire file at once and splits it into lines.
+Your timings may vary depending on hardware.
+Trade-off: allocates memory equal to the full file size.
 
 
 1. **Unbuffered 1-byte reading (`Read`):**  
