@@ -9,9 +9,50 @@
     <description>Свежие статьи и публикации Eagle blog</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en</language>
-    <lastBuildDate>Thu, 03 Dec 2026 12:45:00 +0300</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 16:00:00 +0300</lastBuildDate>
     
     <atom:link href="https://eagle2000.space/en/rust/index.xml" rel="self" type="application/rss+xml" />
+    
+    
+    
+    
+    <item>
+      <title>Rust Article Roadmap: From Ownership and Traits to Files and Tokio</title>
+      <link>https://eagle2000.space/en/rust/rust-roadmap/</link>
+      <pubDate>Thu, 03 Dec 2026 16:00:00 +0300</pubDate>
+      <guid>https://eagle2000.space/en/rust/rust-roadmap/</guid>
+      
+      <description>Structured map of all Rust guides on EagleBlog: core syntax, ownership and lifetimes, traits, iterators, file I/O, BufReader, SIMD, and crates.</description>
+      
+      <category>rust</category>
+      
+      <category>roadmap</category>
+      
+      <category>ownership</category>
+      
+      <category>traits</category>
+      
+      <category>files</category>
+      
+      <category>iterators</category>
+      
+      
+      
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+      
+    </item>
     
     
     

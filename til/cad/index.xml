@@ -17,6 +17,47 @@
     
     
     <item>
+      <title>Карта статей по Rust: от переменных и Ownership до Tokio и файлов</title>
+      <link>https://eagle2000.space/rust/rust-roadmap/</link>
+      <pubDate>Thu, 03 Dec 2026 16:00:00 +0300</pubDate>
+      <guid>https://eagle2000.space/rust/rust-roadmap/</guid>
+      
+      <description>Пошаговый маршрут по всем статьям о Rust в EagleBlog: синтаксис, владение и лайфтаймы, трейты, работа с файлами, BufReader, асинхронность и крейты.</description>
+      
+      <category>rust</category>
+      
+      <category>roadmap</category>
+      
+      <category>ownership</category>
+      
+      <category>traits</category>
+      
+      <category>async</category>
+      
+      <category>files</category>
+      
+      
+      
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+      
+    </item>
+    
+    
+    
+    
+    <item>
       <title>Режимы открытия файлов, Builder и типы Path / PathBuf в Rust</title>
       <link>https://eagle2000.space/rust/rust-files-tempfile-and-docs/</link>
       <pubDate>Thu, 03 Dec 2026 12:45:00 +0300</pubDate>
