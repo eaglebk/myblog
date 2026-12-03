@@ -5,7 +5,7 @@
 
 
 - **URL раздела:** https://eagle2000.space/en/rust/
-- **Количество статей:** 17
+- **Количество статей:** 18
 - **Язык:** en
 
 ---
@@ -133,7 +133,16 @@
 - **Markdown URL для агентов:** `https://eagle2000.space/en/rust/rust-io-bufread-and-errors/llm.md`
 
 
-### 14. [BufReader in Rust: Accelerating I/O](https://eagle2000.space/en/rust/bufreader/llm.md)
+### 14. [File Modes, Builder Pattern, and Path / PathBuf in Rust](https://eagle2000.space/en/rust/rust-files-tempfile-and-docs/llm.md)
+
+> A practical guide to files and paths in Rust: configuring POSIX flags with File::options(), Path vs PathBuf, and designing ergonomic APIs with impl AsRef<Path>.
+
+- **Дата:** 2026-12-03
+- **Теги:** rust, dev, files, builder-pattern, path, pathbuf
+- **Markdown URL для агентов:** `https://eagle2000.space/en/rust/rust-files-tempfile-and-docs/llm.md`
+
+
+### 15. [BufReader in Rust: Accelerating I/O](https://eagle2000.space/en/rust/bufreader/llm.md)
 
 > Learn how to speed up file reading by minimizing OS system calls, mastering BufRead vs Read, and benchmarking line-by-line streaming.
 
@@ -142,7 +151,7 @@
 - **Markdown URL для агентов:** `https://eagle2000.space/en/rust/bufreader/llm.md`
 
 
-### 15. [Rake of the Day: the server returned 202 Accepted... after 9 seconds, and the client timed out](https://eagle2000.space/en/rust/http-202-async-email-timeout/llm.md)
+### 16. [Rake of the Day: the server returned 202 Accepted... after 9 seconds, and the client timed out](https://eagle2000.space/en/rust/http-202-async-email-timeout/llm.md)
 
 > Why an async email endpoint makes a mobile app crash with TimeoutException, and how to offload SMTP properly with tokio::spawn.
 
@@ -151,7 +160,7 @@
 - **Markdown URL для агентов:** `https://eagle2000.space/en/rust/http-202-async-email-timeout/llm.md`
 
 
-### 16. [Speeding Up the Speedable: SIMD and What GTA Has to Do With It](https://eagle2000.space/en/rust/rust-simd-and-gta/llm.md)
+### 17. [Speeding Up the Speedable: SIMD and What GTA Has to Do With It](https://eagle2000.space/en/rust/rust-simd-and-gta/llm.md)
 
 > How SIMD works under the hood, why a JSON parsing bug stalled GTA Online for 5-10 minutes, how simdjson hits gigabytes per second, and four ways to use SIMD in Rust.
 
@@ -160,7 +169,7 @@
 - **Markdown URL для агентов:** `https://eagle2000.space/en/rust/rust-simd-and-gta/llm.md`
 
 
-### 17. [Crate of the Day: Strum - iterating and converting Rust Enum](https://eagle2000.space/en/rust/crate-of-the-day-strum/llm.md)
+### 18. [Crate of the Day: Strum - iterating and converting Rust Enum](https://eagle2000.space/en/rust/crate-of-the-day-strum/llm.md)
 
 > Exploring the popular Strum crate: how to iterate over enum variants, convert enums to strings and back, using a real-world example from esp-generate.
 

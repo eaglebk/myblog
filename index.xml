@@ -9,9 +9,48 @@
     <description>Свежие статьи и публикации Eagle blog</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>ru</language>
-    <lastBuildDate>Wed, 25 Nov 2026 21:13:00 +0300</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 12:45:00 +0300</lastBuildDate>
     
     <atom:link href="https://eagle2000.space/index.xml" rel="self" type="application/rss+xml" />
+    
+    
+    
+    
+    <item>
+      <title>Режимы открытия файлов, Builder и типы Path / PathBuf в Rust</title>
+      <link>https://eagle2000.space/rust/rust-files-tempfile-and-docs/</link>
+      <pubDate>Thu, 03 Dec 2026 12:45:00 +0300</pubDate>
+      <guid>https://eagle2000.space/rust/rust-files-tempfile-and-docs/</guid>
+      
+      <description>Практическое руководство по работе с файлами и путями в Rust: настройка флагов через File::options(), трансляция в POSIX, разница Path vs PathBuf и удобные API с impl AsRef.</description>
+      
+      <category>rust</category>
+      
+      <category>dev</category>
+      
+      <category>files</category>
+      
+      <category>builder-pattern</category>
+      
+      <category>path</category>
+      
+      <category>pathbuf</category>
+      
+      
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+      
+      <media:content url="https://eagle2000.space/rust/rust-files-tempfile-and-docs/featured.png" medium="image"/>
+      
+    </item>
     
     
     

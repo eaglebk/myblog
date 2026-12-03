@@ -5,7 +5,7 @@
 
 
 - **URL раздела:** https://eagle2000.space/rust/
-- **Количество статей:** 49
+- **Количество статей:** 50
 - **Язык:** ru
 
 ---
@@ -358,7 +358,16 @@
 - **Markdown URL для агентов:** `https://eagle2000.space/rust/rust-io-bufread-and-errors/llm.md`
 
 
-### 39. [Arc в Rust: потокобезопасное разделённое владение](https://eagle2000.space/rust/rust-arc/llm.md)
+### 39. [Режимы открытия файлов, Builder и типы Path / PathBuf в Rust](https://eagle2000.space/rust/rust-files-tempfile-and-docs/llm.md)
+
+> Практическое руководство по работе с файлами и путями в Rust: настройка флагов через File::options(), трансляция в POSIX, разница Path vs PathBuf и удобные API с impl AsRef<Path>.
+
+- **Дата:** 2026-12-03
+- **Теги:** rust, dev, files, builder-pattern, path, pathbuf
+- **Markdown URL для агентов:** `https://eagle2000.space/rust/rust-files-tempfile-and-docs/llm.md`
+
+
+### 40. [Arc в Rust: потокобезопасное разделённое владение](https://eagle2000.space/rust/rust-arc/llm.md)
 
 > Узнайте, как использовать Arc в Rust для безопасного разделения данных между потоками. Примеры с Arc, Rc, Mutex и практические советы.
 
@@ -367,7 +376,7 @@
 - **Markdown URL для агентов:** `https://eagle2000.space/rust/rust-arc/llm.md`
 
 
-### 40. [Ввод данных от пользователя в Rust: как использовать stdin](https://eagle2000.space/rust/rust-stdio/llm.md)
+### 41. [Ввод данных от пользователя в Rust: как использовать stdin](https://eagle2000.space/rust/rust-stdio/llm.md)
 
 > Как считывать строки через std::io::stdin().read_line, обрабатывать Result<usize>, удалять перенос строки и делать надёжные CLI-утилиты.
 
@@ -376,7 +385,7 @@
 - **Markdown URL для агентов:** `https://eagle2000.space/rust/rust-stdio/llm.md`
 
 
-### 41. [Поиск данных в файле - Cli хелпер для мастера с помощью Rust](https://eagle2000.space/rust/rust-cli-sh/llm.md)
+### 42. [Поиск данных в файле - Cli хелпер для мастера с помощью Rust](https://eagle2000.space/rust/rust-cli-sh/llm.md)
 
 > Пишу утилиту командной строки для поиска устройств в конфигах: чтение аргументов, построчный парсинг блоков текста и фильтрация вывода.
 
@@ -385,7 +394,7 @@
 - **Markdown URL для агентов:** `https://eagle2000.space/rust/rust-cli-sh/llm.md`
 
 
-### 42. [BufReader в Rust: ускоряем ввод-вывод](https://eagle2000.space/rust/bufreader/llm.md)
+### 43. [BufReader в Rust: ускоряем ввод-вывод](https://eagle2000.space/rust/bufreader/llm.md)
 
 > Показываю, как снизить число системных вызовов при чтении файлов, использовать BufRead и Read, а также ускорить построчный парсинг.
 
@@ -394,7 +403,7 @@
 - **Markdown URL для агентов:** `https://eagle2000.space/rust/bufreader/llm.md`
 
 
-### 43. [Как работает Vec в Rust: устройство, методы, оптимизация](https://eagle2000.space/rust/rust-vec/llm.md)
+### 44. [Как работает Vec в Rust: устройство, методы, оптимизация](https://eagle2000.space/rust/rust-vec/llm.md)
 
 > Космическая история капитана и робота RUST-Y о динамических массивах: разбор работы с памятью, защита от паники и избежание лишних аллокаций.
 
@@ -403,7 +412,7 @@
 - **Markdown URL для агентов:** `https://eagle2000.space/rust/rust-vec/llm.md`
 
 
-### 44. [Rust async и Tokio: В ожидании будущего](https://eagle2000.space/rust/future-async/llm.md)
+### 45. [Rust async и Tokio: В ожидании будущего](https://eagle2000.space/rust/future-async/llm.md)
 
 > Наглядное объяснение асинхронности, отличий от параллелизма и практики Tokio: spawn, spawn_blocking, join! и кооперативная многозадачность.
 
@@ -412,7 +421,7 @@
 - **Markdown URL для агентов:** `https://eagle2000.space/rust/future-async/llm.md`
 
 
-### 45. [ESP32 + Rust: Быстрый старт с нуля (помигаем светодиодом)](https://eagle2000.space/rust/esp32-rust-blink/llm.md)
+### 46. [ESP32 + Rust: Быстрый старт с нуля (помигаем светодиодом)](https://eagle2000.space/rust/esp32-rust-blink/llm.md)
 
 > Практическое руководство по первому запуску Rust на ESP32: настройка тулчейна (нативно и через Docker), генерация проекта и прошивка через espflash.
 
@@ -421,7 +430,7 @@
 - **Markdown URL для агентов:** `https://eagle2000.space/rust/esp32-rust-blink/llm.md`
 
 
-### 46. [Грабли дня: сервер ответил 202 Accepted... через 9 секунд, и клиент упал по таймауту](https://eagle2000.space/rust/http-202-async-email-timeout/llm.md)
+### 47. [Грабли дня: сервер ответил 202 Accepted... через 9 секунд, и клиент упал по таймауту](https://eagle2000.space/rust/http-202-async-email-timeout/llm.md)
 
 > Почему асинхронный эндпоинт отправки письма заставляет мобильное приложение падать с TimeoutException, и как правильно выносить отправку по SMTP в фоновую задачу через tokio::spawn.
 
@@ -430,7 +439,7 @@
 - **Markdown URL для агентов:** `https://eagle2000.space/rust/http-202-async-email-timeout/llm.md`
 
 
-### 47. [Ускоряем ускоряемое: SIMD и при чём тут GTA](https://eagle2000.space/rust/rust-simd-and-gta/llm.md)
+### 48. [Ускоряем ускоряемое: SIMD и при чём тут GTA](https://eagle2000.space/rust/rust-simd-and-gta/llm.md)
 
 > Разбираюсь, как работает SIMD, почему одна ошибка в парсере JSON замедлила GTA Online на 5–10 минут, как устроен simdjson и какие способы векторизации есть в Rust.
 
@@ -439,7 +448,7 @@
 - **Markdown URL для агентов:** `https://eagle2000.space/rust/rust-simd-and-gta/llm.md`
 
 
-### 48. [Крейт дня: Strum — перебор и конвертация enum в Rust](https://eagle2000.space/rust/crate-of-the-day-strum/llm.md)
+### 49. [Крейт дня: Strum — перебор и конвертация enum в Rust](https://eagle2000.space/rust/crate-of-the-day-strum/llm.md)
 
 > Разбираем популярный крейт strum: как итерироваться по вариантам enum, конвертировать enum в строки и обратно на реальном примере из инструмента esp-generate.
 
@@ -448,7 +457,7 @@
 - **Markdown URL для агентов:** `https://eagle2000.space/rust/crate-of-the-day-strum/llm.md`
 
 
-### 49. [Крейт дня: Rayon - параллельные вычисления в одну строку](https://eagle2000.space/rust/crate-of-the-day-rayon/llm.md)
+### 50. [Крейт дня: Rayon - параллельные вычисления в одну строку](https://eagle2000.space/rust/crate-of-the-day-rayon/llm.md)
 
 > Показываю, как замена .iter() на .par_iter() ускоряет обработку данных на всех ядрах CPU благодаря балансировке нагрузки Work-Stealing.
 

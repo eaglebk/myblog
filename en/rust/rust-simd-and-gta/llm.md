@@ -14,6 +14,8 @@ How a single CPU instruction can crunch an entire batch of data at once, and why
 
 In this post I will walk through the basics of vector processing (SIMD), look at real-world examples like `simdjson`, and cover the ways you can work with SIMD in Rust. Fair warning: there is a bit of theory here, but it sets up the practical part nicely.
 
+> 📦 **Companion Code Repository:** Runnable examples covering auto-vectorization, `std::arch`, `wide`, `pulp`, `std::simd`, and a benchmark are open-sourced on GitHub: [github.com/eaglebk/rust-simd-examples](https://github.com/eaglebk/rust-simd-examples).
+
 ---
 
 ## What GTA Online Has to Do With It
@@ -97,7 +99,7 @@ Not every loop can be vectorized, though:
 - **Small datasets.** SIMD shines on hundreds of thousands or millions of elements. On tiny slices, setup overhead can wipe out any gain.
 - **Memory bottlenecks.** If the program spends most of its time waiting on RAM, faster arithmetic will barely move the needle.
 
-Always verify SIMD changes with benchmarks. Today, vector instructions are everywhere: image and audio processing, digital signal processing (DSP), matrix math, cryptography, and runtimes like Node.js and Bun (see the [simdjson real-world usage list](https://github.com/simdjson/simdjson#real-world-usage)).
+Always verify SIMD changes with benchmarks (for example with `criterion`, which I covered in [Crate of the Day: Criterion](/en/rust/crate-of-the-day-criterion/), and in the [examples repository](https://github.com/eaglebk/rust-simd-examples)). Today, vector instructions are everywhere: image and audio processing, digital signal processing (DSP), matrix math, cryptography, and runtimes like Node.js and Bun (see the [simdjson real-world usage list](https://github.com/simdjson/simdjson#real-world-usage)).
 
 ---
 
