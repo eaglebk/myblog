@@ -14,12 +14,12 @@
 
 Если вы переходите на Rust с Python, Go или Kotlin, начните отсюда: переменные, циклы, структуры и типы.
 
-- [Введение в Rust: базовый синтаксис](../1711654095257-rust-basic/)
+- [Введение в Rust: базовый синтаксис](../start-rust/)
 - [Переменные, объявление и `mut`](../rust-var/) и [иммутабельность по умолчанию](../rust-var-mut/)
 - [Затенение переменных (Shadowing)](../rust-shadowing/) и [области видимости](../rust-scope/)
 - [Константы `const` и `static`](../rust-const/)
 - [Кортежи (Tuples)](../rust-tuples/), [перечисления (Enums)](../rust-enums/) и [структуры](../rust-struct/)
-- [Условные конструкции](../rust-conditionals/), [циклы `loop`, `while`, `for`](../rust-loops/), [основы `match`](../1710576801381-rust-basic-match/) и [`let-else`](../rust-flow-control/)
+- [Условные конструкции](../rust-conditionals/), [циклы `loop`, `while`, `for`](../rust-loops/), [основы `match`](../match/) и [`let-else`](../rust-flow-control/)
 - [Система типов](../rust-type-system/), [псевдонимы типов (`type alias`)](../rust-type-alias/) и [представление типов в памяти (Type Layout)](../rust-type-layout/)
 
 ## 2. Владение, память и времена жизни
@@ -50,16 +50,16 @@
 
 - [Обработка ошибок: паника, `Option`, `Result`](../rust-errors-handling/) и [диагностика `rustc --explain`](../rust-err/)
 - [Режимы открытия файлов (`File::options()`), дескрипторы и `Path` / `PathBuf`](../rust-files-tempfile-and-docs/)
-- [Буферизованный ввод-вывод: `BufReader`](../rust-bufreader/) и [быстрый ввод-вывод, `BufRead` и ошибки](../rust-io-bufread-and-errors/)
+- [Буферизованный ввод-вывод: `BufReader`](../bufreader/) и [быстрый ввод-вывод, `BufRead` и ошибки](../rust-io-bufread-and-errors/)
 - [Чтение ввода с `stdin`](../rust-stdio/) и [форматирование в `println!`](../rust-str-interpolation/)
 - [Директивы и атрибуты компилятора](../rust-directives/)
 
 ## 5. Асинхронность, производительность и практика
 
-- [Rust async и Tokio: как устроены `Future`](../rust-future/)
+- [Rust async и Tokio: как устроены `Future`](../future-async/)
 - [Грабли дня: `202 Accepted` и таймаут клиента на 9 секунде](../http-202-async-email-timeout/)
 - [SIMD на практике и при чём тут GTA](../rust-simd-and-gta/)
 - Крейты дня: [Rayon (параллелизм в одну строку)](../crate-of-the-day-rayon/) и [Strum (перебор и конвертация `enum`)](../crate-of-the-day-strum/)
 - Железо и утилиты: [мигаем светодиодом на ESP32](../esp32-rust-blink/) и [CLI-поиск по файлам на Rust](../rust-cli-sh/)
-- [Подборка внешних книг и ресурсов по Rust](../1711655832398-links/)
+- [Подборка внешних книг и ресурсов по Rust](../links/)
 

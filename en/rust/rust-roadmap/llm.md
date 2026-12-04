@@ -34,9 +34,9 @@ Once the Rust posts here passed a couple dozen entries, reading them in reverse 
 ## 4. Files, I/O, and Performance
 
 - [File Modes, `File::options()`, and `Path` / `PathBuf` in Rust](../rust-files-tempfile-and-docs/)
-- [BufReader in Rust: Speeding Up File I/O](../rust-bufreader/)
+- [BufReader in Rust: Speeding Up File I/O](../bufreader/)
 - [Fast I/O in Rust: Buffering, Tests, and Error Handling](../rust-io-bufread-and-errors/)
 - [SIMD in Practice (and What GTA Has to Do with It)](../rust-simd-and-gta/)
 - [Production Pitfall: `202 Accepted` and a 9-Second Client Timeout](../http-202-async-email-timeout/)
-- Crates of the Day: [Rayon (Data Parallelism in One Line)](../crate-of-the-day-rayon/) and [Strum (Enum Iteration and Conversion)](../crate-of-the-day-strum/)
+- Crate of the Day: [Strum (Enum Iteration and Conversion)](../crate-of-the-day-strum/)
 
