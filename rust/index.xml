@@ -9,9 +9,46 @@
     <description>Свежие статьи и публикации Eagle blog</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>ru</language>
-    <lastBuildDate>Thu, 03 Dec 2026 16:00:00 +0300</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 09:00:00 +0300</lastBuildDate>
     
     <atom:link href="https://eagle2000.space/rust/index.xml" rel="self" type="application/rss+xml" />
+    
+    
+    
+    
+    <item>
+      <title>Грабли дня: два CryptoProvider в rustls и паника на ровном месте</title>
+      <link>https://eagle2000.space/rust/rustls-crypto-provider-conflict/</link>
+      <pubDate>Sat, 05 Dec 2026 09:00:00 +0300</pubDate>
+      <guid>https://eagle2000.space/rust/rustls-crypto-provider-conflict/</guid>
+      
+      <description>Почему сервер на Rust может спокойно стартовать, а потом упасть на первом же TLS-соединении, и как одной строкой в main() выбрать криптобэкенд для rustls.</description>
+      
+      <category>rust</category>
+      
+      <category>dev</category>
+      
+      <category>tls</category>
+      
+      <category>cargo</category>
+      
+      <category>debugging</category>
+      
+      
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+      
+      <media:content url="https://eagle2000.space/rust/rustls-crypto-provider-conflict/featured.png" medium="image"/>
+      
+    </item>
     
     
     

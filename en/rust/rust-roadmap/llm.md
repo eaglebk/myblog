@@ -38,5 +38,6 @@ Once the Rust posts here passed a couple dozen entries, reading them in reverse 
 - [Fast I/O in Rust: Buffering, Tests, and Error Handling](../rust-io-bufread-and-errors/)
 - [SIMD in Practice (and What GTA Has to Do with It)](../rust-simd-and-gta/)
 - [Production Pitfall: `202 Accepted` and a 9-Second Client Timeout](../http-202-async-email-timeout/)
+- [Production Pitfall: Two `CryptoProvider`s in `rustls` and a Runtime Panic](../rustls-crypto-provider-conflict/)
 - Crate of the Day: [Strum (Enum Iteration and Conversion)](../crate-of-the-day-strum/)
 

@@ -5,7 +5,7 @@
 
 
 - **URL раздела:** https://eagle2000.space/rust/
-- **Количество статей:** 51
+- **Количество статей:** 52
 - **Язык:** ru
 
 ---
@@ -430,7 +430,16 @@
 - **Markdown URL для агентов:** `https://eagle2000.space/rust/esp32-rust-blink/llm.md`
 
 
-### 47. [Карта статей по Rust: от переменных и Ownership до Tokio и файлов](https://eagle2000.space/rust/rust-roadmap/llm.md)
+### 47. [Грабли дня: два CryptoProvider в rustls и паника на ровном месте](https://eagle2000.space/rust/rustls-crypto-provider-conflict/llm.md)
+
+> Почему сервер на Rust может спокойно стартовать, а потом упасть на первом же TLS-соединении, и как одной строкой в main() выбрать криптобэкенд для rustls.
+
+- **Дата:** 2026-12-05
+- **Теги:** rust, dev, tls, cargo, debugging
+- **Markdown URL для агентов:** `https://eagle2000.space/rust/rustls-crypto-provider-conflict/llm.md`
+
+
+### 48. [Карта статей по Rust: от переменных и Ownership до Tokio и файлов](https://eagle2000.space/rust/rust-roadmap/llm.md)
 
 > Пошаговый маршрут по всем статьям о Rust в EagleBlog: синтаксис, владение и лайфтаймы, трейты, работа с файлами, BufReader, асинхронность и крейты.
 
@@ -439,7 +448,7 @@
 - **Markdown URL для агентов:** `https://eagle2000.space/rust/rust-roadmap/llm.md`
 
 
-### 48. [Грабли дня: сервер ответил 202 Accepted... через 9 секунд, и клиент упал по таймауту](https://eagle2000.space/rust/http-202-async-email-timeout/llm.md)
+### 49. [Грабли дня: сервер ответил 202 Accepted... через 9 секунд, и клиент упал по таймауту](https://eagle2000.space/rust/http-202-async-email-timeout/llm.md)
 
 > Почему асинхронный эндпоинт отправки письма заставляет мобильное приложение падать с TimeoutException, и как правильно выносить отправку по SMTP в фоновую задачу через tokio::spawn.
 
@@ -448,7 +457,7 @@
 - **Markdown URL для агентов:** `https://eagle2000.space/rust/http-202-async-email-timeout/llm.md`
 
 
-### 49. [Ускоряем ускоряемое: SIMD и при чём тут GTA](https://eagle2000.space/rust/rust-simd-and-gta/llm.md)
+### 50. [Ускоряем ускоряемое: SIMD и при чём тут GTA](https://eagle2000.space/rust/rust-simd-and-gta/llm.md)
 
 > Разбираюсь, как работает SIMD, почему одна ошибка в парсере JSON замедлила GTA Online на 5–10 минут, как устроен simdjson и какие способы векторизации есть в Rust.
 
@@ -457,7 +466,7 @@
 - **Markdown URL для агентов:** `https://eagle2000.space/rust/rust-simd-and-gta/llm.md`
 
 
-### 50. [Крейт дня: Strum — перебор и конвертация enum в Rust](https://eagle2000.space/rust/crate-of-the-day-strum/llm.md)
+### 51. [Крейт дня: Strum — перебор и конвертация enum в Rust](https://eagle2000.space/rust/crate-of-the-day-strum/llm.md)
 
 > Разбираем популярный крейт strum: как итерироваться по вариантам enum, конвертировать enum в строки и обратно на реальном примере из инструмента esp-generate.
 
@@ -466,7 +475,7 @@
 - **Markdown URL для агентов:** `https://eagle2000.space/rust/crate-of-the-day-strum/llm.md`
 
 
-### 51. [Крейт дня: Rayon - параллельные вычисления в одну строку](https://eagle2000.space/rust/crate-of-the-day-rayon/llm.md)
+### 52. [Крейт дня: Rayon - параллельные вычисления в одну строку](https://eagle2000.space/rust/crate-of-the-day-rayon/llm.md)
 
 > Показываю, как замена .iter() на .par_iter() ускоряет обработку данных на всех ядрах CPU благодаря балансировке нагрузки Work-Stealing.
 

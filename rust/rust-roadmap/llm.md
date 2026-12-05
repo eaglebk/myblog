@@ -58,6 +58,7 @@
 
 - [Rust async и Tokio: как устроены `Future`](../future-async/)
 - [Грабли дня: `202 Accepted` и таймаут клиента на 9 секунде](../http-202-async-email-timeout/)
+- [Грабли дня: два `CryptoProvider` в `rustls` и паника на первом TLS](../rustls-crypto-provider-conflict/)
 - [SIMD на практике и при чём тут GTA](../rust-simd-and-gta/)
 - Крейты дня: [Rayon (параллелизм в одну строку)](../crate-of-the-day-rayon/) и [Strum (перебор и конвертация `enum`)](../crate-of-the-day-strum/)
 - Железо и утилиты: [мигаем светодиодом на ESP32](../esp32-rust-blink/) и [CLI-поиск по файлам на Rust](../rust-cli-sh/)

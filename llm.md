@@ -12,7 +12,7 @@
 ### 🔹 [Rust](https://eagle2000.space/rust/llm.md)
 > Мой путь в изучении языка Rust: от первых экспериментов и базового синтаксиса до асинхронности Tokio и разработки на микроконтроллерах ESP32.
 
-- **Статей:** 51
+- **Статей:** 52
 - **Каталог раздела для LLM:** `https://eagle2000.space/rust/llm.md`
 
 ### 🔹 [О фотографии](https://eagle2000.space/photography/llm.md)
@@ -56,6 +56,7 @@
 
 ## 🚀 Последние публикации:
 
+- [Грабли дня: два CryptoProvider в rustls и паника на ровном месте](https://eagle2000.space/rust/rustls-crypto-provider-conflict/llm.md) (2026-12-05) — *rust*
 - [Карта статей по Rust: от переменных и Ownership до Tokio и файлов](https://eagle2000.space/rust/rust-roadmap/llm.md) (2026-12-03) — *rust*
 - [Режимы открытия файлов, Builder и типы Path / PathBuf в Rust](https://eagle2000.space/rust/rust-files-tempfile-and-docs/llm.md) (2026-12-03) — *rust*
 - [Грабли дня: сервер ответил 202 Accepted... через 9 секунд, и клиент упал по таймауту](https://eagle2000.space/rust/http-202-async-email-timeout/llm.md) (2026-11-25) — *rust*
@@ -80,5 +81,4 @@
 - [Трейты в Rust: от первых шагов до понятного мономорфного кода](https://eagle2000.space/rust/rust-traits/llm.md) (2026-08-07) — *rust*
 - [Операторы let-else и пропагации ошибок в Rust](https://eagle2000.space/rust/rust-flow-control/llm.md) (2026-08-02) — *rust*
 - [Обработка ошибок в Rust: паника, Option, Result и как с ними дружить](https://eagle2000.space/rust/rust-errors-handling/llm.md) (2026-08-02) — *rust*
-- [Система типов в Rust: почему компилятор — ваш лучший друг](https://eagle2000.space/rust/rust-type-system/llm.md) (2026-08-01) — *rust*
 
