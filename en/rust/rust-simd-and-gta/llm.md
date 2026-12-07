@@ -8,9 +8,11 @@
 - **Tags:** rust, simd, performance, optimization
 
 ---
-{{< lead >}}
+
+
+
 How a single CPU instruction can crunch an entire batch of data at once, and why the infamous GTA Online loading bug is a great reminder of what bad parsing costs.
-{{< /lead >}}
+
 
 In this post I will walk through the basics of vector processing (SIMD), look at real-world examples like `simdjson`, and cover the ways you can work with SIMD in Rust. Fair warning: there is a bit of theory here, but it sets up the practical part nicely.
 
@@ -284,36 +286,81 @@ That wraps up the theory. In the next post we will move to practice: pick a real
 
 **1. How do SIMD and multithreading work together?**
 
-- [ ] They are mutually exclusive: you cannot spawn multiple threads when using SIMD
-- [ ] Multithreading spreads work across CPU cores, while SIMD speeds up uniform operations inside a single core
-- [ ] SIMD automatically spawns background OS threads for each loop iteration
-- [ ] Multithreading only works for f32, while SIMD is strictly for strings
+- **A)** They are mutually exclusive: you cannot spawn multiple threads when using SIMD
+- **B)** Multithreading spreads work across CPU cores, while SIMD speeds up uniform operations inside a single core
+- **C)** SIMD automatically spawns background OS threads for each loop iteration
+- **D)** Multithreading only works for f32, while SIMD is strictly for strings
+
+<details>
+<summary>Show answer</summary>
+
+**B)** Multithreading spreads work across CPU cores, while SIMD speeds up uniform operations inside a single core
+
+SIMD and multithreading complement each other: threads keep multiple CPU cores busy, while SIMD lets each core process multiple data elements in one instruction.
+
+</details>
 
 **2. What does the acronym SIMD stand for?**
 
-- [ ] Single Input, Multiple Devices
-- [ ] Single Instruction, Multiple Data
-- [ ] Simple Integer, Memory Direct
-- [ ] Sequential Instruction, Multi-threaded Dispatch
+- **A)** Single Input, Multiple Devices
+- **B)** Single Instruction, Multiple Data
+- **C)** Simple Integer, Memory Direct
+- **D)** Sequential Instruction, Multi-threaded Dispatch
+
+<details>
+<summary>Show answer</summary>
+
+**B)** Single Instruction, Multiple Data
+
+SIMD stands for Single Instruction, Multiple Data: one machine instruction operates on a whole vector of data elements at once.
+
+</details>
 
 **3. How many 32-bit f32 values fit into a single 256-bit vector register (such as AVX2)?**
 
-- [ ] 4 values
-- [ ] 8 values
-- [ ] 16 values
-- [ ] 32 values
+- **A)** 4 values
+- **B)** 8 values
+- **C)** 16 values
+- **D)** 32 values
+
+<details>
+<summary>Show answer</summary>
+
+**B)** 8 values
+
+256 bits / 32 bits = 8 f32 values. A 128-bit register holds 4 f32 values, and a 512-bit register holds 16.
+
+</details>
 
 **4. When is compiler auto-vectorization most likely to fail or bring no speedup?**
 
-- [ ] When adding two large independent arrays of numbers
-- [ ] When applying the same check to every byte in a slice
-- [ ] When the next loop iteration depends on the previous one or the dataset is tiny
-- [ ] When compiling with release optimizations enabled
+- **A)** When adding two large independent arrays of numbers
+- **B)** When applying the same check to every byte in a slice
+- **C)** When the next loop iteration depends on the previous one or the dataset is tiny
+- **D)** When compiling with release optimizations enabled
+
+<details>
+<summary>Show answer</summary>
+
+**C)** When the next loop iteration depends on the previous one or the dataset is tiny
+
+Loop-carried dependencies prevent the compiler from safely merging iterations into a single vector instruction. On tiny arrays, setup overhead can outweigh the gains.
+
+</details>
 
 **5. Which Rust standard library module gives direct access to platform-specific SIMD intrinsics (SSE, AVX2, NEON)?**
 
-- [ ] std::simd
-- [ ] std::arch
-- [ ] std::thread
-- [ ] std::mem
+- **A)** std::simd
+- **B)** std::arch
+- **C)** std::thread
+- **D)** std::mem
+
+<details>
+<summary>Show answer</summary>
+
+**B)** std::arch
+
+Direct hardware intrinsics on stable Rust live in std::arch, whereas portable std::simd is currently an experimental nightly-only API.
+
+</details>
 

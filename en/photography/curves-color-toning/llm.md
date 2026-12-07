@@ -8,6 +8,8 @@
 - **Tags:** photography, tips, technique
 
 ---
+
+
 Have you ever noticed a distracting, unwanted color tint creep into your photos during editing? Most often, it's an **unwanted red color cast** that ruins skin tones or makes landscapes look unnatural.
 
 How do we fix this? Simply dragging the white balance temperature slider can mess up all other colors in the image. This is where the most powerful toning tool comes to the rescue: **Curves**.

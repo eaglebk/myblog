@@ -8,6 +8,8 @@
 - **Tags:** mobile, flutter, kotlin, ios
 
 ---
+
+
 В этом выпуске собрал разбор ключевых новостей мобильной разработки: крупный релиз Flutter 3.47 и Dart 3.13, пятилетие Jetpack Compose, единый набор правил безопасности Semgrep, гайдлайны Apple по промо в App Store и простой opensource видеоредактор.
 
 ## Релизы и анонсы: Flutter 3.47 & Dart 3.13

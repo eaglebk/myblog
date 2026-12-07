@@ -7,7 +7,9 @@
 
 - **Tags:** rust, dev, traits, generics, advanced
 
----## Introduction
+---
+
+## Introduction
 
 In previous articles [rust-traits](../rust-traits/) and [rust-dyn-traits](../rust-dyn-traits/), I covered traits as Rust's foundational mechanism for defining shared interfaces and polymorphism.
 
@@ -344,50 +346,122 @@ Test your understanding of advanced Rust traits with this quick quiz:
 
 **1. What does the supertrait syntax `trait Loggable: Display` mean?**
 
-- [ ] Any type implementing `Loggable` must also implement the `Display` trait
-- [ ] `Loggable` inherits fields and layout from a struct named `Display`
-- [ ] `Display` is automatically implemented for all types implementing `Loggable`
+- **A)** Any type implementing `Loggable` must also implement the `Display` trait
+- **B)** `Loggable` inherits fields and layout from a struct named `Display`
+- **C)** `Display` is automatically implemented for all types implementing `Loggable`
+
+<details>
+<summary>Show answer</summary>
+
+**A)** Any type implementing `Loggable` must also implement the `Display` trait
+
+The syntax `trait Loggable: Display` specifies a supertrait bound: a type can implement `Loggable` only if it already implements `Display`.
+
+</details>
 
 **2. What is the Orphan Rule in Rust?**
 
-- [ ] A trait cannot be implemented for a struct if it has no fields
-- [ ] You can implement a trait for a type only if either the trait or the target type is declared locally in your crate
-- [ ] Local traits cannot be implemented for primitive types like i32
-- [ ] Generic type parameters are prohibited in trait method declarations
+- **A)** A trait cannot be implemented for a struct if it has no fields
+- **B)** You can implement a trait for a type only if either the trait or the target type is declared locally in your crate
+- **C)** Local traits cannot be implemented for primitive types like i32
+- **D)** Generic type parameters are prohibited in trait method declarations
+
+<details>
+<summary>Show answer</summary>
+
+**B)** You can implement a trait for a type only if either the trait or the target type is declared locally in your crate
+
+The Orphan Rule guarantees program coherence by preventing foreign traits from being implemented for foreign types.
+
+</details>
 
 **3. How can you bypass the Orphan Rule when implementing a foreign trait (e.g. `Display`) for a foreign type (e.g. `Vec<String>`)?**
 
-- [ ] Use the Newtype pattern by wrapping `Vec<String>` in a local tuple struct `struct Wrapper(Vec<String>)`
-- [ ] Add the attribute `#[allow(orphan_rules)]` above the implementation
-- [ ] Use a `macro_rules!` macro to force code generation
+- **A)** Use the Newtype pattern by wrapping `Vec<String>` in a local tuple struct `struct Wrapper(Vec<String>)`
+- **B)** Add the attribute `#[allow(orphan_rules)]` above the implementation
+- **C)** Use a `macro_rules!` macro to force code generation
+
+<details>
+<summary>Show answer</summary>
+
+**A)** Use the Newtype pattern by wrapping `Vec<String>` in a local tuple struct `struct Wrapper(Vec<String>)`
+
+The Newtype pattern wraps a foreign type in a single-element local tuple struct `struct Wrapper(T)`, making it a local type of your crate.
+
+</details>
 
 **4. What is the key advantage of Associated Types (`type Item;`) over Generic Traits (`trait Trait<T>`)?**
 
-- [ ] They fix a single associated type per implementation, removing generic parameter clutter from function signatures
-- [ ] They disable compiler type checking
-- [ ] They force memory allocation to happen strictly on the stack
+- **A)** They fix a single associated type per implementation, removing generic parameter clutter from function signatures
+- **B)** They disable compiler type checking
+- **C)** They force memory allocation to happen strictly on the stack
+
+<details>
+<summary>Show answer</summary>
+
+**A)** They fix a single associated type per implementation, removing generic parameter clutter from function signatures
+
+An associated type `type Item;` is specified once inside the `impl` block, eliminating repeated generic type parameters across methods.
+
+</details>
 
 **5. What is Fully Qualified Syntax (`<Type as Trait>::method()`) used for?**
 
-- [ ] Disambiguating method calls when multiple implemented traits share identical method names
-- [ ] Converting a dynamic struct into a static singleton
-- [ ] Executing trait methods concurrently across multiple threads
+- **A)** Disambiguating method calls when multiple implemented traits share identical method names
+- **B)** Converting a dynamic struct into a static singleton
+- **C)** Executing trait methods concurrently across multiple threads
+
+<details>
+<summary>Show answer</summary>
+
+**A)** Disambiguating method calls when multiple implemented traits share identical method names
+
+The `<T as Trait>::method(&obj)` syntax resolves ambiguity by explicitly instructing the compiler which trait implementation to invoke.
+
+</details>
 
 **6. When is Turbofish syntax (`::<>`) required?**
 
-- [ ] For invoking vtable methods dynamically at runtime
-- [ ] For explicitly specifying generic type parameters when the compiler cannot infer them from call context
-- [ ] For dereferencing raw pointers safely
+- **A)** For invoking vtable methods dynamically at runtime
+- **B)** For explicitly specifying generic type parameters when the compiler cannot infer them from call context
+- **C)** For dereferencing raw pointers safely
+
+<details>
+<summary>Show answer</summary>
+
+**B)** For explicitly specifying generic type parameters when the compiler cannot infer them from call context
+
+Turbofish is used to provide explicit generic type parameters to functions or methods (e.g. `Vec::<i32>::new()` or `std::mem::size_of::<i32>()`) when context is insufficient for type inference.
+
+</details>
 
 **7. What is a Blanket Implementation in Rust?**
 
-- [ ] Implementing a trait for ALL types `T` that satisfy a specific trait bound (`impl<T: Display> Summary for T`)
-- [ ] Implementing a method exclusively for the unit tuple `()`
-- [ ] Automatically deallocating heap objects without calling `drop`
+- **A)** Implementing a trait for ALL types `T` that satisfy a specific trait bound (`impl<T: Display> Summary for T`)
+- **B)** Implementing a method exclusively for the unit tuple `()`
+- **C)** Automatically deallocating heap objects without calling `drop`
+
+<details>
+<summary>Show answer</summary>
+
+**A)** Implementing a trait for ALL types `T` that satisfy a specific trait bound (`impl<T: Display> Summary for T`)
+
+A blanket implementation automatically equips an infinite set of types matching a trait bound with that trait's methods.
+
+</details>
 
 **8. How do you access an associated constant `CAPACITY_LIMIT` defined inside the `Container` trait for struct `IntStack`?**
 
-- [ ] Via `IntStack::CAPACITY_LIMIT` or `<IntStack as Container>::CAPACITY_LIMIT`
-- [ ] Exclusively by calling a runtime helper `IntStack.get_capacity()`
-- [ ] By invoking global function `std::capacity(IntStack)`
+- **A)** Via `IntStack::CAPACITY_LIMIT` or `<IntStack as Container>::CAPACITY_LIMIT`
+- **B)** Exclusively by calling a runtime helper `IntStack.get_capacity()`
+- **C)** By invoking global function `std::capacity(IntStack)`
+
+<details>
+<summary>Show answer</summary>
+
+**A)** Via `IntStack::CAPACITY_LIMIT` or `<IntStack as Container>::CAPACITY_LIMIT`
+
+Associated constants reside in the type and trait namespace and are accessed using path syntax `Type::CONST` or `<Type as Trait>::CONST`.
+
+</details>
 

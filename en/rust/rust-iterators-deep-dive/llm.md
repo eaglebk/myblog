@@ -7,7 +7,9 @@
 
 - **Tags:** rust, dev, iterators, zero-cost-abstractions, functional
 
----Last time I covered [closures in Rust](../rust-closures/) and how the compiler moves captured variables into anonymous structs. Today let's look at iterators. Together with closures, they give you short chains like `.filter().map().collect()` that compile down to a plain loop with no extra heap allocations.
+---
+
+Last time I covered [closures in Rust](../rust-closures/) and how the compiler moves captured variables into anonymous structs. Today let's look at iterators. Together with closures, they give you short chains like `.filter().map().collect()` that compile down to a plain loop with no extra heap allocations.
 
 In JavaScript, `arr.filter(...).map(...)` allocates a fresh intermediate array on every step and feeds the garbage collector; in Python, even lazy `map()` and `filter()` wrap every step in interpreter calls and heap objects. When I first moved to Rust from Go, I kept writing manual loops with `let mut out = Vec::new()` out of habit, worried about overhead. In reality, Rust does the opposite: an iterator chain allocates nothing on the fly and compiles into a tight machine loop.
 
@@ -15,9 +17,9 @@ Let's walk through how it works: what `for` actually compiles into, how lazy pip
 
 > 📦 **Companion Code Repository:** All runnable examples from this episode are open-sourced on GitHub: [github.com/eaglebk/rust-iterators-examples](https://github.com/eaglebk/rust-iterators-examples).
 
-{{< alert "comment" >}}
-**What is a lazy pipeline?** In short, it is a plan of work without doing the work yet. In eager code (like `arr.filter().map()` in JS or list comprehensions `[... for x in arr]` in Python), each step processes the whole array and stores the result in a temporary list. In Rust, `.filter(...).map(...)` touches zero elements: it just records what to do with the data. Actual work starts only when you ask for a result (via `.collect()`, `.sum()`, or a `for` loop), and items flow through the entire chain one at a time with no intermediate arrays. We will look under the hood in Section 2.
-{{< /alert >}}
+
+> 💬 **What is a lazy pipeline?** In short, it is a plan of work without doing the work yet. In eager code (like `arr.filter().map()` in JS or list comprehensions `[... for x in arr]` in Python), each step processes the whole array and stores the result in a temporary list. In Rust, `.filter(...).map(...)` touches zero elements: it just records what to do with the data. Actual work starts only when you ask for a result (via `.collect()`, `.sum()`, or a `for` loop), and items flow through the entire chain one at a time with no intermediate arrays. We will look under the hood in Section 2.
+
 
 ---
 
@@ -88,9 +90,9 @@ for name in names.into_iter() {
 // Using `names` here fails to compile: value moved
 ```
 
-{{< alert "fire" >}}
-**Common `for` loop gotcha:** beginners often trip over `for item in items` without an ampersand. That loop silently calls `.into_iter()` and takes ownership of the vector, so the compiler rejects any use of `items` afterward. If you still need the collection after the loop, write `for item in &items`.
-{{< /alert >}}
+
+> 🔥 **Common `for` loop gotcha:** beginners often trip over `for item in items` without an ampersand. That loop silently calls `.into_iter()` and takes ownership of the vector, so the compiler rejects any use of `items` afterward. If you still need the collection after the loop, write `for item in &items`.
+
 
 ---
 
@@ -271,9 +273,9 @@ When writing your own iterators, three standard traits are worth knowing:
 2. **`ExactSizeIterator`** adds `len()` when the exact remaining count is known upfront. That lets `.collect::<Vec<_>>()` allocate once via `Vec::with_capacity(len)` instead of reallocating as the vector grows (`size_hint` handles approximate estimates).
 3. **`IntoIterator`** can be implemented on your own wrapper collections so callers can write `for x in &my_collection`.
 
-{{< alert "lightbulb" >}}
-**`ExactSizeIterator` subtlety:** `.map()` preserves the exact length (so `collect::<Vec<_>>()` allocates in one shot), whereas `.filter()` drops it because the compiler cannot know ahead of time how many items will pass the predicate.
-{{< /alert >}}
+
+> 💡 **`ExactSizeIterator` subtlety:** `.map()` preserves the exact length (so `collect::<Vec<_>>()` allocates in one shot), whereas `.filter()` drops it because the compiler cannot know ahead of time how many items will pass the predicate.
+
 
 ### Returning a Lazy Iterator (`-> impl Iterator`)
 
@@ -383,9 +385,9 @@ for &x in &items {
 }
 ```
 
-{{< alert "comment" >}}
-**Why the borrow checker blocks this:** in C++, pushing into a vector during iteration can reallocate the heap buffer and leave the iterator's pointers dangling (*iterator invalidation*). In Rust, use `items.retain(|&x| x != 2)` to filter in place, `items.extract_if(.., |x| *x == 2)` (stabilized in Rust 1.87) to pull matching items out, or collect additions into a separate buffer and merge them afterward with `items.extend(new_items)`.
-{{< /alert >}}
+
+> 💬 **Why the borrow checker blocks this:** in C++, pushing into a vector during iteration can reallocate the heap buffer and leave the iterator's pointers dangling (*iterator invalidation*). In Rust, use `items.retain(|&x| x != 2)` to filter in place, `items.extract_if(.., |x| *x == 2)` (stabilized in Rust 1.87) to pull matching items out, or collect additions into a separate buffer and merge them afterward with `items.extend(new_items)`.
+
 
 ### Losing the Iterator After `.take(n)`: Use `.by_ref()`
 
@@ -653,50 +655,122 @@ A quick quiz to lock in `IntoIterator`, lazy pipelines, double references, and h
 
 **1. What is the difference between `.iter()` and `.into_iter()` on a `Vec<T>`?**
 
-- [ ] `.iter()` borrows items by reference `&T`, while `.into_iter()` consumes the vector and yields owned `T` values
-- [ ] `.into_iter()` yields `&T` references, but prevents mutating the vector until the end of the function
-- [ ] `.iter()` clones each element of the vector, while `.into_iter()` reads them without copying
+- **A)** `.iter()` borrows items by reference `&T`, while `.into_iter()` consumes the vector and yields owned `T` values
+- **B)** `.into_iter()` yields `&T` references, but prevents mutating the vector until the end of the function
+- **C)** `.iter()` clones each element of the vector, while `.into_iter()` reads them without copying
+
+<details>
+<summary>Show answer</summary>
+
+**A)** `.iter()` borrows items by reference `&T`, while `.into_iter()` consumes the vector and yields owned `T` values
+
+`.iter()` creates an iterator over shared references `&T`, keeping the original vector usable after the loop. `.into_iter()` takes ownership of the vector and yields owned `T` values one by one.
+
+</details>
 
 **2. What happens to a vector `items` after `for item in items { ... }`?**
 
-- [ ] The vector remains readable, but can no longer be mutated
-- [ ] A `for` loop by value calls `IntoIterator::into_iter(items)`, moving the vector so it is no longer usable afterward
-- [ ] The compiler automatically borrows the vector as `&items`
+- **A)** The vector remains readable, but can no longer be mutated
+- **B)** A `for` loop by value calls `IntoIterator::into_iter(items)`, moving the vector so it is no longer usable afterward
+- **C)** The compiler automatically borrows the vector as `&items`
+
+<details>
+<summary>Show answer</summary>
+
+**B)** A `for` loop by value calls `IntoIterator::into_iter(items)`, moving the vector so it is no longer usable afterward
+
+A `for x in collection` loop desugars to `IntoIterator::into_iter(collection)`. For an owned `Vec<T>`, that moves the vector. To only borrow items, write `for x in &items`.
+
+</details>
 
 **3. What happens if you write `numbers.iter().map(|x| x * 2);` as a standalone statement without calling a consuming method (`collect`, `sum`, `for_each`)?**
 
-- [ ] No computation happens, and the compiler emits a `#[must_use]` warning about the unused iterator
-- [ ] The closure runs once for the first item to check types, then stops
-- [ ] The elements are computed immediately and stored in a temporary stack buffer
+- **A)** No computation happens, and the compiler emits a `#[must_use]` warning about the unused iterator
+- **B)** The closure runs once for the first item to check types, then stops
+- **C)** The elements are computed immediately and stored in a temporary stack buffer
+
+<details>
+<summary>Show answer</summary>
+
+**A)** No computation happens, and the compiler emits a `#[must_use]` warning about the unused iterator
+
+Iterator adapters are lazy: they only construct a `Map` wrapper over the inner iterator and do no work until consumed. The `#[must_use]` attribute on `Iterator` warns when an iterator is dropped unused.
+
+</details>
 
 **4. Which single method must be implemented when manually writing `impl Iterator`?**
 
-- [ ] `fn next(&mut self) -> Option<Self::Item>`
-- [ ] `fn size_hint(&self) -> (usize, Option<usize>)`
-- [ ] `fn into_iter(self) -> Self`
+- **A)** `fn next(&mut self) -> Option<Self::Item>`
+- **B)** `fn size_hint(&self) -> (usize, Option<usize>)`
+- **C)** `fn into_iter(self) -> Self`
+
+<details>
+<summary>Show answer</summary>
+
+**A)** `fn next(&mut self) -> Option<Self::Item>`
+
+Implementing `Iterator` only requires specifying `type Item` and `fn next(&mut self) -> Option<Self::Item>`. The other 70+ methods (including `size_hint`, `fold`, and `collect`) come with default implementations.
+
+</details>
 
 **5. Why do double ampersands `&&x` appear in `vec.iter().filter(|&&x| x > 0)`?**
 
-- [ ] `.iter()` yields `&T`, and `.filter()` passes `&Self::Item` to the predicate so it does not take ownership before filtering
-- [ ] Double references only happen for `Copy` types; `String` receives a single `&String`
-- [ ] The first `&` borrows `vec` itself, and the second `&` borrows the current element
+- **A)** `.iter()` yields `&T`, and `.filter()` passes `&Self::Item` to the predicate so it does not take ownership before filtering
+- **B)** Double references only happen for `Copy` types; `String` receives a single `&String`
+- **C)** The first `&` borrows `vec` itself, and the second `&` borrows the current element
+
+<details>
+<summary>Show answer</summary>
+
+**A)** `.iter()` yields `&T`, and `.filter()` passes `&Self::Item` to the predicate so it does not take ownership before filtering
+
+A slice iterator yields `&i32`. Because `filter` cannot consume items (it still needs to yield passing items downstream), its predicate receives `&Self::Item`, giving `&&i32`. `.copied()` removes the extra reference layer for `Copy` types.
+
+</details>
 
 **6. What does `iter.collect::<Result<Vec<_>, _>>()` do if the third element is an `Err(...)`?**
 
-- [ ] Skips the error and keeps collecting the remaining `Ok` values
-- [ ] Stops iterating immediately and returns that first `Err` without processing the rest
-- [ ] Processes the whole iterator and returns a tuple of `Ok` values and the first error
+- **A)** Skips the error and keeps collecting the remaining `Ok` values
+- **B)** Stops iterating immediately and returns that first `Err` without processing the rest
+- **C)** Processes the whole iterator and returns a tuple of `Ok` values and the first error
+
+<details>
+<summary>Show answer</summary>
+
+**B)** Stops iterating immediately and returns that first `Err` without processing the rest
+
+`FromIterator` for `Result<C, E>` short-circuits: on the first `Err`, iteration stops and any partially built collection is dropped. Use `.filter_map(Result::ok)` when you want to skip errors instead.
+
+</details>
 
 **7. Why can an iterator chain (for instance with filtering or `.windows(2)`) match or beat a manual index loop in speed?**
 
-- [ ] Standard adapters automatically split iterations across a thread pool
-- [ ] Slice iterators advance raw pointers without per-element bounds checks, and monomorphization + inlining collapse the chain into a flat loop
-- [ ] The compiler evaluates iterator chains at compile time via `const eval`
+- **A)** Standard adapters automatically split iterations across a thread pool
+- **B)** Slice iterators advance raw pointers without per-element bounds checks, and monomorphization + inlining collapse the chain into a flat loop
+- **C)** The compiler evaluates iterator chains at compile time via `const eval`
+
+<details>
+<summary>Show answer</summary>
+
+**B)** Slice iterators advance raw pointers without per-element bounds checks, and monomorphization + inlining collapse the chain into a flat loop
+
+Monomorphization and inlining fold the adapter chain into a single flat loop with no virtual dispatch or intermediate allocations, while `slice::Iter` and `windows` avoid repeated bounds checks.
+
+</details>
 
 **8. What does the `FusedIterator` marker trait guarantee?**
 
-- [ ] That the iterator can be safely sent across threads
-- [ ] That once `.next()` returns `None`, all subsequent `.next()` calls will continue returning `None`
-- [ ] That two adjacent `.map()` adapters were merged into a single closure
+- **A)** That the iterator can be safely sent across threads
+- **B)** That once `.next()` returns `None`, all subsequent `.next()` calls will continue returning `None`
+- **C)** That two adjacent `.map()` adapters were merged into a single closure
+
+<details>
+<summary>Show answer</summary>
+
+**B)** That once `.next()` returns `None`, all subsequent `.next()` calls will continue returning `None`
+
+A plain `Iterator` is technically allowed to yield `Some(...)` again after returning `None`. `FusedIterator` promises that once exhausted, the iterator stays empty forever.
+
+</details>
 
 

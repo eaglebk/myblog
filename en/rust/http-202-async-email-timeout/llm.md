@@ -7,9 +7,11 @@
 
 - **Tags:** rust, tokio, axum, flutter, debugging
 
----{{< lead >}}
+---
+
+
 "Rake of the Day" - short breakdowns of non-obvious bugs I stepped on myself, so you don't have to.
-{{< /lead >}}
+
 
 Today's topic is the deceptive `202 Accepted` status code and why sending an email over SMTP must never block an HTTP response.
 
@@ -43,9 +45,9 @@ Once a real direct MX sender in Rust (`mail-send`) came into play, a single `sen
 
 All of that took **3 to 10 seconds**, and with recent ISP throttling and network slowdowns, external TCP/TLS handshakes to mail servers stall even longer. Meanwhile, the mobile client had a hard **8-second** timeout.
 
-{{< alert "comment" >}}
-HTTP **202 Accepted** means the server has accepted the request for processing, not that the work is already finished when the response is sent. Waiting for an external SMTP server before replying defeats the purpose of `202`.
-{{< /alert >}}
+
+> 💬 HTTP **202 Accepted** means the server has accepted the request for processing, not that the work is already finished when the response is sent. Waiting for an external SMTP server before replying defeats the purpose of `202`.
+
 
 ---
 
@@ -72,9 +74,9 @@ if matches!(mailer, Mailer::Console | Mailer::Capture(_)) {
 
 Now the response goes back to the client in **~15 ms** instead of 8+ seconds.
 
-{{< alert "lightbulb" >}}
-Errors from a spawned `tokio::spawn` task never reach the HTTP handler, so log them explicitly inside the `async move` block (for example with `tracing::error!`). Otherwise SMTP failures will happen silently.
-{{< /alert >}}
+
+> 💡 Errors from a spawned `tokio::spawn` task never reach the HTTP handler, so log them explicitly inside the `async move` block (for example with `tracing::error!`). Otherwise SMTP failures will happen silently.
+
 
 ---
 
@@ -84,9 +86,9 @@ Errors from a spawned `tokio::spawn` task never reach the HTTP handler, so log t
 2. **Set timeouts inside the background task.** If the recipient's primary MX server doesn't respond, an untimed `connect()` can hang for a minute on every attempt. I wrap `connect` (10s) and `send` (15s) in `tokio::time::timeout`.
 3. **Spam protection is already in place.** Saving the code in the DB (and checking the 60-second cooldown) happens **before** `tokio::spawn`, so a repeated tap from the user won't trigger a second email.
 
-{{< alert "fire" >}}
-There is one trade-off with a bare `tokio::spawn`: if the server restarts abruptly or runs out of memory, the in-flight background task may not finish even though the client already got `202`. If guaranteed delivery across restarts matters, store outgoing emails in a database outbox table instead.
-{{< /alert >}}
+
+> 🔥 There is one trade-off with a bare `tokio::spawn`: if the server restarts abruptly or runs out of memory, the in-flight background task may not finish even though the client already got `202`. If guaranteed delivery across restarts matters, store outgoing emails in a database outbox table instead.
+
 
 🔗 **Docs:** [tokio::spawn](https://docs.rs/tokio/latest/tokio/task/fn.spawn.html)
 

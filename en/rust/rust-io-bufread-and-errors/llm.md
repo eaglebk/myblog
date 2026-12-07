@@ -8,6 +8,8 @@
 - **Tags:** rust, dev, io, errors
 
 ---
+
+
 ## Introduction
 
 Handling input and output streams (I/O) sits at the core of CLI tools, log parsers, and system services. Rust's standard library is built so you do not pay a syscall or heap allocation per byte while still keeping memory safety intact. I covered the basics of `BufReader` in a [previous post on speeding up file I/O](../bufreader/); today I will dig into day-to-day production patterns.
@@ -78,9 +80,9 @@ Accepting a generic `impl BufRead` makes your function completely source-agnosti
 - In **production code**, pass a `BufReader<File>` (for large files, bump the buffer via `BufReader::with_capacity(64 * 1024, file)`) or a locked `stdin().lock()`.
 - In **unit tests**, pass `std::io::Cursor::new("line 1\nline 2")` - an in-memory reader backed by a byte slice or string with zero disk I/O.
 
-{{< alert "comment" >}}
-**What is `std::io::Cursor`?** In short, it is a lightweight wrapper around in-memory data (`&str`, `&[u8]`, or `Vec<u8>`) that tracks a byte offset (`pos: u64`) internally. That cursor lets a plain slice or vector behave just like an open file: it implements `Read`, `BufRead`, `Seek`, and `Write` (for mutable buffers). Every `.read()` or `.read_line()` simply advances the offset in RAM with zero syscalls or temp files.
-{{< /alert >}}
+
+> 💬 **What is `std::io::Cursor`?** In short, it is a lightweight wrapper around in-memory data (`&str`, `&[u8]`, or `Vec<u8>`) that tracks a byte offset (`pos: u64`) internally. That cursor lets a plain slice or vector behave just like an open file: it implements `Read`, `BufRead`, `Seek`, and `Write` (for mutable buffers). Every `.read()` or `.read_line()` simply advances the offset in RAM with zero syscalls or temp files.
+
 
 Here is a step-by-step example combining `impl BufRead`, in-memory `Cursor` testing, and `stdin().lock()`:
 
@@ -180,11 +182,11 @@ fn main() -> io::Result<()> {
 ### How `std::io::stdin()` Works Under the Hood
 A process's standard input (`stdin`) is a global shared resource that multiple threads might touch at once. To prevent data corruption and races, `std::io::Stdin` in the standard library is protected by a global reentrant mutex (`ReentrantMutex`).
 
-{{< alert "comment" >}}
-**Why a `ReentrantMutex` instead of a regular `Mutex`?** Calling `.lock()` twice on a standard `std::sync::Mutex` from the same thread causes a deadlock - the thread waits on itself forever. A reentrant mutex (`ReentrantMutex` / `ReentrantLock` inside `std`) tracks the owning thread and a lock counter. If the same thread already holds `stdin().lock()` and calls `stdin()` again deeper in the call stack, it won't deadlock: the counter simply increments, while other threads still block until every guard is dropped.
 
-Because multiple locks can coexist on the same thread, it only yields a shared `&T` reference rather than `&mut T` (paired internally with `RefCell` for runtime borrow checking in `Stdin`), which is why regular `Mutex` remains the default choice in application code.
-{{< /alert >}}
+> 💬 **Why a `ReentrantMutex` instead of a regular `Mutex`?** Calling `.lock()` twice on a standard `std::sync::Mutex` from the same thread causes a deadlock - the thread waits on itself forever. A reentrant mutex (`ReentrantMutex` / `ReentrantLock` inside `std`) tracks the owning thread and a lock counter. If the same thread already holds `stdin().lock()` and calls `stdin()` again deeper in the call stack, it won't deadlock: the counter simply increments, while other threads still block until every guard is dropped.
+> 
+> Because multiple locks can coexist on the same thread, it only yields a shared `&T` reference rather than `&mut T` (paired internally with `RefCell` for runtime borrow checking in `Stdin`), which is why regular `Mutex` remains the default choice in application code.
+
 
 If you call methods directly on `stdin()` inside a loop without locking it first:
 
@@ -536,38 +538,92 @@ Take a quick quiz on Rust I/O and error handling:
 
 **1. Why should streaming functions accept `impl BufRead` instead of `&mut File` or `StdinLock`?**
 
-- [ ] So the compiler automatically compresses the input buffer in memory
-- [ ] To decouple the logic from the data source and unit-test easily via in-memory `std::io::Cursor`
-- [ ] To skip error handling when reading from disk
+- **A)** So the compiler automatically compresses the input buffer in memory
+- **B)** To decouple the logic from the data source and unit-test easily via in-memory `std::io::Cursor`
+- **C)** To skip error handling when reading from disk
+
+<details>
+<summary>Show answer</summary>
+
+**B)** To decouple the logic from the data source and unit-test easily via in-memory `std::io::Cursor`
+
+`impl BufRead` accepts any buffered reader: `BufReader<File>` or `StdinLock` in production, and an in-memory `std::io::Cursor` in unit tests.
+
+</details>
 
 **2. What is the benefit of calling `std::io::stdin().lock()` before a read loop?**
 
-- [ ] It automatically converts input bytes into `Vec<u8>` without UTF-8 validation
-- [ ] It disables OS buffering so lines are read directly from disk
-- [ ] It acquires the global stdin mutex once, removing per-line lock/unlock overhead
+- **A)** It automatically converts input bytes into `Vec<u8>` without UTF-8 validation
+- **B)** It disables OS buffering so lines are read directly from disk
+- **C)** It acquires the global stdin mutex once, removing per-line lock/unlock overhead
+
+<details>
+<summary>Show answer</summary>
+
+**C)** It acquires the global stdin mutex once, removing per-line lock/unlock overhead
+
+`.lock()` returns `StdinLock` and holds the mutex across the entire loop, eliminating repeated synchronization on every line.
+
+</details>
 
 **3. Why does `.lines()` yield `Result<String>` instead of `String` on each step?**
 
-- [ ] Reading from an external stream can fail mid-way due to I/O errors or invalid UTF-8 bytes
-- [ ] Because `BufRead` always reads files backwards
-- [ ] So the compiler can parallelize the loop across threads
+- **A)** Reading from an external stream can fail mid-way due to I/O errors or invalid UTF-8 bytes
+- **B)** Because `BufRead` always reads files backwards
+- **C)** So the compiler can parallelize the loop across threads
+
+<details>
+<summary>Show answer</summary>
+
+**A)** Reading from an external stream can fail mid-way due to I/O errors or invalid UTF-8 bytes
+
+Any `.next()` call on `.lines()` can encounter a device error or malformed UTF-8, so each line is wrapped in `Result`.
+
+</details>
 
 **4. Why should CLI tools print errors via `eprintln!` and return `std::process::ExitCode` from `main()` instead of calling `process::exit(1)`?**
 
-- [ ] Because `process::exit(1)` cannot be called inside a `match` arm
-- [ ] Errors go to `stderr` without polluting `stdout` pipes, and returning `ExitCode` runs `Drop` destructors and flushes buffers cleanly
-- [ ] Because `eprintln!` automatically exits the process with code `1`
+- **A)** Because `process::exit(1)` cannot be called inside a `match` arm
+- **B)** Errors go to `stderr` without polluting `stdout` pipes, and returning `ExitCode` runs `Drop` destructors and flushes buffers cleanly
+- **C)** Because `eprintln!` automatically exits the process with code `1`
+
+<details>
+<summary>Show answer</summary>
+
+**B)** Errors go to `stderr` without polluting `stdout` pipes, and returning `ExitCode` runs `Drop` destructors and flushes buffers cleanly
+
+`eprintln!` keeps `stdout` clean for downstream pipes, while `ExitCode` avoids bypassing `Drop` destructors like `process::exit` does.
+
+</details>
 
 **5. What gotcha should you watch out for when replacing `.lines()` with `read_line(&mut buf)` and `buf.clear()`?**
 
-- [ ] `read_line()` automatically trims all leading and trailing whitespace
-- [ ] `read_line()` ignores invalid UTF-8 sequences
-- [ ] `read_line()` keeps the trailing `\n` / `\r\n` in `buf`, so you must strip it before parsing
+- **A)** `read_line()` automatically trims all leading and trailing whitespace
+- **B)** `read_line()` ignores invalid UTF-8 sequences
+- **C)** `read_line()` keeps the trailing `\n` / `\r\n` in `buf`, so you must strip it before parsing
+
+<details>
+<summary>Show answer</summary>
+
+**C)** `read_line()` keeps the trailing `\n` / `\r\n` in `buf`, so you must strip it before parsing
+
+Unlike `.lines()`, `read_line()` reuses the buffer without extra allocations, but leaves line endings in `buf` - typically stripped via `trim_end_matches(&['\r', '\n'])`.
+
+</details>
 
 **6. Why call `out.flush()?` explicitly on `BufWriter<StdoutLock>`, and how should `ErrorKind::BrokenPipe` be handled?**
 
-- [ ] To reset the `StdinLock` counter, and panic immediately on `BrokenPipe`
-- [ ] `Drop` ignores flush errors so explicit `flush()?` catches them; on `BrokenPipe` (e.g., `| head -n 5`) return `ExitCode::SUCCESS` quietly
-- [ ] `flush()` clears the terminal screen, and `BrokenPipe` only occurs when disk is full
+- **A)** To reset the `StdinLock` counter, and panic immediately on `BrokenPipe`
+- **B)** `Drop` ignores flush errors so explicit `flush()?` catches them; on `BrokenPipe` (e.g., `| head -n 5`) return `ExitCode::SUCCESS` quietly
+- **C)** `flush()` clears the terminal screen, and `BrokenPipe` only occurs when disk is full
+
+<details>
+<summary>Show answer</summary>
+
+**B)** `Drop` ignores flush errors so explicit `flush()?` catches them; on `BrokenPipe` (e.g., `| head -n 5`) return `ExitCode::SUCCESS` quietly
+
+`BufWriter::drop` silently discards flush errors, making explicit `flush()?` essential. An early closed pipe is normal in UNIX and should exit with code `0` without a panic trace.
+
+</details>
 
 

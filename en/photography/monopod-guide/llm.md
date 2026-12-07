@@ -8,6 +8,8 @@
 - **Tags:** photography, tips, technique
 
 ---
+
+
 There is a joke among photographers and videographers that a monopod is just a tripod on a strict diet. Indeed, it is a lightweight, compact, and highly mobile single-legged camera support. It is indispensable when shooting sports or wildlife with heavy telephoto lenses, relieving your arms during long events, or capturing dynamic video footage on the fly.
 
 However, monopods have a catch: unlike traditional tripods, they **cannot stand on their own**. If you use them incorrectly, your camera will still sway, leading to blurry photos or shaky video.

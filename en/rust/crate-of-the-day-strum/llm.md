@@ -8,9 +8,11 @@
 - **Tags:** rust, crate-of-the-day, enums, macros, esp32
 
 ---
-{{< lead >}}
+
+
+
 "Crate of the Day" — concise breakdowns of popular and practical Rust ecosystem libraries that eliminate boilerplate and clean up your architecture.
-{{< /lead >}}
+
 
 Today's featured crate — **`strum`** (a suite of procedural macros for working with `enum`s in Rust).
 
@@ -196,31 +198,67 @@ Take this short quiz to reinforce your understanding of working with `strum`:
 
 **1. Which strum macro adds the .iter() method for an enum?**
 
-- [ ] strum::Display
-- [ ] strum::EnumIter
-- [ ] strum::EnumString
-- [ ] strum::EnumCount
+- **A)** strum::Display
+- **B)** strum::EnumIter
+- **C)** strum::EnumString
+- **D)** strum::EnumCount
+
+<details>
+<summary>Show answer</summary>
+
+**B)** strum::EnumIter
+
+The strum::EnumIter macro generates an implementation of IntoEnumIterator, which provides the .iter() method to obtain an iterator over enum variants.
+
+</details>
 
 **2. How does #[strum(serialize_all = "kebab-case")] convert the Esp32c3 variant into a string?**
 
-- [ ] Converts it to ESP32C3
-- [ ] Converts it to esp32c3
-- [ ] Converts it to esp_32_c3
-- [ ] Leaves it unchanged
+- **A)** Converts it to ESP32C3
+- **B)** Converts it to esp32c3
+- **C)** Converts it to esp_32_c3
+- **D)** Leaves it unchanged
+
+<details>
+<summary>Show answer</summary>
+
+**B)** Converts it to esp32c3
+
+The kebab-case rule converts the variant name to lowercase using hyphens (Esp32c3 becomes esp32c3).
+
+</details>
 
 **3. What is the primary role of the derive macro strum::EnumString?**
 
-- [ ] Prints the enum to console via std::fmt::Display
-- [ ] Counts the number of elements in the enum
-- [ ] Implements std::str::FromStr to parse strings into enum variants
-- [ ] Creates a string array of all enum variant names
+- **A)** Prints the enum to console via std::fmt::Display
+- **B)** Counts the number of elements in the enum
+- **C)** Implements std::str::FromStr to parse strings into enum variants
+- **D)** Creates a string array of all enum variant names
+
+<details>
+<summary>Show answer</summary>
+
+**C)** Implements std::str::FromStr to parse strings into enum variants
+
+EnumString generates a FromStr parser, allowing strings like "esp32c3" to be converted back into an enum variant via .parse::<Chip>().
+
+</details>
 
 **4. What is the main advantage of strum::EnumIter over a manual array like variants: &[Chip]?**
 
-- [ ] It only works at runtime
-- [ ] Adding a new variant to the enum automatically includes it in all iteration loops
-- [ ] It speeds up program compilation 2x
-- [ ] It stores variants in memory as a linked list
+- **A)** It only works at runtime
+- **B)** Adding a new variant to the enum automatically includes it in all iteration loops
+- **C)** It speeds up program compilation 2x
+- **D)** It stores variants in memory as a linked list
+
+<details>
+<summary>Show answer</summary>
+
+**B)** Adding a new variant to the enum automatically includes it in all iteration loops
+
+Because strum generates the iterator at compile time, adding a new enum variant updates iteration logic automatically without the risk of forgetting an element.
+
+</details>
 
 ---
 

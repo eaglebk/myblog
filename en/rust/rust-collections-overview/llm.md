@@ -7,7 +7,9 @@
 
 - **Tags:** rust, dev, collections, memory
 
----## Introduction
+---
+
+## Introduction
 
 Most of the time in Rust, `Vec<T>` and `HashMap<K, V>` are all you need. But when you hit message queues, specialized queries, or task schedulers, the default containers start falling short.
 
@@ -227,49 +229,121 @@ A short test to check your understanding of Rust collections:
 
 **1. What is the primary advantage of `VecDeque<T>` over a standard `Vec<T>`?**
 
-- [ ] O(1) insertion and removal at both the front and back of the queue
-- [ ] Automatic element sorting upon insertion
-- [ ] Built-in thread-safe synchronization
+- **A)** O(1) insertion and removal at both the front and back of the queue
+- **B)** Automatic element sorting upon insertion
+- **C)** Built-in thread-safe synchronization
+
+<details>
+<summary>Show answer</summary>
+
+**A)** O(1) insertion and removal at both the front and back of the queue
+
+`VecDeque<T>` is implemented as a contiguous ring buffer, enabling `push_front` and `pop_front` in O(1) time without shifting all trailing elements in memory.
+
+</details>
 
 **2. How does `BTreeMap<K, V>` differ from `HashMap<K, V>`?**
 
-- [ ] BTreeMap keeps keys sorted and natively supports range queries via .range()
-- [ ] BTreeMap is always faster than HashMap on arbitrary random keys
-- [ ] BTreeMap allocates exclusively on the stack
+- **A)** BTreeMap keeps keys sorted and natively supports range queries via .range()
+- **B)** BTreeMap is always faster than HashMap on arbitrary random keys
+- **C)** BTreeMap allocates exclusively on the stack
+
+<details>
+<summary>Show answer</summary>
+
+**A)** BTreeMap keeps keys sorted and natively supports range queries via .range()
+
+`BTreeMap` is structured as a B-Tree. Keys remain sorted at all times, making range scans efficient and deterministic in O(log N) time.
+
+</details>
 
 **3. How does `BinaryHeap<T>` organize and retrieve elements?**
 
-- [ ] It is a Max-Heap where .pop() always returns the item with the highest priority
-- [ ] It is a standard doubly linked list
-- [ ] It is a LIFO stack
+- **A)** It is a Max-Heap where .pop() always returns the item with the highest priority
+- **B)** It is a standard doubly linked list
+- **C)** It is a LIFO stack
+
+<details>
+<summary>Show answer</summary>
+
+**A)** It is a Max-Heap where .pop() always returns the item with the highest priority
+
+`BinaryHeap` implements a priority queue as a binary Max-Heap. The greatest element according to the `Ord` trait is popped first.
+
+</details>
 
 **4. What is the asymptotic time complexity of a key lookup in `BTreeMap`?**
 
-- [ ] O(log N)
-- [ ] O(1)
-- [ ] O(N^2)
+- **A)** O(log N)
+- **B)** O(1)
+- **C)** O(N^2)
+
+<details>
+<summary>Show answer</summary>
+
+**A)** O(log N)
+
+Search, insertion, and deletion operations in a B-Tree are guaranteed to execute in logarithmic time O(log N).
+
+</details>
 
 **5. How do you turn `BinaryHeap<T>` into a Min-Heap (popping smallest items first)?**
 
-- [ ] Wrap elements in the standard `std::cmp::Reverse(x)` adapter
-- [ ] Use the `BinaryHeap::min_heap()` constructor
-- [ ] Invoke `.sort_asc()` before every `.pop()`
+- **A)** Wrap elements in the standard `std::cmp::Reverse(x)` adapter
+- **B)** Use the `BinaryHeap::min_heap()` constructor
+- **C)** Invoke `.sort_asc()` before every `.pop()`
+
+<details>
+<summary>Show answer</summary>
+
+**A)** Wrap elements in the standard `std::cmp::Reverse(x)` adapter
+
+In Rust, `BinaryHeap` is always a Max-Heap. Wrapping values in `std::cmp::Reverse(T)` reverses the `Ord` comparison order to produce a Min-Heap.
+
+</details>
 
 **6. Why is `LinkedList<T>` rarely recommended in production Rust code?**
 
-- [ ] Nodes are allocated individually on the heap, triggering frequent CPU cache misses
-- [ ] LinkedList is disallowed on Rust Nightly compiler builds
-- [ ] LinkedList has a hardcoded cap of 1024 elements
+- **A)** Nodes are allocated individually on the heap, triggering frequent CPU cache misses
+- **B)** LinkedList is disallowed on Rust Nightly compiler builds
+- **C)** LinkedList has a hardcoded cap of 1024 elements
+
+<details>
+<summary>Show answer</summary>
+
+**A)** Nodes are allocated individually on the heap, triggering frequent CPU cache misses
+
+Scattered node allocations degrade data locality and CPU L1/L2 cache utilization. Consequently, `Vec` and `VecDeque` outperform `LinkedList` in almost all practical benchmarks.
+
+</details>
 
 **7. Which traits are required for the key type `K` in `BTreeMap<K, V>`?**
 
-- [ ] Ord (total ordering)
-- [ ] Hash + Eq
-- [ ] Copy + Clone
+- **A)** Ord (total ordering)
+- **B)** Hash + Eq
+- **C)** Copy + Clone
+
+<details>
+<summary>Show answer</summary>
+
+**A)** Ord (total ordering)
+
+Because `BTreeMap` organizes data in a sorted tree structure, keys must implement `Ord`. In contrast, `HashMap` requires `Hash + Eq`.
+
+</details>
 
 **8. What are `HashSet<T>` and `BTreeSet<T>` under the hood?**
 
-- [ ] Thin wrappers around `HashMap<T, ()>` and `BTreeMap<T, ()>` respectively
-- [ ] Low-level bitmasks
-- [ ] Arrays of unique strings
+- **A)** Thin wrappers around `HashMap<T, ()>` and `BTreeMap<T, ()>` respectively
+- **B)** Low-level bitmasks
+- **C)** Arrays of unique strings
+
+<details>
+<summary>Show answer</summary>
+
+**A)** Thin wrappers around `HashMap<T, ()>` and `BTreeMap<T, ()>` respectively
+
+Sets in `std::collections` are implemented directly on top of their map counterparts, storing the empty unit type `()` as the map value.
+
+</details>
 

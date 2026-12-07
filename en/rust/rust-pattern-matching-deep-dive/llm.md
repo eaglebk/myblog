@@ -7,7 +7,9 @@
 
 - **Tags:** rust, dev, pattern-matching, middle
 
----## Introduction
+---
+
+## Introduction
 
 Pattern matching in Rust is often mistaken for a mere analog of `switch/case` statements found in other languages. In practice, it is one of the most expressive and powerful tools in the language. Rust provides `match`, `if let`, and `let` expressions that destructure structs on the fly, evaluate complex conditions without nested `if` blocks, and eliminate invalid states right at compile time.
 
@@ -407,49 +409,121 @@ Test your understanding of advanced Pattern Matching in Rust:
 
 **1. What is the purpose of the `@` operator in pattern matching?**
 
-- [ ] Binds the matched value to a variable while simultaneously testing it against a range or subpattern
-- [ ] Forces immediate deallocation of the object from memory
-- [ ] Converts a string slice into a byte array
+- **A)** Binds the matched value to a variable while simultaneously testing it against a range or subpattern
+- **B)** Forces immediate deallocation of the object from memory
+- **C)** Converts a string slice into a byte array
+
+<details>
+<summary>Show answer</summary>
+
+**A)** Binds the matched value to a variable while simultaneously testing it against a range or subpattern
+
+The `@` operator (e.g. `num @ 1..=10`) binds the extracted value to a variable if it matches the specified range or pattern.
+
+</details>
 
 **2. What is a Match Guard in a `match` expression?**
 
-- [ ] A specialized destructor for memory cleanup
-- [ ] An additional `if` condition on a match arm that must evaluate to `true` for the arm to be selected
-- [ ] A compiler protection against overwriting configuration files
+- **A)** A specialized destructor for memory cleanup
+- **B)** An additional `if` condition on a match arm that must evaluate to `true` for the arm to be selected
+- **C)** A compiler protection against overwriting configuration files
+
+<details>
+<summary>Show answer</summary>
+
+**B)** An additional `if` condition on a match arm that must evaluate to `true` for the arm to be selected
+
+A Match Guard (`if CONDITION`) supplements a syntactic pattern with a dynamic boolean expression evaluated at runtime.
+
+</details>
 
 **3. What is the primary benefit of `if let` chains (let_chains) with the `&&` operator?**
 
-- [ ] They disable compiler lifetime checks
-- [ ] They increase floating-point calculation precision
-- [ ] They allow extracting values from multiple patterns and checking conditions sequentially without deep nesting
+- **A)** They disable compiler lifetime checks
+- **B)** They increase floating-point calculation precision
+- **C)** They allow extracting values from multiple patterns and checking conditions sequentially without deep nesting
+
+<details>
+<summary>Show answer</summary>
+
+**C)** They allow extracting values from multiple patterns and checking conditions sequentially without deep nesting
+
+Let chains simplify code by flattening deeply nested `if let` blocks when verifying multiple `Option` or `Result` types.
+
+</details>
 
 **4. Which scenario is the `while let` construct best suited for?**
 
-- [ ] Looping repeatedly as long as an expression matches a pattern (such as successive `iter.next()` calls)
-- [ ] Defining declarative `macro_rules!` macros
-- [ ] Invoking C functions via FFI
+- **A)** Looping repeatedly as long as an expression matches a pattern (such as successive `iter.next()` calls)
+- **B)** Defining declarative `macro_rules!` macros
+- **C)** Invoking C functions via FFI
+
+<details>
+<summary>Show answer</summary>
+
+**A)** Looping repeatedly as long as an expression matches a pattern (such as successive `iter.next()` calls)
+
+The `while let` loop naturally iterates over `Some(item)` values, stopping as soon as `None` is encountered.
+
+</details>
 
 **5. What happens during compilation if an enum variant is added but not handled in any `match` arm and there is no wildcard `_`?**
 
-- [ ] The code compiles successfully, but panics at runtime if that variant is hit
-- [ ] Compilation error: Rust strictly enforces exhaustiveness and will not compile code with uncovered variants
-- [ ] The compiler automatically inserts a no-op default handler
+- **A)** The code compiles successfully, but panics at runtime if that variant is hit
+- **B)** Compilation error: Rust strictly enforces exhaustiveness and will not compile code with uncovered variants
+- **C)** The compiler automatically inserts a no-op default handler
+
+<details>
+<summary>Show answer</summary>
+
+**B)** Compilation error: Rust strictly enforces exhaustiveness and will not compile code with uncovered variants
+
+The primary requirement for any `match` is exhaustiveness (compiler error E0004). All possible enum variants must be explicitly covered.
+
+</details>
 
 **6. How does Match Ergonomics (introduced in Rust 2018) work when matching on a reference (`match &point`)?**
 
-- [ ] It automatically clones the structure via `.clone()` on each arm
-- [ ] It casts the reference to a raw pointer (`*const T`)
-- [ ] The compiler automatically propagates reference binding mode, binding variables as references without requiring the `ref` keyword
+- **A)** It automatically clones the structure via `.clone()` on each arm
+- **B)** It casts the reference to a raw pointer (`*const T`)
+- **C)** The compiler automatically propagates reference binding mode, binding variables as references without requiring the `ref` keyword
+
+<details>
+<summary>Show answer</summary>
+
+**C)** The compiler automatically propagates reference binding mode, binding variables as references without requiring the `ref` keyword
+
+Match Ergonomics automatically infers reference binding modes inside the pattern. Variables become references without having to write `ref` explicitly.
+
+</details>
 
 **7. In which rare scenario is the `ref` keyword still necessary in modern Rust?**
 
-- [ ] During a partial move, when one field is moved by value while another field is borrowed by reference
-- [ ] Every time a reference field is declared inside a `struct`
-- [ ] When passing arguments to asynchronous Tokio tasks
+- **A)** During a partial move, when one field is moved by value while another field is borrowed by reference
+- **B)** Every time a reference field is declared inside a `struct`
+- **C)** When passing arguments to asynchronous Tokio tasks
+
+<details>
+<summary>Show answer</summary>
+
+**A)** During a partial move, when one field is moved by value while another field is borrowed by reference
+
+When destructuring a struct by value, moving one field (`move`) while borrowing another (`ref`), Match Ergonomics cannot be applied to the whole struct because that would prevent moving the owned field.
+
+</details>
 
 **8. What does the pattern `[first, rest @ ..]` do when matching a slice (Slice Patterns)?**
 
-- [ ] Copies the slice into a `VecDeque` ring buffer
-- [ ] Extracts the first element into `first` and binds the remaining tail slice to the `rest` variable
-- [ ] Compares the first and last elements of the array for equality
+- **A)** Copies the slice into a `VecDeque` ring buffer
+- **B)** Extracts the first element into `first` and binds the remaining tail slice to the `rest` variable
+- **C)** Compares the first and last elements of the array for equality
+
+<details>
+<summary>Show answer</summary>
+
+**B)** Extracts the first element into `first` and binds the remaining tail slice to the `rest` variable
+
+The `rest @ ..` syntax in slice pattern matching binds the variable-length tail of the slice to the `rest` variable.
+
+</details>
 

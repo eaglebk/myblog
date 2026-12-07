@@ -8,6 +8,8 @@
 - **Tags:** technology, start
 
 ---
+
+
 Недавно баловался с сервисом генерации песен [suno](https://suno.com/) и создал стебный альбом "Код ночи". Приятного прослушивания 😄 
 
 [ссылка на audiomack](https://audiomack.com/eagle2000-1/album/night-code)

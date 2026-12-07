@@ -8,6 +8,8 @@
 - **Tags:** dart, dev
 
 ---
+
+
 ## Введение:
 Сегодня я расскажу вам о том, как можно объединить несколько потоков данных Stream в Dart, сохраняя при этом их идентичность. Это полезно, если вы создаете систему реального времени, где данные поступают из разных источников и вам важно знать, откуда они пришли. Давайте начнем!
 
@@ -204,15 +206,33 @@ Stream<int> getMotionStream() async* {
 
 **1. Какой класс из пакета async позволяет объединять несколько Stream в единый поток?**
 
-- [ ] StreamController
-- [ ] StreamGroup
-- [ ] FutureGroup
-- [ ] StreamZip
+- **A)** StreamController
+- **B)** StreamGroup
+- **C)** FutureGroup
+- **D)** StreamZip
+
+<details>
+<summary>Показать ответ</summary>
+
+**B)** StreamGroup
+
+StreamGroup позволяет добавлять несколько потоков (StreamGroup.add) и читать их как один общий поток.
+
+</details>
 
 **2. Чем отличаются одиночные потоки (Single-subscription) от Broadcast Stream в Dart?**
 
-- [ ] Single-subscription допускает только одного слушателя, а Broadcast — нескольких
-- [ ] Single-subscription работает только асинхронно
-- [ ] Broadcast Stream нельзя отменить
-- [ ] Ничем не отличаются
+- **A)** Single-subscription допускает только одного слушателя, а Broadcast — нескольких
+- **B)** Single-subscription работает только асинхронно
+- **C)** Broadcast Stream нельзя отменить
+- **D)** Ничем не отличаются
+
+<details>
+<summary>Показать ответ</summary>
+
+**A)** Single-subscription допускает только одного слушателя, а Broadcast — нескольких
+
+Single-subscription Stream допускает только одного слушателя, повторная подписка вызовет StateError.
+
+</details>
 

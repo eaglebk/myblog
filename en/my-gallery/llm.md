@@ -8,7 +8,9 @@
 - **Tags:** photography
 
 ---
-{{< lead >}}
+
+
+
 I am a big photography enthusiast, sometimes I even manage to catch an interesting shot 📸
 
 On this page, recently shot or past photos will appear.
@@ -17,7 +19,7 @@ They will be placed as a grid gallery.
 I also saved [articles from my old social group on photography]({{< relref "/photography" >}}). I plan to post them here in the blog soon.
 
 Enjoy the view!
-{{< /lead >}}
+
 
 <div class="gallery-filters flex flex-wrap gap-2 mb-6 justify-center">
   <button class="filter-btn is-active" data-filter="all">All</button>

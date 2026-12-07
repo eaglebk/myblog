@@ -8,6 +8,8 @@
 - **Tags:** rust, dev, files, builder-pattern, path, pathbuf
 
 ---
+
+
 ## Introduction
 
 Almost every CLI tool, web service, or database eventually hits disk I/O. In Rust, the filesystem API is designed to avoid redundant allocations and prevent accidental descriptor bugs.
@@ -27,7 +29,10 @@ On Windows, the equivalent kernel identifier is a `HANDLE`. Rust's `std::fs::Fil
 
 #### How to Inspect File Descriptors in the Terminal
 
-{{< spoiler title="Linux and macOS: listing open file descriptors" >}}
+
+<details>
+<summary>Linux and macOS: listing open file descriptors</summary>
+
 On Linux, a process's open descriptors appear as symlinks inside `/proc/<PID>/fd`. You can bind a test file to descriptor `3` directly in your shell and inspect the table:
 
 ```bash
@@ -44,9 +49,14 @@ lsof -p $$
 # 3. Close descriptor 3 and remove the test file
 exec 3>&- && rm test.log
 ```
-{{< /spoiler >}}
 
-{{< spoiler title="Windows: inspecting open HANDLEs" >}}
+</details>
+
+
+
+<details>
+<summary>Windows: inspecting open HANDLEs</summary>
+
 Windows does not expose `/proc`, so you can inspect open `HANDLE`s in two ways:
 1. **Built-in Resource Monitor:** run `resmon.exe` from PowerShell or `Win + R`, open the **CPU** tab, and check **Associated Handles** to see every file handle held by a process.
 2. **In PowerShell / CMD** using Microsoft Sysinternals `handle.exe`:
@@ -54,14 +64,16 @@ Windows does not expose `/proc`, so you can inspect open `HANDLE`s in two ways:
    # Show all open handles for notepad.exe
    handle.exe -p notepad.exe
    ```
-{{< /spoiler >}}
+
+</details>
+
 
 ### Mapping to POSIX System Calls
 At the OS level, Unix/POSIX and Windows require access bitmasks when opening a file via `open(2)` or `CreateFileW`.
 
-{{< alert "comment" >}}
-**What is POSIX?** It is a family of standards for Unix-like operating systems (such as Linux, macOS, and FreeBSD) that defines common system calls and constants for files, processes, and sockets. Windows uses its own native API (`CreateFileW`), and Rust's standard library automatically translates `File::options()` into the right OS-specific flags for each platform.
-{{< /alert >}}
+
+> 💬 **What is POSIX?** It is a family of standards for Unix-like operating systems (such as Linux, macOS, and FreeBSD) that defines common system calls and constants for files, processes, and sockets. Windows uses its own native API (`CreateFileW`), and Rust's standard library automatically translates `File::options()` into the right OS-specific flags for each platform.
+
 
 In POSIX, these flags are represented as constants:
 - `O_RDONLY` - open for reading only.
@@ -93,9 +105,9 @@ let mut file = File::options()
 
 Each method updates the builder's internal state and returns `&mut Self`, while the final `.open()` call executes the OS syscall.
 
-{{< alert "comment" >}}
-**How do you create a file without overwriting an existing one?** If you first check `if !path.exists()` and then call `File::create()`, another process can create a file with the same name in between those two steps, and your code will silently overwrite it (a TOCTOU race condition: Time-of-Check to Time-of-Use). Use `.create_new(true)` instead: the OS performs the existence check and file creation as a single atomic step, returning `AlreadyExists` if the file is already there (which maps to `O_CREAT | O_EXCL` on POSIX).
-{{< /alert >}}
+
+> 💬 **How do you create a file without overwriting an existing one?** If you first check `if !path.exists()` and then call `File::create()`, another process can create a file with the same name in between those two steps, and your code will silently overwrite it (a TOCTOU race condition: Time-of-Check to Time-of-Use). Use `.create_new(true)` instead: the OS performs the existence check and file creation as a single atomic step, returning `AlreadyExists` if the file is already there (which maps to `O_CREAT | O_EXCL` on POSIX).
+
 
 ### Common Pitfalls with Descriptors and `File::options()`
 - **Writing to a read-only file (`os error 9`):** if you open a file with `File::open("app.log")` and try to `writeln!` to it, Unix/Linux fails with `Bad file descriptor (os error 9)` (on Windows, `os error 5`, Access Denied) because that descriptor lacks write permissions.
@@ -276,103 +288,256 @@ Take a quick quiz on file modes, `Path` / `PathBuf`, and `AsRef<Path>`:
 
 **1. What is the main advantage of `File::options()` when opening files?**
 
-- [ ] It automatically compresses files with gzip
-- [ ] It applies the Builder pattern, offering clear, chainable methods to configure file descriptor flags (`.create(true).append(true)`)
-- [ ] It replaces OS system calls with an in-memory emulator
+- **A)** It automatically compresses files with gzip
+- **B)** It applies the Builder pattern, offering clear, chainable methods to configure file descriptor flags (`.create(true).append(true)`)
+- **C)** It replaces OS system calls with an in-memory emulator
+
+<details>
+<summary>Show answer</summary>
+
+**B)** It applies the Builder pattern, offering clear, chainable methods to configure file descriptor flags (`.create(true).append(true)`)
+
+The Builder pattern (covered in [The Builder Pattern in Rust](../rust-builder/)) in `File::options()` provides an ergonomic way to combine access modes.
+
+</details>
 
 **2. What is the difference between `Path` and `PathBuf`?**
 
-- [ ] `Path` is only for files, while `PathBuf` is only for directories
-- [ ] `Path` is only available in test builds
-- [ ] `Path` is an unsized, borrowed path slice (like `&str`), while `PathBuf` is an owned, heap-allocated path (like `String`)
+- **A)** `Path` is only for files, while `PathBuf` is only for directories
+- **B)** `Path` is only available in test builds
+- **C)** `Path` is an unsized, borrowed path slice (like `&str`), while `PathBuf` is an owned, heap-allocated path (like `String`)
+
+<details>
+<summary>Show answer</summary>
+
+**C)** `Path` is an unsized, borrowed path slice (like `&str`), while `PathBuf` is an owned, heap-allocated path (like `String`)
+
+`Path` and `PathBuf` mirror `&str` and `String` in Rust's type system.
+
+</details>
 
 **3. Why should function parameters accept `impl AsRef<Path>`?**
 
-- [ ] It lets callers pass `&str`, `String`, `&Path`, or `PathBuf` without manual conversions
-- [ ] It speeds up reading files from NVMe SSDs
-- [ ] It prevents permission-denied errors at compile time
+- **A)** It lets callers pass `&str`, `String`, `&Path`, or `PathBuf` without manual conversions
+- **B)** It speeds up reading files from NVMe SSDs
+- **C)** It prevents permission-denied errors at compile time
+
+<details>
+<summary>Show answer</summary>
+
+**A)** It lets callers pass `&str`, `String`, `&Path`, or `PathBuf` without manual conversions
+
+`AsRef<Path>` bridges string types and path types, making library APIs ergonomic with zero extra allocations.
+
+</details>
 
 **4. Which `File::options()` method atomically creates a new file and fails with `AlreadyExists` if it already exists?**
 
-- [ ] `.truncate(true)`
-- [ ] `.append(true)`
-- [ ] `.create_new(true)` (maps to `O_CREAT | O_EXCL` on POSIX)
+- **A)** `.truncate(true)`
+- **B)** `.append(true)`
+- **C)** `.create_new(true)` (maps to `O_CREAT | O_EXCL` on POSIX)
+
+<details>
+<summary>Show answer</summary>
+
+**C)** `.create_new(true)` (maps to `O_CREAT | O_EXCL` on POSIX)
+
+`.create_new(true)` prevents TOCTOU race conditions, which is essential for lock files.
+
+</details>
 
 **5. What does `.append(true)` (`O_APPEND` on POSIX) do when opening a file?**
 
-- [ ] Overwrites the file from the beginning, erasing existing data
-- [ ] Opens the file in read-only mode
-- [ ] Appends all writes strictly to the end of the file without erasing existing content
+- **A)** Overwrites the file from the beginning, erasing existing data
+- **B)** Opens the file in read-only mode
+- **C)** Appends all writes strictly to the end of the file without erasing existing content
+
+<details>
+<summary>Show answer</summary>
+
+**C)** Appends all writes strictly to the end of the file without erasing existing content
+
+`.append(true)` moves the write position to the end of the file, which is ideal for log files.
+
+</details>
 
 **6. What happens when you open an existing non-empty file with `.truncate(true)` (`O_TRUNC`)?**
 
-- [ ] Its size is reset to 0 bytes upon opening
-- [ ] The file is copied into the system temp directory
-- [ ] Writes are appended to the end of the file
+- **A)** Its size is reset to 0 bytes upon opening
+- **B)** The file is copied into the system temp directory
+- **C)** Writes are appended to the end of the file
+
+<details>
+<summary>Show answer</summary>
+
+**A)** Its size is reset to 0 bytes upon opening
+
+`O_TRUNC` truncates an existing file to zero length when opened for writing.
+
+</details>
 
 **7. Why can't you declare a bare `let p: Path;` variable directly on the stack in Rust?**
 
-- [ ] `Path` requires administrator privileges to allocate
-- [ ] `Path` is a DST (Dynamically Sized Type), so the compiler does not know how many bytes to reserve on the stack
-- [ ] `Path` can only exist inside `async` functions
+- **A)** `Path` requires administrator privileges to allocate
+- **B)** `Path` is a DST (Dynamically Sized Type), so the compiler does not know how many bytes to reserve on the stack
+- **C)** `Path` can only exist inside `async` functions
+
+<details>
+<summary>Show answer</summary>
+
+**B)** `Path` is a DST (Dynamically Sized Type), so the compiler does not know how many bytes to reserve on the stack
+
+The byte length of a `Path` is only known at runtime, so it always lives behind a pointer such as `&Path` or `Box<Path>`.
+
+</details>
 
 **8. What does `&Path` store under the hood?**
 
-- [ ] Only a 64-bit memory address
-- [ ] Only the byte length of the path
-- [ ] A fat pointer containing both the memory address and the byte length
+- **A)** Only a 64-bit memory address
+- **B)** Only the byte length of the path
+- **C)** A fat pointer containing both the memory address and the byte length
+
+<details>
+<summary>Show answer</summary>
+
+**C)** A fat pointer containing both the memory address and the byte length
+
+Because `Path` is a DST, `&Path` is a fat pointer carrying both the data pointer and the length.
+
+</details>
 
 **9. What is the TOCTOU (Time-of-Check to Time-of-Use) bug in `if !path.exists() { File::create(path)?; }`?**
 
-- [ ] Between `exists()` and `File::create()`, another process can create the file and your code will overwrite it
-- [ ] `exists()` always returns `false` on Windows
-- [ ] `File::create()` cannot create files in the working directory
+- **A)** Between `exists()` and `File::create()`, another process can create the file and your code will overwrite it
+- **B)** `exists()` always returns `false` on Windows
+- **C)** `File::create()` cannot create files in the working directory
+
+<details>
+<summary>Show answer</summary>
+
+**A)** Between `exists()` and `File::create()`, another process can create the file and your code will overwrite it
+
+Checking and creating in two separate calls is not atomic. Use `.create_new(true)` instead.
+
+</details>
 
 **10. What does `path.push("app.log")` do on a `PathBuf`?**
 
-- [ ] Creates an empty `app.log` file on disk
-- [ ] Appends a path segment using the current OS separator (`/` or `\`)
-- [ ] Removes the last path component
+- **A)** Creates an empty `app.log` file on disk
+- **B)** Appends a path segment using the current OS separator (`/` or `\`)
+- **C)** Removes the last path component
+
+<details>
+<summary>Show answer</summary>
+
+**B)** Appends a path segment using the current OS separator (`/` or `\`)
+
+`PathBuf::push` only mutates the in-memory path buffer and automatically inserts the right OS separator.
+
+</details>
 
 **11. Does calling `path.set_extension("json")` on a `PathBuf` rename the actual file on disk?**
 
-- [ ] Yes, it immediately renames the file on the filesystem
-- [ ] No, it only updates the in-memory path inside `PathBuf`
-- [ ] Yes, if the file was opened with `.write(true)`
+- **A)** Yes, it immediately renames the file on the filesystem
+- **B)** No, it only updates the in-memory path inside `PathBuf`
+- **C)** Yes, if the file was opened with `.write(true)`
+
+<details>
+<summary>Show answer</summary>
+
+**B)** No, it only updates the in-memory path inside `PathBuf`
+
+`PathBuf` never touches the disk; use `std::fs::rename` to rename an actual file.
+
+</details>
 
 **12. Why are `Path` and `PathBuf` built on `OsStr` / `OsString` instead of `str` / `String`?**
 
-- [ ] Because OS file paths are not guaranteed to be valid UTF-8
-- [ ] Because `String` cannot contain slash characters in Rust
-- [ ] Because `OsStr` always fits in 8 bytes
+- **A)** Because OS file paths are not guaranteed to be valid UTF-8
+- **B)** Because `String` cannot contain slash characters in Rust
+- **C)** Because `OsStr` always fits in 8 bytes
+
+<details>
+<summary>Show answer</summary>
+
+**A)** Because OS file paths are not guaranteed to be valid UTF-8
+
+Filenames on Unix and Windows can contain byte sequences that are not valid UTF-8, so paths wrap `OsStr`.
+
+</details>
 
 **13. How do `File::open(path)` and `File::create(path)` differ from `File::options()`?**
 
-- [ ] `File::open` and `File::create` use fixed flag presets, whereas `File::options()` lets you combine flags freely
-- [ ] `File::open` only works on Linux while `File::options()` only works on Windows
-- [ ] `File::options()` does not return `std::io::Result`
+- **A)** `File::open` and `File::create` use fixed flag presets, whereas `File::options()` lets you combine flags freely
+- **B)** `File::open` only works on Linux while `File::options()` only works on Windows
+- **C)** `File::options()` does not return `std::io::Result`
+
+<details>
+<summary>Show answer</summary>
+
+**A)** `File::open` and `File::create` use fixed flag presets, whereas `File::options()` lets you combine flags freely
+
+`File::open` opens read-only, `File::create` opens write-only with create+truncate, and `File::options()` gives full control.
+
+</details>
 
 **14. What does each configuration method on `File::options()` (such as `.read(true)` or `.create(true)`) return before `.open()` is called?**
 
-- [ ] A ready-to-use `File` handle
-- [ ] `&mut Self` so you can chain more options
-- [ ] A boolean `true` or `false`
+- **A)** A ready-to-use `File` handle
+- **B)** `&mut Self` so you can chain more options
+- **C)** A boolean `true` or `false`
+
+<details>
+<summary>Show answer</summary>
+
+**B)** `&mut Self` so you can chain more options
+
+Returning `&mut Self` enables method chaining, and the OS syscall only happens when `.open(path)` is called.
+
+</details>
 
 **15. What is a file descriptor (`fd`) on Unix/POSIX systems?**
 
-- [ ] An integer index into the process's open-resource table used by the OS to identify an open file, socket, or pipe
-- [ ] A filename together with its extension
-- [ ] A hidden metadata file stored next to the binary
+- **A)** An integer index into the process's open-resource table used by the OS to identify an open file, socket, or pipe
+- **B)** A filename together with its extension
+- **C)** A hidden metadata file stored next to the binary
+
+<details>
+<summary>Show answer</summary>
+
+**A)** An integer index into the process's open-resource table used by the OS to identify an open file, socket, or pipe
+
+The OS returns an integer `fd` that subsequent read and write syscalls use to refer to the open resource.
+
+</details>
 
 **16. How does `std::fs::File` prevent file descriptor leaks in Rust?**
 
-- [ ] By periodically restarting the process
-- [ ] Through RAII and `Drop`: when `File` leaves scope, the OS descriptor is closed automatically
-- [ ] By capping every file at 1 KB
+- **A)** By periodically restarting the process
+- **B)** Through RAII and `Drop`: when `File` leaves scope, the OS descriptor is closed automatically
+- **C)** By capping every file at 1 KB
+
+<details>
+<summary>Show answer</summary>
+
+**B)** Through RAII and `Drop`: when `File` leaves scope, the OS descriptor is closed automatically
+
+When a `File` value is dropped at the end of its scope, Rust automatically closes the underlying OS handle.
+
+</details>
 
 **17. Which three standard file descriptors are open by default when a process starts?**
 
-- [ ] `0` for `stdin`, `1` for `stdout`, `2` for `stderr`
-- [ ] `1` for `config`, `2` for `temp`, `3` for `log`
-- [ ] None; a process must open every stream manually
+- **A)** `0` for `stdin`, `1` for `stdout`, `2` for `stderr`
+- **B)** `1` for `config`, `2` for `temp`, `3` for `log`
+- **C)** None; a process must open every stream manually
+
+<details>
+<summary>Show answer</summary>
+
+**A)** `0` for `stdin`, `1` for `stdout`, `2` for `stderr`
+
+Standard input, output, and error always occupy `0`, `1`, and `2`, so newly opened files typically start at `3`.
+
+</details>
 

@@ -8,6 +8,8 @@
 - **Tags:** swift
 
 ---
+
+
 Буквально недавно был анонсирован набор уроков для Swift и SwiftUI - https://developer.apple.com/tutorials/develop-in-swift
 
 {{< figure

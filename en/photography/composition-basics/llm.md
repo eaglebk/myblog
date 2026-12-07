@@ -8,6 +8,8 @@
 - **Tags:** photography, tips
 
 ---
+
+
 Composition is how the elements of a frame are arranged relative to each other. One of the simplest and most effective ways to improve your shots is to use the **rule of thirds**.
 
 ## What is the rule of thirds?

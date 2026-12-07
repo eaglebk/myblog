@@ -8,6 +8,8 @@
 - **Tags:** photography, tips, technique
 
 ---
+
+
 There is a very popular myth among beginner photographers: *“Once I buy an expensive DSLR or mirrorless camera, my photos will instantly become masterpieces!”*
 
 But reality is harsh. The art of photography is built on understanding light, composition, and knowing how to control your equipment. An expensive camera in the hands of someone who doesn't know how to use it becomes nothing more than a heavy, overpriced point-and-shoot camera with a bunch of confusing buttons.

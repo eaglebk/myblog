@@ -7,7 +7,9 @@
 
 - **Tags:** rust, dev, traits, memory, middle
 
----## Introduction
+---
+
+## Introduction
 
 In our previous articles: [RAII, Box, and Deref](../rust-raii-box-deref) and [Introduction to Traits](../rust-traits), we explored basic traits and heap allocations via `Box<T>`. By default, Rust strives to make your code as fast as possible: when using generic types, the compiler performs **monomorphization**. It takes a function and generates a concrete copy for every single type used, producing direct, zero-cost function calls.
 
@@ -360,32 +362,77 @@ Take a short quiz to test your understanding of trait objects, fat pointers, and
 
 **1. What is the key difference between DSTs (Dynamically Sized Types) and regular Sized types?**
 
-- [ ] DST types can only be located on the stack, while Sized types are on the heap
-- [ ] DSTs have a size unknown at compile time. They cannot be stored directly on the stack or passed by value; they must be accessed behind pointers
-- [ ] The compiler generates separate copies of functions for DST types during monomorphization
+- **A)** DST types can only be located on the stack, while Sized types are on the heap
+- **B)** DSTs have a size unknown at compile time. They cannot be stored directly on the stack or passed by value; they must be accessed behind pointers
+- **C)** The compiler generates separate copies of functions for DST types during monomorphization
+
+<details>
+<summary>Show answer</summary>
+
+**B)** DSTs have a size unknown at compile time. They cannot be stored directly on the stack or passed by value; they must be accessed behind pointers
+
+The size of DST types (such as `str`, `[T]`, or `dyn Trait`) is determined only at runtime, so the compiler cannot allocate a fixed stack frame for them. They are always used behind pointers.
+
+</details>
 
 **2. What does a Fat Pointer to a trait object consist of in Rust?**
 
-- [ ] A pointer to the object's data in memory and a pointer to the virtual method table (vtable)
-- [ ] A pointer to the data and the length of the object (number of elements)
-- [ ] A pointer to the vtable and the number of methods in the trait
+- **A)** A pointer to the object's data in memory and a pointer to the virtual method table (vtable)
+- **B)** A pointer to the data and the length of the object (number of elements)
+- **C)** A pointer to the vtable and the number of methods in the trait
+
+<details>
+<summary>Show answer</summary>
+
+**A)** A pointer to the object's data in memory and a pointer to the virtual method table (vtable)
+
+A fat pointer to a trait object takes 16 bytes (two machine words on 64-bit architecture) and contains the address of the object itself on the heap or stack plus the address of the static vtable.
+
+</details>
 
 **3. Which information is NOT stored in the vtable for a trait object?**
 
-- [ ] A pointer to the destructor (Drop) for cleaning up memory
-- [ ] The size and alignment requirements of the concrete type in memory
-- [ ] String names of methods for dynamic lookup by name at runtime
-- [ ] Addresses of compiled methods implementing the trait
+- **A)** A pointer to the destructor (Drop) for cleaning up memory
+- **B)** The size and alignment requirements of the concrete type in memory
+- **C)** String names of methods for dynamic lookup by name at runtime
+- **D)** Addresses of compiled methods implementing the trait
+
+<details>
+<summary>Show answer</summary>
+
+**C)** String names of methods for dynamic lookup by name at runtime
+
+Vtables do not contain method names. Function calls are resolved via fixed numeric offsets (indices in the vtable) calculated at compile time, providing high performance.
+
+</details>
 
 **4. Which trait property violates Object Safety and prevents creating a `dyn Trait`?**
 
-- [ ] Having methods that accept a mutable reference `&mut self`
-- [ ] Having associated types
-- [ ] Having static methods (without a `self` argument) that lack a `where Self: Sized` bound
+- **A)** Having methods that accept a mutable reference `&mut self`
+- **B)** Having associated types
+- **C)** Having static methods (without a `self` argument) that lack a `where Self: Sized` bound
+
+<details>
+<summary>Show answer</summary>
+
+**C)** Having static methods (without a `self` argument) that lack a `where Self: Sized` bound
+
+Functions without `self` cannot be invoked on a trait object at runtime because the compiler cannot retrieve a vtable without an object instance. If such a method is not isolated via `where Self: Sized`, the trait becomes object-unsafe.
+
+</details>
 
 **5. How does the compiler know how many bytes of memory to free in the allocator when dropping `Box<dyn Trait>`?**
 
-- [ ] The size is calculated by scanning the heap memory bytes
-- [ ] The allocator tracks all allocation sizes without Rust's involvement
-- [ ] The compiler reads the size and alignment of the concrete type from the object's vtable
+- **A)** The size is calculated by scanning the heap memory bytes
+- **B)** The allocator tracks all allocation sizes without Rust's involvement
+- **C)** The compiler reads the size and alignment of the concrete type from the object's vtable
+
+<details>
+<summary>Show answer</summary>
+
+**C)** The compiler reads the size and alignment of the concrete type from the object's vtable
+
+The vtable of a trait object stores metadata of the concrete type (size and align). When destroying `Box<dyn Trait>`, the runtime retrieves these values from the vtable and passes them to `__rust_dealloc(ptr, size, align)`.
+
+</details>
 

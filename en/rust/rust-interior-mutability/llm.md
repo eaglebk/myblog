@@ -7,7 +7,9 @@
 
 - **Tags:** rust, dev, memory, interior-mutability, refcell
 
----## Introduction
+---
+
+## Introduction
 
 Usually, the borrow checker acts strictly: if a variable is declared without `mut`, the compiler will never allow modifying its fields through an immutable reference `&T`. This is standard **Inherited Mutability**.
 
@@ -335,120 +337,273 @@ Take a short interactive quiz on interior mutability:
 
 **1. What is the core purpose of the Interior Mutability pattern in Rust?**
 
-- [ ] Automatically copying all local variables onto the heap
-- [ ] Mutating inner data of a structure through an immutable &self reference
-- [ ] Bypassing compile-time type checking completely
-- [ ] Increasing stack allocation limits for large structs
+- **A)** Automatically copying all local variables onto the heap
+- **B)** Mutating inner data of a structure through an immutable &self reference
+- **C)** Bypassing compile-time type checking completely
+- **D)** Increasing stack allocation limits for large structs
+
+<details>
+<summary>Show answer</summary>
+
+**B)** Mutating inner data of a structure through an immutable &self reference
+
+The Interior Mutability pattern allows mutating an object's inner state through an immutable reference (`&self`) when required by system architecture.
+
+</details>
 
 **2. Which `Cell<T>` method extracts the inner value while replacing it with `T::default()`?**
 
-- [ ] Cell::take()
-- [ ] Cell::get()
-- [ ] Cell::replace()
-- [ ] Cell::drop()
+- **A)** Cell::take()
+- **B)** Cell::get()
+- **C)** Cell::replace()
+- **D)** Cell::drop()
+
+<details>
+<summary>Show answer</summary>
+
+**A)** Cell::take()
+
+The `take()` method extracts the value from a `Cell`, leaving `Default::default()` in its place.
+
+</details>
 
 **3. What is the primary distinction between `RefCell<T>` and `Cell<T>`?**
 
-- [ ] Cell compiles directly into unsafe unverified code
-- [ ] RefCell issues temporary smart references (Ref/RefMut) to complex inner objects, whereas Cell copies or moves values as a whole
-- [ ] RefCell cannot hold standard data structures
-- [ ] Cell can only be used with String vectors
+- **A)** Cell compiles directly into unsafe unverified code
+- **B)** RefCell issues temporary smart references (Ref/RefMut) to complex inner objects, whereas Cell copies or moves values as a whole
+- **C)** RefCell cannot hold standard data structures
+- **D)** Cell can only be used with String vectors
+
+<details>
+<summary>Show answer</summary>
+
+**B)** RefCell issues temporary smart references (Ref/RefMut) to complex inner objects, whereas Cell copies or moves values as a whole
+
+`Cell<T>` never hands out references and operates via full value copies/moves, whereas `RefCell<T>` issues temporary smart references (`Ref<T>` and `RefMut<T>`).
+
+</details>
 
 **4. What happens at runtime if `.borrow_mut()` is called on a `RefCell` while a previous mutable borrow is still active?**
 
-- [ ] The compiler fails the build
-- [ ] The thread blocks until the reference is released
-- [ ] The program panics at runtime (Already borrowed panic)
-- [ ] Data is automatically cloned in memory
+- **A)** The compiler fails the build
+- **B)** The thread blocks until the reference is released
+- **C)** The program panics at runtime (Already borrowed panic)
+- **D)** Data is automatically cloned in memory
+
+<details>
+<summary>Show answer</summary>
+
+**C)** The program panics at runtime (Already borrowed panic)
+
+`RefCell` enforces borrow rules at runtime. Requesting a second mutable borrow while one is active causes an immediate runtime panic.
+
+</details>
 
 **5. What constraint must type `T` satisfy to invoke the `.get()` method on `Cell<T>`?**
 
-- [ ] Type T must implement the Copy trait
-- [ ] Type T must be wrapped inside an Option
-- [ ] Type T must implement the Display trait
-- [ ] Type T must be stored exclusively on the heap
+- **A)** Type T must implement the Copy trait
+- **B)** Type T must be wrapped inside an Option
+- **C)** Type T must implement the Display trait
+- **D)** Type T must be stored exclusively on the heap
+
+<details>
+<summary>Show answer</summary>
+
+**A)** Type T must implement the Copy trait
+
+The `Cell::get()` method returns a copy of the inner value, so it is only available for types implementing the `Copy` trait.
+
+</details>
 
 **6. When is `Cell<u32>` preferable over `RefCell<u32>`?**
 
-- [ ] When long-lived references to inner elements are needed
-- [ ] When a counter or flag is needed with zero runtime overhead and guaranteed panic-free execution
-- [ ] When data must be shared across threads
-- [ ] Never, RefCell is always superior
+- **A)** When long-lived references to inner elements are needed
+- **B)** When a counter or flag is needed with zero runtime overhead and guaranteed panic-free execution
+- **C)** When data must be shared across threads
+- **D)** Never, RefCell is always superior
+
+<details>
+<summary>Show answer</summary>
+
+**B)** When a counter or flag is needed with zero runtime overhead and guaranteed panic-free execution
+
+For scalar `Copy` types like `u32` or `bool`, `Cell` is preferred: it has zero runtime counters and cannot panic.
+
+</details>
 
 **7. What type does the `.borrow_mut()` method on `RefCell<T>` return?**
 
-- [ ] A raw mutable reference &mut T
-- [ ] A RefMut<T> smart wrapper that decrements the borrow counter when dropped
-- [ ] A raw pointer *mut T
-- [ ] A new RefCell<T> instance
+- **A)** A raw mutable reference &mut T
+- **B)** A RefMut<T> smart wrapper that decrements the borrow counter when dropped
+- **C)** A raw pointer *mut T
+- **D)** A new RefCell<T> instance
+
+<details>
+<summary>Show answer</summary>
+
+**B)** A RefMut<T> smart wrapper that decrements the borrow counter when dropped
+
+The `borrow_mut()` method returns a `RefMut<T>` RAII wrapper. Upon going out of scope, its `drop()` implementation automatically releases the borrow.
+
+</details>
 
 **8. How can you attempt to borrow from a `RefCell<T>` safely without risking a runtime panic?**
 
-- [ ] Use try_borrow() and try_borrow_mut() methods which return a Result
-- [ ] Wrap the call inside an unsafe block
-- [ ] Invoke std::mem::forget on the handle
-- [ ] Use a panic_catch! macro
+- **A)** Use try_borrow() and try_borrow_mut() methods which return a Result
+- **B)** Wrap the call inside an unsafe block
+- **C)** Invoke std::mem::forget on the handle
+- **D)** Use a panic_catch! macro
+
+<details>
+<summary>Show answer</summary>
+
+**A)** Use try_borrow() and try_borrow_mut() methods which return a Result
+
+The `try_borrow()` and `try_borrow_mut()` methods return a `Result`, allowing applications to handle borrow conflicts gracefully.
+
+</details>
 
 **9. Which `Cell<T>` method inserts a new value into the container and returns the previously stored value?**
 
-- [ ] Cell::set()
-- [ ] Cell::get()
-- [ ] Cell::replace()
-- [ ] Cell::take()
+- **A)** Cell::set()
+- **B)** Cell::get()
+- **C)** Cell::replace()
+- **D)** Cell::take()
+
+<details>
+<summary>Show answer</summary>
+
+**C)** Cell::replace()
+
+The `replace(new_val)` method stores `new_val` inside the container and returns the old value that was previously held.
+
+</details>
 
 **10. What happens if `.borrow_mut()` is requested while an immutable reference from `.borrow()` is still active on `RefCell`?**
 
-- [ ] The compiler prevents the build
-- [ ] A runtime panic occurs because Rust borrow rules prohibit aliasing & and &mut
-- [ ] The request is silently ignored
-- [ ] The existing immutable reference is automatically invalidated
+- **A)** The compiler prevents the build
+- **B)** A runtime panic occurs because Rust borrow rules prohibit aliasing & and &mut
+- **C)** The request is silently ignored
+- **D)** The existing immutable reference is automatically invalidated
+
+<details>
+<summary>Show answer</summary>
+
+**B)** A runtime panic occurs because Rust borrow rules prohibit aliasing & and &mut
+
+Rust borrow rules apply at runtime in `RefCell`: you cannot acquire `borrow_mut()` while any `borrow()` reference remains active.
+
+</details>
 
 **11. What is the performance overhead of `Cell<T>` compared to a plain struct field?**
 
-- [ ] Significant overhead due to OS mutex locks
-- [ ] Zero-cost — in compiled code, Cell is represented as a plain value in memory
-- [ ] Continuous heap allocation overhead
-- [ ] 50% performance degradation on every access
+- **A)** Significant overhead due to OS mutex locks
+- **B)** Zero-cost — in compiled code, Cell is represented as a plain value in memory
+- **C)** Continuous heap allocation overhead
+- **D)** 50% performance degradation on every access
+
+<details>
+<summary>Show answer</summary>
+
+**B)** Zero-cost — in compiled code, Cell is represented as a plain value in memory
+
+`Cell<T>` is a transparent zero-cost wrapper with no extra runtime fields or performance overhead.
+
+</details>
 
 **12. What happens to a `RefCell` borrow counter when a `Ref` or `RefMut` object goes out of scope?**
 
-- [ ] The counter instantly resets to 0
-- [ ] Its Drop implementation automatically decrements the active borrow counter
-- [ ] The counter remains unchanged until process exit
-- [ ] The counter increments by 1
+- **A)** The counter instantly resets to 0
+- **B)** Its Drop implementation automatically decrements the active borrow counter
+- **C)** The counter remains unchanged until process exit
+- **D)** The counter increments by 1
+
+<details>
+<summary>Show answer</summary>
+
+**B)** Its Drop implementation automatically decrements the active borrow counter
+
+Following the RAII idiom, `Ref` and `RefMut` smart pointers decrement the borrow counter of `RefCell` in their `drop()` methods.
+
+</details>
 
 **13. Can `Cell<String>` be used with non-`Copy` types like `String`?**
 
-- [ ] Yes, but .get() is unavailable; mutation works via set(), replace(), and take()
-- [ ] No, Cell only works with f32 and u32 types
-- [ ] Yes, but only within unsafe blocks
-- [ ] No, the compiler rejects Cell<String> definitions
+- **A)** Yes, but .get() is unavailable; mutation works via set(), replace(), and take()
+- **B)** No, Cell only works with f32 and u32 types
+- **C)** Yes, but only within unsafe blocks
+- **D)** No, the compiler rejects Cell<String> definitions
+
+<details>
+<summary>Show answer</summary>
+
+**A)** Yes, but .get() is unavailable; mutation works via set(), replace(), and take()
+
+`Cell<String>` can be created and mutated via `set()` / `take()`, though calling `.get()` fails to compile since `String` does not implement `Copy`.
+
+</details>
 
 **14. Why does calling `let b1 = data.borrow_mut(); drop(b1); let b2 = data.borrow_mut();` NOT panic?**
 
-- [ ] The first borrow b1 ended and was released before b2 was requested
-- [ ] RefCell allows unlimited simultaneous mutable references
-- [ ] drop() disables borrow checking entirely
-- [ ] The compiler merges both borrows into one
+- **A)** The first borrow b1 ended and was released before b2 was requested
+- **B)** RefCell allows unlimited simultaneous mutable references
+- **C)** drop() disables borrow checking entirely
+- **D)** The compiler merges both borrows into one
+
+<details>
+<summary>Show answer</summary>
+
+**A)** The first borrow b1 ended and was released before b2 was requested
+
+Once the `RefMut` wrapper is dropped, the active borrow count returns to 0, allowing subsequent `borrow_mut()` calls to succeed.
+
+</details>
 
 **15. Which scenario is `RefCell<Vec<String>>` best suited for?**
 
-- [ ] A multithreaded server handling 100 concurrent threads
-- [ ] Computing compile-time numerical constants
-- [ ] A single-threaded service struct passed by &self that needs to append log entries to a vector
-- [ ] Creating global immutable constants
+- **A)** A multithreaded server handling 100 concurrent threads
+- **B)** Computing compile-time numerical constants
+- **C)** A single-threaded service struct passed by &self that needs to append log entries to a vector
+- **D)** Creating global immutable constants
+
+<details>
+<summary>Show answer</summary>
+
+**C)** A single-threaded service struct passed by &self that needs to append log entries to a vector
+
+`RefCell<Vec<String>>` is ideal for single-threaded services needing to accumulate log entries via `&self` methods.
+
+</details>
 
 **16. What is the result of invoking `Cell::set(new_val)` on a `Cell<u32>`?**
 
-- [ ] The previous value is overwritten with new_val
-- [ ] The method returns a Result error
-- [ ] The value is appended to an internal queue
-- [ ] Subsequent calls to the struct are blocked
+- **A)** The previous value is overwritten with new_val
+- **B)** The method returns a Result error
+- **C)** The value is appended to an internal queue
+- **D)** Subsequent calls to the struct are blocked
+
+<details>
+<summary>Show answer</summary>
+
+**A)** The previous value is overwritten with new_val
+
+The `set(val)` method completely replaces the inner value of the `Cell` container with `val`.
+
+</details>
 
 **17. Which fundamental Rust borrowing rule does `RefCell` defer to runtime?**
 
-- [ ] Either one mutable reference &mut T OR any number of immutable references &T
-- [ ] Variable names must be in uppercase
-- [ ] All custom structs must implement Copy
-- [ ] Stack variables are automatically moved to the heap
+- **A)** Either one mutable reference &mut T OR any number of immutable references &T
+- **B)** Variable names must be in uppercase
+- **C)** All custom structs must implement Copy
+- **D)** Stack variables are automatically moved to the heap
+
+<details>
+<summary>Show answer</summary>
+
+**A)** Either one mutable reference &mut T OR any number of immutable references &T
+
+`RefCell` enforces Rust's core aliasing rule at runtime: either a single `&mut T` or multiple `&T` references may exist at any given moment.
+
+</details>
 

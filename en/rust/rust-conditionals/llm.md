@@ -8,6 +8,8 @@
 - **Tags:** rust, dev
 
 ---
+
+
 ## Introduction: Code Blocks and Expressions
 
 In Rust, a code block is a fundamental syntactic unit. It does not merely group statements together; it is an expression that yields a value.
@@ -199,36 +201,36 @@ Take a quick interactive quiz to solidify your understanding of code blocks and 
 
 **1. What does the code block `{ let x = 5; x * 2; }` evaluate to?**
 
-- [ ] 10
-- [ ] 5
-- [ ] The unit type `()` (empty tuple)
-- [ ] A compiler error due to missing explicit return
+- **A)** 10
+- **B)** 5
+- **C)** The unit type `()` (empty tuple)
+- **D)** A compiler error due to missing explicit return
 
 **2. Which of the following conditions in an `if` expression will cause a compile error?**
 
-- [ ] if x != 0 { ... }
-- [ ] if x { ... } (where x is 1 of type i32)
-- [ ] if x > 5 && y < 10 { ... }
-- [ ] if true { ... }
+- **A)** if x != 0 { ... }
+- **B)** if x { ... } (where x is 1 of type i32)
+- **C)** if x > 5 && y < 10 { ... }
+- **D)** if true { ... }
 
 **3. What is the critical requirement for `if-else` branches when used as an expression to assign a value?**
 
-- [ ] They must return an integer type
-- [ ] They must be enclosed in parentheses
-- [ ] Both branches (if and else) must evaluate to identical types
-- [ ] The else branch must be omitted
+- **A)** They must return an integer type
+- **B)** They must be enclosed in parentheses
+- **C)** Both branches (if and else) must evaluate to identical types
+- **D)** The else branch must be omitted
 
 **4. What does `let u = if x > 100 { foo() };` evaluate to if foo() returns i32 and x is 50?**
 
-- [ ] 0
-- [ ] Option::None
-- [ ] A compilation error (type mismatch between i32 and ())
-- [ ] i32
+- **A)** 0
+- **B)** Option::None
+- **C)** A compilation error (type mismatch between i32 and ())
+- **D)** i32
 
 **5. Which logical operator combines multiple `let` pattern bindings and conditions in an `if let` chain?**
 
-- [ ] || (OR)
-- [ ] && (AND)
-- [ ] , (comma)
-- [ ] and
+- **A)** || (OR)
+- **B)** && (AND)
+- **C)** , (comma)
+- **D)** and
 

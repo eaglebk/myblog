@@ -8,6 +8,8 @@
 - **Tags:** rust, roadmap, ownership, traits, files, iterators
 
 ---
+
+
 Once the Rust posts here passed a couple dozen entries, reading them in reverse chronological order stopped making sense. I put together this map to group the English guides in learning order: core types and control flow first, then memory, traits, and file I/O.
 
 ## 1. Core Types and Control Flow

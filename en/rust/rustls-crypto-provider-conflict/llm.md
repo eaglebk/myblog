@@ -7,9 +7,11 @@
 
 - **Tags:** rust, dev, tls, cargo, debugging
 
----{{< lead >}}
+---
+
+
 "Production Pitfalls" - short breakdowns of non-obvious bugs I ran into myself, so you don't have to.
-{{< /lead >}}
+
 
 Today's pitfall is **`rustls`** and its `CryptoProvider`. Neither the compiler, nor `clippy`, nor local tests will catch this one.
 
@@ -19,11 +21,16 @@ Today's pitfall is **`rustls`** and its `CryptoProvider`. Neither the compiler, 
 
 I added one-time login-code emails to my HTTP backend built with the `Axum` framework. For sending mail, I used the `mail-send` crate (SMTP + STARTTLS + DKIM). Locally `cargo clippy` reported zero warnings. I built the Docker image, deployed it, and the healthcheck returned `200 OK`.
 
-{{< spoiler title="Quick recap: what SMTP, STARTTLS, and DKIM are" >}}
+
+<details>
+<summary>Quick recap: what SMTP, STARTTLS, and DKIM are</summary>
+
 - SMTP is the protocol for sending email between servers.
 - STARTTLS is an extension that upgrades a plain SMTP connection to an encrypted TLS session (which is the step where `rustls` kicked in).
 - DKIM is a cryptographic signature in the email headers that lets mail providers verify the message actually came from your domain and wasn't altered in transit.
-{{< /spoiler >}}
+
+</details>
+
 
 But the very first request to send a code returned:
 
@@ -46,9 +53,9 @@ or make sure exactly one of the 'aws-lc-rs' and 'ring' features is enabled.
 
 ## What a CryptoProvider is
 
-{{< alert "comment" >}}
-`rustls` is a modern TLS library written in Rust (a memory-safe alternative to OpenSSL). In the Rust ecosystem, HTTP clients, TLS-enabled databases, gRPC, and mail clients commonly use it under the hood.
-{{< /alert >}}
+
+> 💬 `rustls` is a modern TLS library written in Rust (a memory-safe alternative to OpenSSL). In the Rust ecosystem, HTTP clients, TLS-enabled databases, gRPC, and mail clients commonly use it under the hood.
+
 
 `rustls` used to take all of its cryptography from the `ring` crate.
 
@@ -57,9 +64,9 @@ Starting with 0.23, the crypto backend lives behind the `CryptoProvider` interfa
 - `ring` - the classic compact crypto library (Rust + assembly);
 - `aws-lc-rs` - AWS cryptography based on a BoringSSL fork (supports FIPS). This is what `rustls` enables by default today.
 
-{{< alert "comment" >}}
-CryptoProvider is a struct holding implementations for encryption, signature verification, and random number generation. `rustls` handles the TLS protocol itself and delegates all the math to the selected provider.
-{{< /alert >}}
+
+> 💬 CryptoProvider is a struct holding implementations for encryption, signature verification, and random number generation. `rustls` handles the TLS protocol itself and delegates all the math to the selected provider.
+
 
 When only one of these features ends up in the binary, `rustls` picks it as the default provider and the developer never notices.
 
@@ -82,9 +89,9 @@ To see who enables which feature:
 cargo tree -e features -i rustls@0.23.46
 ```
 
-{{< alert "lightbulb" >}}
-`cargo tree` prints your project's dependency list. The `-i` (invert) flag flips the output around: instead of showing what `rustls` depends on, it shows which packages from your `Cargo.toml` pulled it into the build. With `-e features`, you can see which dependency turned on `ring` and which turned on `aws-lc-rs`.
-{{< /alert >}}
+
+> 💡 `cargo tree` prints your project's dependency list. The `-i` (invert) flag flips the output around: instead of showing what `rustls` depends on, it shows which packages from your `Cargo.toml` pulled it into the build. With `-e features`, you can see which dependency turned on `ring` and which turned on `aws-lc-rs`.
+
 
 ---
 
@@ -94,9 +101,9 @@ cargo tree -e features -i rustls@0.23.46
 
 At startup my server connected to Postgres and MinIO inside the Docker network without TLS, so `rustls` was never touched. It was needed for the first time only when `mail-send` opened a secure connection to the recipient's mail server. At that moment the `tokio` task panicked, the connection dropped, and `nginx` returned `502`.
 
-{{< alert "fire" >}}
-A service can run without issues for months and then crash on its first HTTPS request to an external API. A healthcheck that only verifies "the process is alive and responding" won't catch it.
-{{< /alert >}}
+
+> 🔥 A service can run without issues for months and then crash on its first HTTPS request to an external API. A healthcheck that only verifies "the process is alive and responding" won't catch it.
+
 
 ---
 

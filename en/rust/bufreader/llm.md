@@ -7,7 +7,9 @@
 
 - **Tags:** rust, dev
 
----In this article, I explore why `BufReader` exists, how it operates internally, and what strategies exist for reading file streams in Rust. I compare different approaches and benchmark their exact execution times and system overhead.
+---
+
+In this article, I explore why `BufReader` exists, how it operates internally, and what strategies exist for reading file streams in Rust. I compare different approaches and benchmark their exact execution times and system overhead.
 
 > 🎙️ **Podcast Edition:** This article has an accompanying podcast episode with visual analogies and audio explanations.
 {{< audio src="/audio/Rust_details_1.mp3" caption="Podcast: Rust in Details (Episode 1) [RU]" >}}

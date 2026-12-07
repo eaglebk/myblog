@@ -8,9 +8,11 @@
 - **Tags:** flutter
 
 ---
-{{< lead >}}
+
+
+
 Генерация статического контента для сайта docs flutter
-{{< /lead >}}
+
 
 Static assets for embedding into docs.flutter.io [Assets for api docs repo](https://github.com/flutter/assets-for-api-docs/tree/main)
 

@@ -7,7 +7,9 @@
 
 - **Tags:** rust, dev, memory, raii, middle
 
----## Introduction
+---
+
+## Introduction
 
 When working with system resources—heap allocations, open file handles, or network sockets—one of the main challenges in programming is guaranteeing their timely and safe deallocation. Forgetting a `free()` call causes memory leaks, while premature deallocation leads to critical vulnerabilities like `use-after-free` or `double free`.
 
@@ -355,31 +357,76 @@ Take a short quiz to consolidate your understanding of RAII, `Box<T>`, and `Dere
 
 **1. What is the core idea of the RAII (Resource Acquisition Is Initialization) idiom in Rust?**
 
-- [ ] Resource allocation happens only at compile time, and cleanup occurs on system restart
-- [ ] Resource acquisition occurs during object initialization, and deallocation is guaranteed by the Drop destructor upon leaving scope
-- [ ] All objects are forcibly copied to the heap to prevent stack overflow
+- **A)** Resource allocation happens only at compile time, and cleanup occurs on system restart
+- **B)** Resource acquisition occurs during object initialization, and deallocation is guaranteed by the Drop destructor upon leaving scope
+- **C)** All objects are forcibly copied to the heap to prevent stack overflow
+
+<details>
+<summary>Show answer</summary>
+
+**B)** Resource acquisition occurs during object initialization, and deallocation is guaranteed by the Drop destructor upon leaving scope
+
+RAII binds resource lifetime to object lifetime. When an object leaves scope, an automatic `drop()` call cleans up memory or closes resources.
+
+</details>
 
 **2. What is the `Box::leak` method used for?**
 
-- [ ] To urgently move data from heap to stack
-- [ ] To intentionally bypass deallocation and obtain a reference with `'static` lifetime
-- [ ] To automatically optimize object memory size
+- **A)** To urgently move data from heap to stack
+- **B)** To intentionally bypass deallocation and obtain a reference with `'static` lifetime
+- **C)** To automatically optimize object memory size
+
+<details>
+<summary>Show answer</summary>
+
+**B)** To intentionally bypass deallocation and obtain a reference with `'static` lifetime
+
+`Box::leak` prevents the automatic `Drop` call for `Box<T>` and returns a static reference `&'static mut T`. This is useful for creating global configurations at runtime.
+
+</details>
 
 **3. What is the primary purpose of the `Deref` trait?**
 
-- [ ] Allowing cloning of any type without an explicit `.clone()` call
-- [ ] Overloading the dereference operator `*` and supporting implicit Deref Coercion
-- [ ] Automatic data wrapping on the stack
+- **A)** Allowing cloning of any type without an explicit `.clone()` call
+- **B)** Overloading the dereference operator `*` and supporting implicit Deref Coercion
+- **C)** Automatic data wrapping on the stack
+
+<details>
+<summary>Show answer</summary>
+
+**B)** Overloading the dereference operator `*` and supporting implicit Deref Coercion
+
+`Deref` allows accessing internal smart pointer data via `*` operator and implicitly coerces references like `&SmartPointer<T>` to `&T`.
+
+</details>
 
 **4. Which implicit type coercion (Deref Coercion) is supported by the Rust compiler?**
 
-- [ ] From an immutable reference `&T` to a mutable `&mut U`
-- [ ] From a mutable reference `&mut T` to a mutable `&mut U` (if `T: DerefMut<Target = U>`)
-- [ ] From string slice `&str` to `&mut String`
+- **A)** From an immutable reference `&T` to a mutable `&mut U`
+- **B)** From a mutable reference `&mut T` to a mutable `&mut U` (if `T: DerefMut<Target = U>`)
+- **C)** From string slice `&str` to `&mut String`
+
+<details>
+<summary>Show answer</summary>
+
+**B)** From a mutable reference `&mut T` to a mutable `&mut U` (if `T: DerefMut<Target = U>`)
+
+Rust allows Deref Coercion from `&T` to `&U`, `&mut T` to `&mut U`, and `&mut T` to `&U`. Coercing an immutable reference into a mutable one is forbidden for memory safety.
+
+</details>
 
 **5. Why does the compiler forbid calling the `res.drop()` method directly?**
 
-- [ ] The drop method does not exist at runtime
-- [ ] A direct call would lead to a double free error, as the destructor would still be called automatically at the end of the block
-- [ ] The drop method can only be called inside compiler-generated code
+- **A)** The drop method does not exist at runtime
+- **B)** A direct call would lead to a double free error, as the destructor would still be called automatically at the end of the block
+- **C)** The drop method can only be called inside compiler-generated code
+
+<details>
+<summary>Show answer</summary>
+
+**B)** A direct call would lead to a double free error, as the destructor would still be called automatically at the end of the block
+
+If explicit `res.drop()` were allowed, the object would be destroyed again at the end of the scope. For explicit early deallocation, `std::mem::drop(res)` is used.
+
+</details>
 

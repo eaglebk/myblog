@@ -7,7 +7,9 @@
 
 - **Tags:** rust, dev, traits, generics, middle
 
----## Introduction: Why Do We Need Traits?
+---
+
+## Introduction: Why Do We Need Traits?
 
 Imagine we are building a fitness application with different exercise types: `Pushups` and `Plank`. Both need to calculate calories burned, but do so using different logic:
 
@@ -539,32 +541,77 @@ Take a short quiz to consolidate your understanding of traits and static polymor
 
 **1. Why are traits needed in Rust?**
 
-- [ ] For dynamic memory allocation on the heap
-- [ ] To define behavioral contracts for types and implement static polymorphism without code duplication
-- [ ] For automatic resource release without the Drop trait
-- [ ] To hide private fields of a struct
+- **A)** For dynamic memory allocation on the heap
+- **B)** To define behavioral contracts for types and implement static polymorphism without code duplication
+- **C)** For automatic resource release without the Drop trait
+- **D)** To hide private fields of a struct
+
+<details>
+<summary>Show answer</summary>
+
+**B)** To define behavioral contracts for types and implement static polymorphism without code duplication
+
+Traits declare a set of methods (a behavior contract) that different data types can implement, enabling flexible and type-safe polymorphism.
+
+</details>
 
 **2. What is the key difference between an associated function and a trait method?**
 
-- [ ] An associated function does not take a self parameter and is called via Type::func(), whereas a method takes self and is called on an object instance via dot syntax
-- [ ] Methods cannot be overridden, but associated functions can
-- [ ] Associated functions can only return numeric types
+- **A)** An associated function does not take a self parameter and is called via Type::func(), whereas a method takes self and is called on an object instance via dot syntax
+- **B)** Methods cannot be overridden, but associated functions can
+- **C)** Associated functions can only return numeric types
+
+<details>
+<summary>Show answer</summary>
+
+**A)** An associated function does not take a self parameter and is called via Type::func(), whereas a method takes self and is called on an object instance via dot syntax
+
+Associated functions do not receive a self argument (acting like static methods) and are called using double colons (Dog::species()), whereas methods take self and are invoked on instances (dog.say()).
+
+</details>
 
 **3. What is the key difference between Copy and Clone traits?**
 
-- [ ] Clone executes automatically on assignment, while Copy requires a method call
-- [ ] Copy performs implicit bitwise copying (memcpy) at the compiler level changing move semantics, while Clone creates a copy via an explicit `.clone()` method call
-- [ ] Copy only works on the heap, while Clone works on the stack
+- **A)** Clone executes automatically on assignment, while Copy requires a method call
+- **B)** Copy performs implicit bitwise copying (memcpy) at the compiler level changing move semantics, while Clone creates a copy via an explicit `.clone()` method call
+- **C)** Copy only works on the heap, while Clone works on the stack
+
+<details>
+<summary>Show answer</summary>
+
+**B)** Copy performs implicit bitwise copying (memcpy) at the compiler level changing move semantics, while Clone creates a copy via an explicit `.clone()` method call
+
+Copy is a marker trait for automatic bitwise copying of data on assignment. Clone is a standard trait for explicit `.clone()` invocation with custom copy logic.
+
+</details>
 
 **4. How does `impl Trait` syntax in function arguments relate to Trait Bounds `<T: Trait>`?**
 
-- [ ] impl Trait switches the function to dynamic polymorphism via a vtable
-- [ ] impl Trait is syntactic sugar for Trait Bounds: the compiler converts it into a generic function and performs monomorphization
-- [ ] impl Trait forbids passing structs derived via `#[derive]`
+- **A)** impl Trait switches the function to dynamic polymorphism via a vtable
+- **B)** impl Trait is syntactic sugar for Trait Bounds: the compiler converts it into a generic function and performs monomorphization
+- **C)** impl Trait forbids passing structs derived via `#[derive]`
+
+<details>
+<summary>Show answer</summary>
+
+**B)** impl Trait is syntactic sugar for Trait Bounds: the compiler converts it into a generic function and performs monomorphization
+
+In function arguments, `fn foo(x: impl Trait)` is a convenient shorthand for `fn foo<T: Trait>(x: T)`. Both variants use static polymorphism and monomorphization.
+
+</details>
 
 **5. What is generic monomorphization?**
 
-- [ ] Casting types to dynamic trait objects at runtime
-- [ ] Invoking virtual functions through a vtable
-- [ ] The compiler generating separate physical copies of code for each concrete type used with the generic code at build time
+- **A)** Casting types to dynamic trait objects at runtime
+- **B)** Invoking virtual functions through a vtable
+- **C)** The compiler generating separate physical copies of code for each concrete type used with the generic code at build time
+
+<details>
+<summary>Show answer</summary>
+
+**C)** The compiler generating separate physical copies of code for each concrete type used with the generic code at build time
+
+Monomorphization is the process of code duplication by the compiler, substituting real types in place of generics. This provides zero-cost abstractions.
+
+</details>
 

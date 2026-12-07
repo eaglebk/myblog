@@ -7,7 +7,9 @@
 
 - **Tags:** rust, dev, closures, advanced
 
----In everyday Rust code, closures show up everywhere, from simple iterator chains like `.map(|x| x * 2)` and `.filter(|item| item.id == target_id)` to spawning background work in `tokio::spawn(async move { ... })`. At first glance, they look just like lambdas in a dozen other languages: write arguments between vertical bars `|...|`, reference whatever outer variables you need, and move on.
+---
+
+In everyday Rust code, closures show up everywhere, from simple iterator chains like `.map(|x| x * 2)` and `.filter(|item| item.id == target_id)` to spawning background work in `tokio::spawn(async move { ... })`. At first glance, they look just like lambdas in a dozen other languages: write arguments between vertical bars `|...|`, reference whatever outer variables you need, and move on.
 
 Things get interesting the moment you try to store a closure in a struct, return it from a function, or send it across threads.
 
@@ -340,61 +342,151 @@ Take a short quiz to test how well you know `fn` pointers, `move` captures, and 
 
 **1. Why can the closure `|x| x * 2` be passed to a parameter of type `fn(i32) -> i32`, whereas `|x| x * factor` (where `factor` is an outer variable) fails to compile?**
 
-- [ ] An `fn` pointer only works with named functions declared via the `fn` keyword
-- [ ] An `fn` pointer is 8 bytes and only stores a code address, leaving nowhere to store the captured `factor` variable or a reference to it
-- [ ] Multiplication with local variables is forbidden inside `fn` pointers
+- **A)** An `fn` pointer only works with named functions declared via the `fn` keyword
+- **B)** An `fn` pointer is 8 bytes and only stores a code address, leaving nowhere to store the captured `factor` variable or a reference to it
+- **C)** Multiplication with local variables is forbidden inside `fn` pointers
+
+<details>
+<summary>Show answer</summary>
+
+**B)** An `fn` pointer is 8 bytes and only stores a code address, leaving nowhere to store the captured `factor` variable or a reference to it
+
+A plain `fn` pointer holds only the address of the first machine instruction. A closure that captures nothing has no state (0 bytes) and automatically coerces to `fn`. Once it captures `factor`, it needs data memory alongside the code address and can no longer fit into an `fn` pointer.
+
+</details>
 
 **2. What does the compiler do by default (without `move`) if a closure calls `list.push(42)` on an outer vector?**
 
-- [ ] It clones the entire `list` vector into the closure
-- [ ] It moves ownership of `list` into the closure and drops it after the first call
-- [ ] It captures a mutable reference `&mut list`, preventing any other access to `list` while the closure is alive
+- **A)** It clones the entire `list` vector into the closure
+- **B)** It moves ownership of `list` into the closure and drops it after the first call
+- **C)** It captures a mutable reference `&mut list`, preventing any other access to `list` while the closure is alive
+
+<details>
+<summary>Show answer</summary>
+
+**C)** It captures a mutable reference `&mut list`, preventing any other access to `list` while the closure is alive
+
+The compiler picks the least restrictive capture mode required by the closure body. Calling `push` requires mutable access, so the closure stores `&mut list`.
+
+</details>
 
 **3. Why do you need the `move` keyword before a closure when the closure body only reads an outer variable (for example, when passing it to `std::thread::spawn`)?**
 
-- [ ] To force the closure to move ownership of the variable inside itself; otherwise it would borrow `&T` from a stack frame that may die before the thread finishes
-- [ ] To speed up reads by disabling bounds checking
-- [ ] Because `move` automatically wraps all captured variables in `Arc` and `Mutex`
+- **A)** To force the closure to move ownership of the variable inside itself; otherwise it would borrow `&T` from a stack frame that may die before the thread finishes
+- **B)** To speed up reads by disabling bounds checking
+- **C)** Because `move` automatically wraps all captured variables in `Arc` and `Mutex`
+
+<details>
+<summary>Show answer</summary>
+
+**A)** To force the closure to move ownership of the variable inside itself; otherwise it would borrow `&T` from a stack frame that may die before the thread finishes
+
+When a variable is only read, the compiler defaults to borrowing `&T`. However, a background thread or a returned closure outlives the current stack frame, so the closure must take ownership of the data via `move`.
+
+</details>
 
 **4. What happens to `let count: i32 = 10;` if it is used inside a `move` closure: `let f = move || println!("{}", count);`?**
 
-- [ ] Using `count` in the outer scope after creating the closure becomes a compile error
-- [ ] A bitwise copy of the integer is stored inside the closure, and `count` remains valid and usable in the outer scope
-- [ ] The code fails to compile because `move` cannot be used with primitive types
+- **A)** Using `count` in the outer scope after creating the closure becomes a compile error
+- **B)** A bitwise copy of the integer is stored inside the closure, and `count` remains valid and usable in the outer scope
+- **C)** The code fails to compile because `move` cannot be used with primitive types
+
+<details>
+<summary>Show answer</summary>
+
+**B)** A bitwise copy of the integer is stored inside the closure, and `count` remains valid and usable in the outer scope
+
+`i32` implements the `Copy` trait. Moving a `Copy` type copies its bits into the closure, leaving the original `count` variable intact in the outer scope.
+
+</details>
 
 **5. What does the Rust compiler turn a closure into at compile time, and what is its size on the stack?**
 
-- [ ] A heap-allocated dynamic object whose size is always 16 bytes
-- [ ] An anonymous struct whose fields hold the captured variables (or references to them), with a size equal to the sum of those fields
-- [ ] A global function whose variables are placed in the `.bss` static segment
+- **A)** A heap-allocated dynamic object whose size is always 16 bytes
+- **B)** An anonymous struct whose fields hold the captured variables (or references to them), with a size equal to the sum of those fields
+- **C)** A global function whose variables are placed in the `.bss` static segment
+
+<details>
+<summary>Show answer</summary>
+
+**B)** An anonymous struct whose fields hold the captured variables (or references to them), with a size equal to the sum of those fields
+
+Each closure compiles into a unique anonymous struct containing fields for the captured environment and a call method. If a closure captures nothing, its struct is zero-sized (0 bytes).
+
+</details>
 
 **6. How do the methods of `FnOnce`, `FnMut`, and `Fn` take the closure struct receiver (`self`)?**
 
-- [ ] `FnOnce` takes `self` by value, `FnMut` takes `&mut self`, and `Fn` takes `&self`
-- [ ] `FnOnce` takes `&self`, `FnMut` takes `&mut self`, and `Fn` takes `self` by value
-- [ ] All three traits take `&self` and check mutability at runtime
+- **A)** `FnOnce` takes `self` by value, `FnMut` takes `&mut self`, and `Fn` takes `&self`
+- **B)** `FnOnce` takes `&self`, `FnMut` takes `&mut self`, and `Fn` takes `self` by value
+- **C)** All three traits take `&self` and check mutability at runtime
+
+<details>
+<summary>Show answer</summary>
+
+**A)** `FnOnce` takes `self` by value, `FnMut` takes `&mut self`, and `Fn` takes `&self`
+
+`FnOnce` consumes the closure struct by value (`self`), so it can only be called once. `FnMut` mutates its fields via `&mut self`, and `Fn` only reads them via `&self`.
+
+</details>
 
 **7. If a function is declared as `fn run<F: FnOnce()>(action: F)`, which closures can a caller pass to it?**
 
-- [ ] Strictly closures that drop or move their captured variables when called
-- [ ] Only `FnOnce` and `FnMut` closures, but not `Fn`
-- [ ] Any closure at all (`FnOnce`, `FnMut`, `Fn`) as well as plain `fn` pointers
+- **A)** Strictly closures that drop or move their captured variables when called
+- **B)** Only `FnOnce` and `FnMut` closures, but not `Fn`
+- **C)** Any closure at all (`FnOnce`, `FnMut`, `Fn`) as well as plain `fn` pointers
+
+<details>
+<summary>Show answer</summary>
+
+**C)** Any closure at all (`FnOnce`, `FnMut`, `Fn`) as well as plain `fn` pointers
+
+In the standard library hierarchy, `Fn` is a subtrait of `FnMut`, and `FnMut` is a subtrait of `FnOnce`. Any closure that can be called multiple times (`Fn` or `FnMut`) can also be called just once where `FnOnce` is expected.
+
+</details>
 
 **8. Why does `fn make_op(flag: bool) -> impl Fn(i32) -> i32` fail to compile if the `if` branch returns `|x| x + 1` and the `else` branch returns `|x| x * 2`?**
 
-- [ ] The `impl` keyword cannot be used in a return type position
-- [ ] Every closure gets its own unique anonymous struct type, and `-> impl Trait` requires returning a single concrete type across all branches
-- [ ] Both closures must capture the `flag` variable to have the same type
+- **A)** The `impl` keyword cannot be used in a return type position
+- **B)** Every closure gets its own unique anonymous struct type, and `-> impl Trait` requires returning a single concrete type across all branches
+- **C)** Both closures must capture the `flag` variable to have the same type
+
+<details>
+<summary>Show answer</summary>
+
+**B)** Every closure gets its own unique anonymous struct type, and `-> impl Trait` requires returning a single concrete type across all branches
+
+Even when two closures share the exact same parameter and return types, the compiler generates two distinct anonymous structs. Returning different closures conditionally requires boxing them (`Box<dyn Fn(i32) -> i32>`) or coercing stateless closures to an `fn` pointer.
+
+</details>
 
 **9. What is the main trade-off between storing a closure in a struct via a generic parameter `struct Runner<F: Fn()> { f: F }` versus `Box<dyn Fn()>`?**
 
-- [ ] A generic field stores the closure inline without heap allocation and allows call inlining, while `Box<dyn Fn()>` allocates on the heap but lets you store different closures in the same struct or collection
-- [ ] The generic version lets you swap out the closure for a different one at runtime, while `Box<dyn Fn()>` does not
-- [ ] A generic struct field can only store stateless `fn` pointers
+- **A)** A generic field stores the closure inline without heap allocation and allows call inlining, while `Box<dyn Fn()>` allocates on the heap but lets you store different closures in the same struct or collection
+- **B)** The generic version lets you swap out the closure for a different one at runtime, while `Box<dyn Fn()>` does not
+- **C)** A generic struct field can only store stateless `fn` pointers
+
+<details>
+<summary>Show answer</summary>
+
+**A)** A generic field stores the closure inline without heap allocation and allows call inlining, while `Box<dyn Fn()>` allocates on the heap but lets you store different closures in the same struct or collection
+
+With a generic parameter `F`, the closure's exact type and size are known at compile time, avoiding heap allocation and vtable dispatch. `Box<dyn Fn()>` trades a small heap and dynamic dispatch cost for runtime flexibility and type erasure.
+
+</details>
 
 **10. Why is the `for<'a>` syntax (Higher-Rank Trait Bounds) used in `where F: for<'a> Fn(&'a str)`?**
 
-- [ ] It runs the closure in a loop for every substring
-- [ ] It requires the string slice passed to the closure to have a `'static` lifetime
-- [ ] It tells the compiler that the closure can accept a reference with any lifetime created right inside the calling function at the moment of invocation
+- **A)** It runs the closure in a loop for every substring
+- **B)** It requires the string slice passed to the closure to have a `'static` lifetime
+- **C)** It tells the compiler that the closure can accept a reference with any lifetime created right inside the calling function at the moment of invocation
+
+<details>
+<summary>Show answer</summary>
+
+**C)** It tells the compiler that the closure can accept a reference with any lifetime created right inside the calling function at the moment of invocation
+
+When a function creates a local variable on its own stack and passes a reference to it into a callback, the outer caller cannot name that lifetime in advance. `for<'a>` guarantees the closure works for any short-lived borrow created at the call site.
+
+</details>
 

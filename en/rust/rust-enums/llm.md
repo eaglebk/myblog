@@ -8,6 +8,8 @@
 - **Tags:** rust, dev
 
 ---
+
+
 ## Introduction: What is an Enum?
 
 **Enums (Enumerations)** in Rust are custom data types that allow you to represent a value that can be one of several possible variants.
@@ -133,36 +135,36 @@ Take a quick interactive quiz to solidify your understanding of Rust enums:
 
 **1. What are Enums commonly referred to as in type theory?**
 
-- [ ] Product type
-- [ ] Sum type or tagged union
-- [ ] Dynamic interface
-- [ ] Abstract class
+- **A)** Product type
+- **B)** Sum type or tagged union
+- **C)** Dynamic interface
+- **D)** Abstract class
 
 **2. What is the default visibility of fields (associated data) within enum variants?**
 
-- [ ] They are automatically private
-- [ ] They are automatically public
-- [ ] Their visibility matches the module visibility
-- [ ] You must explicitly add `pub` before each variant field
+- **A)** They are automatically private
+- **B)** They are automatically public
+- **C)** Their visibility matches the module visibility
+- **D)** You must explicitly add `pub` before each variant field
 
 **3. Which variant in `enum Foo { A, B(u32), C { val: bool } }` is a struct-like variant?**
 
-- [ ] A
-- [ ] B(u32)
-- [ ] C { val: bool }
-- [ ] None of the above
+- **A)** A
+- **B)** B(u32)
+- **C)** C { val: bool }
+- **D)** None of the above
 
 **4. What constitutes an uninhabited type when declared as an enum?**
 
-- [ ] An enum where all variants are marked as deprecated
-- [ ] An enum that contains zero variants
-- [ ] An enum containing only empty unit variants
-- [ ] The special `Option::None` variant
+- **A)** An enum where all variants are marked as deprecated
+- **B)** An enum that contains zero variants
+- **C)** An enum containing only empty unit variants
+- **D)** The special `Option::None` variant
 
 **5. How do you safely extract associated data from an enum variant?**
 
-- [ ] Using the `as` typecast operator
-- [ ] Using pattern matching (e.g., via `match` or `if let`)
-- [ ] Using dot notation to access the variant index (e.g., `event.KeyPress.0`)
-- [ ] By binding the data to a global variable
+- **A)** Using the `as` typecast operator
+- **B)** Using pattern matching (e.g., via `match` or `if let`)
+- **C)** Using dot notation to access the variant index (e.g., `event.KeyPress.0`)
+- **D)** By binding the data to a global variable
 
