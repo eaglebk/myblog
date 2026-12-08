@@ -9,9 +9,48 @@
     <description>Свежие статьи и публикации Eagle blog</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en</language>
-    <lastBuildDate>Sat, 05 Dec 2026 09:00:00 +0300</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 14:00:00 +0300</lastBuildDate>
     
     <atom:link href="https://eagle2000.space/en/tags/index.xml" rel="self" type="application/rss+xml" />
+    
+    
+    
+    
+    <item>
+      <title>Interactive Rust Quiz Trainer: 120&#43; Questions with Explanations</title>
+      <link>https://eagle2000.space/en/rust-quiz/</link>
+      <pubDate>Tue, 08 Dec 2026 14:00:00 +0300</pubDate>
+      <guid>https://eagle2000.space/en/rust-quiz/</guid>
+      
+      <description>Free interactive Rust quiz trainer with 120+ questions across ownership, traits, async Tokio, SIMD, files, and memory safety, with instant explanations and exam mode.</description>
+      
+      <category>rust</category>
+      
+      <category>quiz</category>
+      
+      <category>interview</category>
+      
+      <category>practice</category>
+      
+      <category>tutorial</category>
+      
+      
+      
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+      
+    </item>
     
     
     

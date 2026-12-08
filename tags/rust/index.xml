@@ -9,9 +9,48 @@
     <description>Свежие статьи и публикации Eagle blog</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>ru</language>
-    <lastBuildDate>Sat, 05 Dec 2026 09:00:00 +0300</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 14:00:00 +0300</lastBuildDate>
     
     <atom:link href="https://eagle2000.space/tags/rust/index.xml" rel="self" type="application/rss+xml" />
+    
+    
+    
+    
+    <item>
+      <title>Тренажёр по Rust: 220&#43; интерактивных вопросов с разборами</title>
+      <link>https://eagle2000.space/rust-quiz/</link>
+      <pubDate>Tue, 08 Dec 2026 14:00:00 +0300</pubDate>
+      <guid>https://eagle2000.space/rust-quiz/</guid>
+      
+      <description>Бесплатный интерактивный тренажёр по языку Rust: более 220 вопросов по 30+ темам с подробными объяснениями, режимом экзамена и фильтрами по уровню.</description>
+      
+      <category>rust</category>
+      
+      <category>quiz</category>
+      
+      <category>interview</category>
+      
+      <category>practice</category>
+      
+      <category>tutorial</category>
+      
+      
+      
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+      
+    </item>
     
     
     
