@@ -17,6 +17,47 @@
     
     
     <item>
+      <title>Unsafe Rust и FFI: работа с сырыми указателями, Undefined Behavior и интеграция с C</title>
+      <link>https://eagle2000.space/rust/rust-unsafe-and-ffi/</link>
+      <pubDate>Wed, 09 Dec 2026 22:00:00 +0300</pubDate>
+      <guid>https://eagle2000.space/rust/rust-unsafe-and-ffi/</guid>
+      
+      <description>Изучаем Unsafe Rust и FFI: 5 суперспособностей unsafe, работа с сырыми указателями *const и *mut, Неопределенное поведение (UB), Miri и интеграция с C через extern C.</description>
+      
+      <category>rust</category>
+      
+      <category>dev</category>
+      
+      <category>unsafe</category>
+      
+      <category>ffi</category>
+      
+      <category>raw-pointers</category>
+      
+      <category>c-bindings</category>
+      
+      <category>miri</category>
+      
+      
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+      
+      <media:content url="https://eagle2000.space/rust/rust-unsafe-and-ffi/featured.png" medium="image"/>
+      
+    </item>
+    
+    
+    
+    
+    <item>
       <title>Тренажёр по Rust: 220&#43; интерактивных вопросов с разборами</title>
       <link>https://eagle2000.space/rust-quiz/</link>
       <pubDate>Tue, 08 Dec 2026 14:00:00 +0300</pubDate>

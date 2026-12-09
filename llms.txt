@@ -3,7 +3,7 @@
 > Блог неунывающего программиста
 
 ## Sections
-- [Rust](https://eagle2000.space/rust/llm.md): Мой путь в изучении языка Rust: от первых экспериментов и базового синтаксиса до асинхронности Tokio и разработки на микроконтроллерах ESP32. (52 articles)
+- [Rust](https://eagle2000.space/rust/llm.md): Мой путь в изучении языка Rust: от первых экспериментов и базового синтаксиса до асинхронности Tokio и разработки на микроконтроллерах ESP32. (53 articles)
 - [О фотографии](https://eagle2000.space/photography/llm.md): Статьи, практические руководства и интерактивные симуляторы по фотографии: композиция, правило третей, цветокоррекция кривыми и выбор фототехники. (4 articles)
 - [Dart](https://eagle2000.space/dart/llm.md): Все о dart (1 articles)
 - [Иностранные языки](https://eagle2000.space/languages/llm.md): Иностранные языки (2 articles)
@@ -13,6 +13,7 @@
 
 
 ## Key Articles
+- [Unsafe Rust и FFI: работа с сырыми указателями, Undefined Behavior и интеграция с C](https://eagle2000.space/rust/rust-unsafe-and-ffi/llm.md): Изучаем Unsafe Rust и FFI: 5 суперспособностей unsafe, работа с сырыми указателями *const и *mut, Неопределенное поведение (UB), Miri и интеграция с C через extern C.
 - [Грабли дня: два CryptoProvider в rustls и паника на ровном месте](https://eagle2000.space/rust/rustls-crypto-provider-conflict/llm.md): Почему сервер на Rust может спокойно стартовать, а потом упасть на первом же TLS-соединении, и как одной строкой в main() выбрать криптобэкенд для rustls.
 - [Карта статей по Rust: от переменных и Ownership до Tokio и файлов](https://eagle2000.space/rust/rust-roadmap/llm.md): Пошаговый маршрут по всем статьям о Rust в EagleBlog: синтаксис, владение и лайфтаймы, трейты, работа с файлами, BufReader, асинхронность и крейты.
 - [Режимы открытия файлов, Builder и типы Path / PathBuf в Rust](https://eagle2000.space/rust/rust-files-tempfile-and-docs/llm.md): Практическое руководство по работе с файлами и путями в Rust: настройка флагов через File::options(), трансляция в POSIX, разница Path vs PathBuf и удобные API с impl AsRef<Path>.
@@ -42,5 +43,4 @@
 - [Перечисления (Enums) в Rust: от синтаксиса до сопоставления](https://eagle2000.space/rust/rust-enums/llm.md): Разбор перечислений (enums) в языке Rust: варианты с данными, незаселенные типы, паттерн Option и сопоставление с образцом match на реальных примерах.
 - [Низкоуровневое представление типов в памяти в Rust (Type Layout)](https://eagle2000.space/rust/rust-type-layout/llm.md): Как компилятор Rust располагает типы в памяти: выравнивание, размер, паддинг, оптимизации переупорядочивания полей и атрибуты представления (repr).
 - [Циклы и диапазоны в Rust: loop, while и for на практике](https://eagle2000.space/rust/rust-loops/llm.md): Пошаговый гайд по циклам в Rust: синтаксис loop, while, for, работа с диапазонами range, итераторами и досрочным выходом break/continue с примерами.
-- [Условные конструкции и ветвление в Rust](https://eagle2000.space/rust/rust-conditionals/llm.md): Изучите основы ветвления в Rust: блоки кода, выражения if-else, сопоставление шаблонов через if let и цепочки условий let-chains.
 

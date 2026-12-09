@@ -12,7 +12,7 @@
 ### 🔹 [Rust](https://eagle2000.space/en/rust/llm.md)
 > My personal journey learning Rust: from first experiments and basic syntax to Tokio async runtime and ESP32 embedded projects.
 
-- **Статей:** 20
+- **Статей:** 21
 - **Каталог раздела для LLM:** `https://eagle2000.space/en/rust/llm.md`
 
 ### 🔹 [Photography](https://eagle2000.space/en/photography/llm.md)
@@ -55,6 +55,7 @@
 
 ## 🚀 Последние публикации:
 
+- [Unsafe Rust and FFI: Raw Pointers, Undefined Behavior, Miri, and C Bindings](https://eagle2000.space/en/rust/rust-unsafe-and-ffi/llm.md) (2026-12-09) — *rust*
 - [Production Pitfall: Two CryptoProviders in rustls and a Runtime Panic](https://eagle2000.space/en/rust/rustls-crypto-provider-conflict/llm.md) (2026-12-05) — *rust*
 - [Rust Article Roadmap: From Ownership and Traits to Files and Tokio](https://eagle2000.space/en/rust/rust-roadmap/llm.md) (2026-12-03) — *rust*
 - [File Modes, Builder Pattern, and Path / PathBuf in Rust](https://eagle2000.space/en/rust/rust-files-tempfile-and-docs/llm.md) (2026-12-03) — *rust*
@@ -79,5 +80,4 @@
 - [Practice Over Pixels: Why You Should Read Your Camera Manual](https://eagle2000.space/en/photography/practice-and-gear/llm.md) (2026-04-27) — *photography*
 - [The Magic of Curves: How to Fix Color Casts and Tone Your Photos](https://eagle2000.space/en/photography/curves-color-toning/llm.md) (2026-04-26) — *photography*
 - [Composition Basics: Rule of Thirds](https://eagle2000.space/en/photography/composition-basics/llm.md) (2026-04-25) — *photography*
-- [BufReader in Rust: Accelerating I/O](https://eagle2000.space/en/rust/bufreader/llm.md) (2025-08-26) — *rust*
 

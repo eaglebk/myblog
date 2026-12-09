@@ -1,0 +1,42 @@
+[
+  {
+    "question": "Which specific operations does the `unsafe` keyword unlock in Rust?",
+    "options": [
+      "Dereferencing raw pointers, calling unsafe/FFI functions, implementing unsafe traits, mutating static mut variables, and accessing union fields",
+      "Disabling the Rust type checker completely",
+      "Turning off compiler optimizations for faster execution"
+    ],
+    "answer": 0,
+    "explanation": "An `unsafe` block permits strictly 5 low-level operations without disabling the rest of the compiler's type and lifetime checks."
+  },
+  {
+    "question": "What is the main difference between raw pointers (`*const T` / `*mut T`) and safe references (`&T` / `&mut T`)?",
+    "options": [
+      "Raw pointers can be null, unaligned, and ignore aliasing rules",
+      "Raw pointers live exclusively in CPU registers",
+      "Raw pointers automatically free memory when dropped"
+    ],
+    "answer": 0,
+    "explanation": "Raw pointers carry no validity or aliasing guarantees, so dereferencing them must happen inside an `unsafe` block."
+  },
+  {
+    "question": "What is Undefined Behavior (UB) in Rust?",
+    "options": [
+      "Breaking memory-safety invariants so the compiled binary can behave unpredictably",
+      "Exiting a program cleanly with exit code 1",
+      "Skipping console log output in release builds"
+    ],
+    "answer": 0,
+    "explanation": "UB violates assumptions the optimizer relies on, which can lead to crashes, memory corruption, and security vulnerabilities."
+  },
+  {
+    "question": "What is the role of an `extern \"C\"` block in FFI code?",
+    "options": [
+      "Declaring signatures of external C library functions using the C ABI calling convention",
+      "Transpiling Rust source code into C source files",
+      "Opening a TCP connection to a database server"
+    ],
+    "answer": 0,
+    "explanation": "`extern \"C\"` tells rustc which calling convention (C ABI) to use when calling external system or C functions."
+  }
+]
