@@ -108,7 +108,7 @@
 
 ### 11. [Unsafe Rust and FFI: Raw Pointers, Undefined Behavior, Miri, and C Bindings](https://eagle2000.space/en/rust/rust-unsafe-and-ffi/llm.md)
 
-> A practical guide to Unsafe Rust and FFI: the 5 unsafe superpowers, *const and *mut raw pointers, Undefined Behavior (UB), cargo miri, and calling C functions via extern C.
+> Working with unsafe Rust and FFI: raw pointers, safety contracts, undefined behavior (UB), Miri, the C ABI, repr(C), and memory ownership across the Rust and C boundary.
 
 - **Дата:** 2026-12-09
 - **Теги:** rust, dev, unsafe, ffi, raw-pointers, c-bindings, miri

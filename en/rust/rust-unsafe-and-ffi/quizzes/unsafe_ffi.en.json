@@ -1,42 +1,152 @@
 [
   {
-    "question": "Which specific operations does the `unsafe` keyword unlock in Rust?",
+    "question": "Which operation requires `unsafe`?",
     "options": [
-      "Dereferencing raw pointers, calling unsafe/FFI functions, implementing unsafe traits, mutating static mut variables, and accessing union fields",
-      "Disabling the Rust type checker completely",
-      "Turning off compiler optimizations for faster execution"
+      "Creating a pointer with `&raw mut`",
+      "Reading a value through a raw pointer",
+      "Copying a raw pointer"
     ],
-    "answer": 0,
-    "explanation": "An `unsafe` block permits strictly 5 low-level operations without disabling the rest of the compiler's type and lifetime checks."
+    "answer": 1,
+    "explanation": "Creating and copying raw pointers is allowed in safe Rust. Reading through a raw pointer requires you to ensure that it is valid, properly aligned, and that the access follows Rust’s memory access rules."
   },
   {
-    "question": "What is the main difference between raw pointers (`*const T` / `*mut T`) and safe references (`&T` / `&mut T`)?",
+    "question": "Can two `*mut i32` pointers point to the same variable?",
     "options": [
-      "Raw pointers can be null, unaligned, and ignore aliasing rules",
-      "Raw pointers live exclusively in CPU registers",
-      "Raw pointers automatically free memory when dropped"
+      "No, this is always UB",
+      "Yes, but only inside an `unsafe` block",
+      "Yes, having two raw pointers does not itself violate Rust’s rules"
     ],
-    "answer": 0,
-    "explanation": "Raw pointers carry no validity or aliasing guarantees, so dereferencing them must happen inside an `unsafe` block."
+    "answer": 2,
+    "explanation": "Memory access restrictions still apply. Having multiple raw pointers does not in itself violate aliasing rules."
   },
   {
-    "question": "What is Undefined Behavior (UB) in Rust?",
+    "question": "What does checking `!ptr.is_null()` before dereferencing guarantee?",
     "options": [
-      "Breaking memory-safety invariants so the compiled binary can behave unpredictably",
-      "Exiting a program cleanly with exit code 1",
-      "Skipping console log output in release builds"
+      "Only that the pointer is not null",
+      "That the memory is readable",
+      "That the pointer is aligned and the object is still alive"
     ],
     "answer": 0,
-    "explanation": "UB violates assumptions the optimizer relies on, which can lead to crashes, memory corruption, and security vulnerabilities."
+    "explanation": "A non-null pointer can still be dangling, misaligned, or point to uninitialized memory."
   },
   {
-    "question": "What is the role of an `extern \"C\"` block in FFI code?",
+    "question": "What is `ptr.with_addr(addr)` used for?",
     "options": [
-      "Declaring signatures of external C library functions using the C ABI calling convention",
-      "Transpiling Rust source code into C source files",
-      "Opening a TCP connection to a database server"
+      "Checking whether an address is valid",
+      "Changing the address while preserving the original pointer’s provenance",
+      "Extending the lifetime of an object"
+    ],
+    "answer": 1,
+    "explanation": "The method preserves the original pointer’s provenance. It does not guarantee that accessing memory at the new address is valid."
+  },
+  {
+    "question": "Who must satisfy the requirements documented in the `# Safety` section of an `unsafe fn`?",
+    "options": [
+      "Only the function author",
+      "The compiler during optimization",
+      "The caller"
+    ],
+    "answer": 2,
+    "explanation": "The caller must satisfy the additional safety requirements. The implementation must be sound when those requirements are met."
+  },
+  {
+    "question": "By default, what happens in Rust 2024 when a raw pointer is dereferenced inside an `unsafe fn` without an explicit `unsafe` block?",
+    "options": [
+      "The compiler emits an `unsafe_op_in_unsafe_fn` warning",
+      "Compilation always fails",
+      "The pointer is checked for validity at runtime"
     ],
     "answer": 0,
-    "explanation": "`extern \"C\"` tells rustc which calling convention (C ABI) to use when calling external system or C functions."
+    "explanation": "In Edition 2024, this lint defaults to warn. An explicit `unsafe` block identifies where the unsafe operation takes place."
+  },
+  {
+    "question": "A raw pointer is obtained from a `Box<i32>`, and the `Box` is then dropped. What happens if you read through the pointer?",
+    "options": [
+      "Rust automatically extends the lifetime of the allocation",
+      "The read causes UB",
+      "The last written value is guaranteed to be returned"
+    ],
+    "answer": 1,
+    "explanation": "Dropping the Box frees its allocation. A raw pointer does not keep the object alive, even if the old bytes are still present at that address."
+  },
+  {
+    "question": "All tests pass under Miri. What can you conclude?",
+    "options": [
+      "The program is guaranteed to be free of UB",
+      "All external C functions have also been checked",
+      "Miri detected no errors on the execution paths it checked"
+    ],
+    "answer": 2,
+    "explanation": "Miri checks executed paths and has limitations, particularly with native FFI. Passing tests does not prove that the entire program is sound."
+  },
+  {
+    "question": "How do you declare a foreign function in Rust 2024 if calling it requires no additional safety conditions?",
+    "options": [
+      "Declare it as `safe fn` inside an `unsafe extern \"C\"` block",
+      "Declare it inside a plain `extern \"C\"` block without `unsafe`",
+      "Add `#[repr(C)]` to the function"
+    ],
+    "answer": 0,
+    "explanation": "In Rust 2024, extern blocks must be marked unsafe. The author of the declaration can mark an individual function as safe if its contract permits safe calls."
+  },
+  {
+    "question": "Why can’t the C function `abs` be declared as `safe fn` without an additional wrapper?",
+    "options": [
+      "Because it returns `c_int`",
+      "Because the absolute value of the minimum `c_int` cannot be represented in that type",
+      "Because all C functions take pointers"
+    ],
+    "answer": 1,
+    "explanation": "Calling abs with the minimum C int value causes UB under C’s rules. A safe wrapper must exclude that argument."
+  },
+  {
+    "question": "Is `#[repr(C)]` enough to pass a struct containing a `String` field as an ordinary C struct?",
+    "options": [
+      "Yes, String is automatically converted to `char *`",
+      "Yes, if the struct is passed by pointer",
+      "No, the String field itself does not acquire a C-compatible representation"
+    ],
+    "answer": 2,
+    "explanation": "repr(C) specifies the layout rules for the struct’s fields, but it does not change the internal representation of their types."
+  },
+  {
+    "question": "A C function stores a pointer obtained through `CString::as_ptr()`. What must the Rust code ensure?",
+    "options": [
+      "The buffer stays alive and readable for as long as the pointer is used",
+      "Keeping the numeric address is sufficient",
+      "The CString can be dropped immediately after the C function returns"
+    ],
+    "answer": 0,
+    "explanation": "as_ptr neither transfers ownership nor extends the lifetime of the CString. The buffer must not be modified through this pointer either."
+  },
+  {
+    "question": "How should a string passed to C through `CString::into_raw()` be freed?",
+    "options": [
+      "Call the C function `free()`",
+      "Return the original pointer to Rust and reconstruct the CString exactly once with `from_raw()`",
+      "Create a CStr with `from_ptr()` and drop it"
+    ],
+    "answer": 1,
+    "explanation": "CString::from_raw restores ownership of the original buffer when its safety contract is met, including the requirement that the string length has not changed. CStr does not free the memory."
+  },
+  {
+    "question": "What happens if an unwinding Rust panic attempts to cross a regular `extern \"C\"` boundary?",
+    "options": [
+      "C automatically receives an error code",
+      "The panic is ignored",
+      "The process aborts"
+    ],
+    "answer": 2,
+    "explanation": "The regular C ABI does not allow a Rust panic to unwind across this boundary. You can use catch_unwind inside the function to catch unwinding panics, but it cannot catch panics with panic = \"abort\"."
+  },
+  {
+    "question": "What does `libloading::Library::get()` check when looking up a symbol?",
+    "options": [
+      "Whether the symbol exists, but not whether it matches the specified Rust signature",
+      "The types of all arguments and the return value",
+      "Whether the called function is free of UB"
+    ],
+    "answer": 0,
+    "explanation": "The developer specifies the symbol type and ABI. A successful lookup does not establish that the signature is correct or that calling the function is safe."
   }
 ]

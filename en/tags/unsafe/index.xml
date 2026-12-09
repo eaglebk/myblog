@@ -22,7 +22,7 @@
       <pubDate>Wed, 09 Dec 2026 22:00:00 +0300</pubDate>
       <guid>https://eagle2000.space/en/rust/rust-unsafe-and-ffi/</guid>
       
-      <description>A practical guide to Unsafe Rust and FFI: the 5 unsafe superpowers, *const and *mut raw pointers, Undefined Behavior (UB), cargo miri, and calling C functions via extern C.</description>
+      <description>Working with unsafe Rust and FFI: raw pointers, safety contracts, undefined behavior (UB), Miri, the C ABI, repr(C), and memory ownership across the Rust and C boundary.</description>
       
       <category>rust</category>
       

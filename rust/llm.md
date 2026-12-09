@@ -333,7 +333,7 @@
 
 ### 36. [Unsafe Rust и FFI: работа с сырыми указателями, Undefined Behavior и интеграция с C](https://eagle2000.space/rust/rust-unsafe-and-ffi/llm.md)
 
-> Изучаем Unsafe Rust и FFI: 5 суперспособностей unsafe, работа с сырыми указателями *const и *mut, Неопределенное поведение (UB), Miri и интеграция с C через extern C.
+> Изучаем Unsafe Rust и FFI: сырые указатели, контракты безопасности, Undefined Behavior (UB), Miri, C ABI, repr(C) и управление памятью на границе Rust и C.
 
 - **Дата:** 2026-12-09
 - **Теги:** rust, dev, unsafe, ffi, raw-pointers, c-bindings, miri

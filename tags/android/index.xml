@@ -22,7 +22,7 @@
       <pubDate>Wed, 09 Dec 2026 22:00:00 +0300</pubDate>
       <guid>https://eagle2000.space/rust/rust-unsafe-and-ffi/</guid>
       
-      <description>Изучаем Unsafe Rust и FFI: 5 суперспособностей unsafe, работа с сырыми указателями *const и *mut, Неопределенное поведение (UB), Miri и интеграция с C через extern C.</description>
+      <description>Изучаем Unsafe Rust и FFI: сырые указатели, контракты безопасности, Undefined Behavior (UB), Miri, C ABI, repr(C) и управление памятью на границе Rust и C.</description>
       
       <category>rust</category>
       
