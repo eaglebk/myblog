@@ -150,7 +150,9 @@ fn main() {
 
 Если нужно добавить `#[derive(Serialize)]` только при включённом `feature = "serde"`, структуру иногда копируют дважды под противоположными `#[cfg]`. Вместо этого есть `#[cfg_attr(условие, атрибут)]` - он применяет атрибут по условию к одному и тому же объявлению:
 
-{{< code-before-after before_label="Дублирование с #[cfg]" after_label="Чисто с #[cfg_attr]" badge="DRY" caption="Сравнение: #[cfg_attr] применяет атрибут по условию без копирования всей структуры" >}}
+
+**Дублирование с #[cfg]:**
+
 ```rust
 #[cfg(feature = "serde")]
 #[derive(Debug, serde::Serialize)]
@@ -166,7 +168,9 @@ pub struct AppEvent {
     pub payload: String,
 }
 ```
-===
+
+**Чисто с #[cfg_attr]:**
+
 ```rust
 #[derive(Debug)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
@@ -175,9 +179,9 @@ pub struct AppEvent {
     pub payload: String,
 }
 ```
-===
-Условный derive ;; #[cfg(feature = "serde")] + копия struct ;; #[cfg_attr(feature = "serde", derive(serde::Serialize))] ;; Описываем структуру один раз, а Serialize добавляется только при включённом feature serde.
-{{< /code-before-after >}}
+
+- **Условный derive:** Описываем структуру один раз, а Serialize добавляется только при включённом feature serde.
+
 
 ---
 

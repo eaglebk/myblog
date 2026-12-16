@@ -22,7 +22,8 @@
 Все системы типов в языках программирования можно разложить по двум осям: **когда происходит проверка** и **насколько строгие правила**.
 
 <div style="background-color:white; padding: 20px">
-{{< mermaid >}}
+
+```mermaid
 graph TD
     A[Система типов] --> B[Когда проверяем?]
     A --> C[Насколько строгие правила?]
@@ -33,7 +34,8 @@ graph TD
     
     style B1 fill:#f9f,stroke:#333,stroke-width:2px,color:#000
     style C1 fill:#f9f,stroke:#333,stroke-width:2px,color:#000
-{{< /mermaid >}}
+```
+
 </div>
 
 ### Проверка типов: до запуска или во время работы?

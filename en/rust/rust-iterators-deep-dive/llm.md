@@ -178,12 +178,12 @@ impl Iterator for RetryBackoff {
     type Item = Duration;
 
     fn next(&mut self) -> Option<Self::Item> {
-        if self.remaining == 0 { {{< golink id="rb1" />}}
+        if self.remaining == 0 { 
             return None;
         }
         self.remaining -= 1;
         let delay = self.current.min(self.max_delay);
-        self.current = self.current.saturating_mul(2).min(self.max_delay); {{< golink id="rb2" />}}
+        self.current = self.current.saturating_mul(2).min(self.max_delay); 
         Some(delay)
     }
 }
@@ -191,7 +191,7 @@ impl Iterator for RetryBackoff {
 impl FusedIterator for RetryBackoff {}
 ```
 
-Two lines drive the behavior: checking `remaining == 0` ({{< codelink id="rb1" />}}) ensures the iterator stays empty once attempts run out, and `saturating_mul(2).min(self.max_delay)` ({{< codelink id="rb2" />}}) doubles the delay safely without overflowing or exceeding the cap. Under a plain `Iterator`, calling `.next()` after `None` could in theory yield `Some(...)` again; `FusedIterator` promises it will stay `None` forever. For iterators without that guarantee, there is `.fuse()`.
+Two lines drive the behavior: checking `remaining == 0` () ensures the iterator stays empty once attempts run out, and `saturating_mul(2).min(self.max_delay)` () doubles the delay safely without overflowing or exceeding the cap. Under a plain `Iterator`, calling `.next()` after `None` could in theory yield `Some(...)` again; `FusedIterator` promises it will stay `None` forever. For iterators without that guarantee, there is `.fuse()`.
 
 ### The Shortcut: `std::iter::from_fn` Instead of a Struct
 
@@ -245,7 +245,7 @@ impl Iterator for PageIter {
     type Item = String;
 
     fn next(&mut self) -> Option<Self::Item> {
-        while self.buffer.is_empty() && !self.done { {{< golink id="pg1" />}}
+        while self.buffer.is_empty() && !self.done { 
             let items = fetch_page(self.next_page);
             if items.is_empty() {
                 self.done = true;
@@ -254,14 +254,14 @@ impl Iterator for PageIter {
                 self.buffer.extend(items);
             }
         }
-        self.buffer.pop_front() {{< golink id="pg2" />}}
+        self.buffer.pop_front() 
     }
 }
 
 impl FusedIterator for PageIter {}
 ```
 
-As long as the local `VecDeque` has items, the iterator pops them with `pop_front()` ({{< codelink id="pg2" />}}) without touching the network. Once the buffer empties, the `while` loop ({{< codelink id="pg1" />}}) fetches just one more page. So `PageIter::new().take(3).collect()` (a full runnable version is in the interactive slides at the end) downloads only the pages needed for the first three records and stops.
+As long as the local `VecDeque` has items, the iterator pops them with `pop_front()` () without touching the network. Once the buffer empties, the `while` loop () fetches just one more page. So `PageIter::new().take(3).collect()` (a full runnable version is in the interactive slides at the end) downloads only the pages needed for the first three records and stops.
 
 Keep in mind that `Iterator` is synchronous: you cannot `.await` inside `next()`. For async pagination in `tokio`, reach for `futures::Stream` and the `async-stream` crate.
 
@@ -317,7 +317,9 @@ Every `slice[i]` access requires Rust to guarantee the index is in bounds. For a
 
 Under the hood, `std::slice::Iter` holds two raw pointers — current and end — and simply advances the pointer inside an `unsafe` wrapper whose safety was already proven when the slice was created. No per-iteration bounds checks, and a branch-free linear loop is easy for LLVM to auto-vectorize with SIMD.
 
-{{< code-before-after before_label="Rust (iterator chain)" after_label="Assembly (ARM64, rustc -O)" badge="rustc -O" caption="Actual rustc -O output: .filter().map().sum() compiles into a branchless SIMD loop with zero function calls or bounds checks" >}}
+
+**Rust (iterator chain):**
+
 ```rust
 #[no_mangle]
 pub fn sum_pos(s: &[i32]) -> i32 {
@@ -328,7 +330,9 @@ pub fn sum_pos(s: &[i32]) -> i32 {
         .sum()
 }
 ```
-===
+
+**Assembly (ARM64, rustc -O):**
+
 ```asm
 .LBB0_5:
     ldp     q3, q4, [x8, #-16]
@@ -342,12 +346,12 @@ pub fn sum_pos(s: &[i32]) -> i32 {
     add     v2.4s, v4.4s, v2.4s
     b.ne    .LBB0_5
 ```
-===
-.iter() ;; s.iter()||.copied() ;; ldp||q3, q4||add     x8, x8, #32 ;; Loads 8 integers from memory in a single pass with zero per-element bounds checks.
-.filter() ;; .filter(|&x| x > 0) ;; smax    v3.4s||smax    v4.4s ;; Instead of a branchy if that stalls the CPU branch predictor, negative values are clamped to 0 with one vector instruction.
-.map() ;; .map(|x| x * 2) ;; add     v3.4s, v3.4s, v3.4s||add     v4.4s, v4.4s, v4.4s ;; Multiplying by 2 becomes a fast self-add across 4 elements in a single vector instruction.
-.sum() ;; .sum() ;; add     v1.4s||add     v2.4s||subs||b.ne ;; Accumulates the sum across two parallel register accumulators in a tight loop with no calls or allocations.
-{{< /code-before-after >}}
+
+- **.iter():** Loads 8 integers from memory in a single pass with zero per-element bounds checks.
+- **.filter():** Instead of a branchy if that stalls the CPU branch predictor, negative values are clamped to 0 with one vector instruction.
+- **.map():** Multiplying by 2 becomes a fast self-add across 4 elements in a single vector instruction.
+- **.sum():** Accumulates the sum across two parallel register accumulators in a tight loop with no calls or allocations.
+
 
 You can inspect the full generated function (including the length check and the loop for any leftover items) on [Godbolt (`rustc 1.95.0`, `--edition 2021 -O --target aarch64-unknown-linux-gnu`)](https://godbolt.org/z/Kjh19eMv8).
 

@@ -93,8 +93,8 @@
     },
     {
       "id": "q8",
-      "title": "Что выведет код со spawn двух печатателей и join! по JoinHandle?",
-      "code": "use tokio::task;\n\nasync fn print_after(msg: &str) {\n    println!(\"{msg}\");\n}\n\n#[tokio::main]\nasync fn main() {\n    let a = task::spawn(print_after(\"A\"));\n    let b = task::spawn(print_after(\"B\"));\n    let _ = tokio::join!(a, b);\n    println!(\"Завершили\");\n}",
+      "title": "Что выведет код с запуском двух задач через task::spawn и ожиданием через tokio::join!?",
+      "code": "use tokio::task;\n\nasync fn print_msg(msg: &str) {\n    println!(\"{msg}\");\n}\n\n#[tokio::main]\nasync fn main() {\n    let a = task::spawn(print_msg(\"A\"));\n    let b = task::spawn(print_msg(\"B\"));\n    let _ = tokio::join!(a, b);\n    println!(\"Завершили\");\n}",
       "options": [
         "A, B (в произвольном порядке), затем Завершили",
         "Завершили до A и B",

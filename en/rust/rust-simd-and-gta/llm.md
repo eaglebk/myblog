@@ -123,7 +123,9 @@ On `x86_64`, for instance, you can load four `f32` values with `_mm_loadu_ps` an
 
 The upside is exact control over the instructions emitted into the binary. The downside is `unsafe` code, handling CPU architectures explicitly, and dealing with any leftover tail elements that do not fill a full vector.
 
-{{< code-before-after before_label="Scalar loop (1 element per step)" after_label="Explicit SIMD (4 elements at once)" badge="4× f32 / op" caption="Comparison: a regular loop adds one pair at a time, while SSE intrinsics load and sum four f32 values in one instruction" >}}
+
+**Scalar loop (1 element per step):**
+
 ```rust
 fn add_scalar(a: &[f32; 4], b: &[f32; 4], out: &mut [f32; 4]) {
     for i in 0..4 {
@@ -131,7 +133,9 @@ fn add_scalar(a: &[f32; 4], b: &[f32; 4], out: &mut [f32; 4]) {
     }
 }
 ```
-===
+
+**Explicit SIMD (4 elements at once):**
+
 ```rust
 #[cfg(target_arch = "x86_64")]
 unsafe fn add_sse(a: &[f32; 4], b: &[f32; 4], out: &mut [f32; 4]) {
@@ -142,11 +146,11 @@ unsafe fn add_sse(a: &[f32; 4], b: &[f32; 4], out: &mut [f32; 4]) {
     _mm_storeu_ps(out.as_mut_ptr(), sum);
 }
 ```
-===
-Loading ;; out[i] = a[i] + b[i]; ;; let va = _mm_loadu_ps(a.as_ptr());||let vb = _mm_loadu_ps(b.as_ptr()); ;; Scalar code reads one element per iteration, whereas _mm_loadu_ps loads 128 bits (4 × f32) into XMM registers at once.
-Addition ;; a[i] + b[i] ;; let sum = _mm_add_ps(va, vb); ;; Instead of four separate additions, one SSE vector instruction sums all 4 pairs in parallel.
-Storing ;; out[i] = ... ;; _mm_storeu_ps(out.as_mut_ptr(), sum); ;; Writes the resulting 128-bit vector back to memory in one step without strict alignment requirements.
-{{< /code-before-after >}}
+
+- **Loading:** Scalar code reads one element per iteration, whereas _mm_loadu_ps loads 128 bits (4 × f32) into XMM registers at once.
+- **Addition:** Instead of four separate additions, one SSE vector instruction sums all 4 pairs in parallel.
+- **Storing:** Writes the resulting 128-bit vector back to memory in one step without strict alignment requirements.
+
 
 ### 3. Portable SIMD (`std::simd`)
 

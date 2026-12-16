@@ -146,7 +146,9 @@ fn main() {
 
 To attach `#[derive(Serialize)]` only when `feature = "serde"` is enabled, you do not need to duplicate the struct under two opposite `#[cfg]` attributes. `#[cfg_attr(condition, attribute)]` applies the attribute conditionally to a single definition:
 
-{{< code-before-after before_label="Duplicated with #[cfg]" after_label="Clean with #[cfg_attr]" badge="DRY" caption="Comparison: #[cfg_attr] attaches an attribute conditionally without duplicating the struct" >}}
+
+**Duplicated with #[cfg]:**
+
 ```rust
 #[cfg(feature = "serde")]
 #[derive(Debug, serde::Serialize)]
@@ -162,7 +164,9 @@ pub struct AppEvent {
     pub payload: String,
 }
 ```
-===
+
+**Clean with #[cfg_attr]:**
+
 ```rust
 #[derive(Debug)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
@@ -171,9 +175,9 @@ pub struct AppEvent {
     pub payload: String,
 }
 ```
-===
-Conditional derive ;; #[cfg(feature = "serde")] + struct copy ;; #[cfg_attr(feature = "serde", derive(serde::Serialize))] ;; Define the struct once and attach Serialize only when the serde feature is enabled.
-{{< /code-before-after >}}
+
+- **Conditional derive:** Define the struct once and attach Serialize only when the serde feature is enabled.
+
 
 ---
 

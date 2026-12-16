@@ -22,7 +22,8 @@
 ### Диаграмма классов
 
 <div style="background-color:white; padding: 20px">
-{{< mermaid >}}
+
+```mermaid
 classDiagram
     class HUB {
         +String name
@@ -41,7 +42,8 @@ classDiagram
     }
 
     HUB "1" --> "n" Sensor : хаб хранит сенсоры
-{{< /mermaid >}}
+```
+
 </div>
 
 ### Описание структур и полей:

@@ -98,7 +98,8 @@ fn print_val<T: ?Sized + std::fmt::Debug>(val: &T) {
 2. **Вторые 8 байт:** адрес таблицы методов (`vtable`) для конкретного типа.
 
 <div style="background-color:white; padding: 20px">
-{{< mermaid >}}
+
+```mermaid
 graph TD
     subgraph FatPointer["Толстый указатель (16 байт)"]
         direction LR
@@ -117,7 +118,8 @@ graph TD
     style VtablePtr fill:#fff,stroke:#333,color:#000
     style DataMemory fill:#e8f4f8,stroke:#0288d1,stroke-width:2px,color:#000
     style VtableMemory fill:#efebe9,stroke:#5d4037,stroke-width:2px,color:#000
-{{< /mermaid >}}
+```
+
 </div>
 
 

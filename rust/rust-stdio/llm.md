@@ -34,10 +34,10 @@ use std::io;
 use std::io;
 
 fn main() {
-    let mut input {{< golink id="a1" />}} = String::new(); {{< golink id="a2" />}}
+    let mut input  = String::new(); 
 
     println!("Enter your name:");
-    io::stdin().read_line(&mut input).unwrap(); {{< golink id="a3" />}}
+    io::stdin().read_line(&mut input).unwrap(); 
 
     println!("Hello {input}");
 }
@@ -47,9 +47,9 @@ fn main() {
 
 ### Что здесь важно:
 
-* `&mut input` {{< codelink id="a1" />}} - передаём изменяемую ссылку, потому что `read_line` требует возможность изменить содержимое.
-* `String::new()` {{< codelink id="a2" />}} - создаёт пустую строку для хранения ввода.
-* `.unwrap()` - в данном случае упрощённая обработка `Result`. Позже заменим это на более надёжный способ. {{< codelink id="a3" />}}
+* `&mut input`  - передаём изменяемую ссылку, потому что `read_line` требует возможность изменить содержимое.
+* `String::new()`  - создаёт пустую строку для хранения ввода.
+* `.unwrap()` - в данном случае упрощённая обработка `Result`. Позже заменим это на более надёжный способ. 
 
 ## Коротко о типах
 

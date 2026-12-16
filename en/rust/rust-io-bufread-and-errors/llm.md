@@ -29,17 +29,21 @@ Every syscall forces a **context switch** from User Mode to Kernel Mode and back
 
 **1. Unbuffered byte-by-byte reading (~1,000,000 syscalls):**
 
-{{< mermaid >}}
+
+```mermaid
 graph LR
     U1["User Code"] -- "sys_read()" --> K1["Kernel Mode"] -- "I/O" --> D1["Disk"]
-{{< /mermaid >}}
+```
+
 
 **2. Buffered reading via BufReader (~128 syscalls):**
 
-{{< mermaid >}}
+
+```mermaid
 graph LR
     U2["User Code"] -- "RAM Buffer (8 KB)" --> K2["Kernel Mode"] -- "I/O" --> D2["Disk"]
-{{< /mermaid >}}
+```
+
 
 {{< flow-stepper src="flows/bufreader-flow.en.json" >}}
 
@@ -207,7 +211,9 @@ on every single line your program:
 ### The Fix: Lock Once with `.lock()` and Reuse the Buffer
 Calling `stdin().lock()` claims ownership of the stream for the current thread up front and returns `StdinLock<'static>`, which implements `BufRead`. Pairing that with a single `String` buffer cleared via `line.clear()` eliminates both per-line mutex locking and repeated heap allocations:
 
-{{< code-before-after before_label="Slow (lock + alloc per line)" after_label="Fast (stdin.lock + buf.clear)" badge="0 extra locks" caption="Comparison: locking stdin().lock() once before the loop and reusing a single String buffer removes redundant synchronization and allocations" >}}
+
+**Slow (lock + alloc per line):**
+
 ```rust
 let input = std::io::stdin();
 for _ in 0..1000 {
@@ -216,7 +222,9 @@ for _ in 0..1000 {
     process(&line);
 }
 ```
-===
+
+**Fast (stdin.lock + buf.clear):**
+
 ```rust
 let stdin = std::io::stdin();
 let mut handle = stdin.lock();
@@ -226,11 +234,11 @@ while handle.read_line(&mut line)? > 0 {
     line.clear();
 }
 ```
-===
-Mutex lock ;; let input = std::io::stdin(); ;; let mut handle = stdin.lock(); ;; Instead of locking and unlocking the global mutex on every line, acquire StdinLock once before the loop.
-Allocation ;; let mut line = String::new(); ;; let mut line = String::new();||line.clear(); ;; Allocate the String buffer once outside the loop and reset the String's length (len = 0) with line.clear() while keeping its heap capacity.
-Reading ;; input.read_line(&mut line)?; ;; handle.read_line(&mut line)? ;; StdinLock implements BufRead and reads lines straight from the buffer with zero per-line lock overhead.
-{{< /code-before-after >}}
+
+- **Mutex lock:** Instead of locking and unlocking the global mutex on every line, acquire StdinLock once before the loop.
+- **Allocation:** Allocate the String buffer once outside the loop and reset the String's length (len = 0) with line.clear() while keeping its heap capacity.
+- **Reading:** StdinLock implements BufRead and reads lines straight from the buffer with zero per-line lock overhead.
+
 
 Synchronization overhead drops to zero across the loop, making line-by-line reads dramatically faster.
 

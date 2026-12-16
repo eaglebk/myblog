@@ -29,17 +29,21 @@
 
 **1. Побайтовое чтение без буфера (~1 000 000 системных вызовов):**
 
-{{< mermaid >}}
+
+```mermaid
 graph LR
     U1["User Code"] -- "sys_read()" --> K1["Kernel Mode"] -- "I/O" --> D1["Disk"]
-{{< /mermaid >}}
+```
+
 
 **2. Чтение через BufReader (~128 системных вызовов):**
 
-{{< mermaid >}}
+
+```mermaid
 graph LR
     U2["User Code"] -- "RAM Buffer (8 KB)" --> K2["Kernel Mode"] -- "I/O" --> D2["Disk"]
-{{< /mermaid >}}
+```
+
 
 {{< flow-stepper src="flows/bufreader-flow.json" >}}
 
@@ -205,7 +209,9 @@ for _ in 0..1000 {
 ### Решение: однократный захват через `.lock()` и переиспользование буфера
 Метод `stdin().lock()` один раз закрепляет стандартный ввод за текущим потоком (`thread`) и возвращает обёртку `StdinLock<'static>`, которая реализует типаж `BufRead`. Если вдобавок переиспользовать один буфер `String` через `buf.clear()`, убираются и повторные блокировки мьютекса, и лишние аллокации памяти:
 
-{{< code-before-after before_label="Медленно (lock + alloc в цикле)" after_label="Быстро (stdin.lock + buf.clear)" badge="0 extra locks" caption="Сравнение: один вызов stdin().lock() перед циклом и переиспользование буфера убирают лишние блокировки и аллокации" >}}
+
+**Медленно (lock + alloc в цикле):**
+
 ```rust
 let input = std::io::stdin();
 for _ in 0..1000 {
@@ -214,7 +220,9 @@ for _ in 0..1000 {
     process(&line);
 }
 ```
-===
+
+**Быстро (stdin.lock + buf.clear):**
+
 ```rust
 let stdin = std::io::stdin();
 let mut handle = stdin.lock();
@@ -224,11 +232,11 @@ while handle.read_line(&mut line)? > 0 {
     line.clear();
 }
 ```
-===
-Блокировка ;; let input = std::io::stdin(); ;; let mut handle = stdin.lock(); ;; Вместо захвата и освобождения мьютекса на каждой итерации блокируем stdin один раз до цикла.
-Аллокация ;; let mut line = String::new(); ;; let mut line = String::new();||line.clear(); ;; Выделяем память под буфер String один раз перед циклом и сбрасываем текущую длину строки (len = 0) через line.clear(), сохраняя выделенную в куче ёмкость (capacity).
-Чтение строки ;; input.read_line(&mut line)?; ;; handle.read_line(&mut line)? ;; Заблокированный StdinLock реализует BufRead и читает строки напрямую из буфера без лишней синхронизации.
-{{< /code-before-after >}}
+
+- **Блокировка:** Вместо захвата и освобождения мьютекса на каждой итерации блокируем stdin один раз до цикла.
+- **Аллокация:** Выделяем память под буфер String один раз перед циклом и сбрасываем текущую длину строки (len = 0) через line.clear(), сохраняя выделенную в куче ёмкость (capacity).
+- **Чтение строки:** Заблокированный StdinLock реализует BufRead и читает строки напрямую из буфера без лишней синхронизации.
+
 
 В результате накладные расходы на синхронизацию падают до нуля, а чтение ускоряется в разы.
 

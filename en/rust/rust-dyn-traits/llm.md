@@ -98,7 +98,8 @@ What do these 16 bytes contain?
 2. **Second 8 bytes:** Address of the virtual method table (`vtable`) for that concrete type.
 
 <div style="background-color:white; padding: 20px">
-{{< mermaid >}}
+
+```mermaid
 graph TD
     subgraph FatPointer["Fat Pointer (16 bytes)"]
         direction LR
@@ -117,7 +118,8 @@ graph TD
     style VtablePtr fill:#fff,stroke:#333,color:#000
     style DataMemory fill:#e8f4f8,stroke:#0288d1,stroke-width:2px,color:#000
     style VtableMemory fill:#efebe9,stroke:#5d4037,stroke-width:2px,color:#000
-{{< /mermaid >}}
+```
+
 </div>
 
 ### Virtual Method Table (vtable) in Practice
