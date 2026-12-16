@@ -5,7 +5,7 @@
 
 
 - **URL раздела:** https://eagle2000.space/rust/
-- **Количество статей:** 53
+- **Количество статей:** 54
 - **Язык:** ru
 
 ---
@@ -331,7 +331,7 @@
 - **Markdown URL для агентов:** `https://eagle2000.space/rust/rust-lifetimes-deep-dive/llm.md`
 
 
-### 36. [Unsafe Rust и FFI: работа с сырыми указателями, Undefined Behavior и интеграция с C](https://eagle2000.space/rust/rust-unsafe-and-ffi/llm.md)
+### 36. [Unsafe Rust и FFI: сырые указатели, UB и интеграция с C](https://eagle2000.space/rust/rust-unsafe-and-ffi/llm.md)
 
 > Изучаем Unsafe Rust и FFI: сырые указатели, контракты безопасности, Undefined Behavior (UB), Miri, C ABI, repr(C) и управление памятью на границе Rust и C.
 
@@ -349,7 +349,16 @@
 - **Markdown URL для агентов:** `https://eagle2000.space/rust/rust-pattern-matching-deep-dive/llm.md`
 
 
-### 38. [Продвинутые трейты в Rust: ассоциированные типы и супертрейты](https://eagle2000.space/rust/rust-advanced-traits/llm.md)
+### 38. [Атрибуты и условная компиляция в Rust на практике](https://eagle2000.space/rust/rust-attributes-and-cfg/llm.md)
+
+> Как собирать Rust-код под разные ОС, работать с feature-флагами, настраивать линтер и управлять памятью для FFI. Разбор на примерах и исходниках Tokio.
+
+- **Дата:** 2026-12-13
+- **Теги:** rust, dev, attributes, cfg, inline, lints, repr-c, ffi
+- **Markdown URL для агентов:** `https://eagle2000.space/rust/rust-attributes-and-cfg/llm.md`
+
+
+### 39. [Продвинутые трейты в Rust: ассоциированные типы и супертрейты](https://eagle2000.space/rust/rust-advanced-traits/llm.md)
 
 > Разбираю ассоциированные константы, синтаксис <Type as Trait>::method, ограничения типов и blanket-реализации для гибкой архитектуры кода.
 
@@ -358,7 +367,7 @@
 - **Markdown URL для агентов:** `https://eagle2000.space/rust/rust-advanced-traits/llm.md`
 
 
-### 39. [Быстрый ввод-вывод в Rust: буферизация, тесты и ошибки](https://eagle2000.space/rust/rust-io-bufread-and-errors/llm.md)
+### 40. [Быстрый ввод-вывод в Rust: буферизация, тесты и ошибки](https://eagle2000.space/rust/rust-io-bufread-and-errors/llm.md)
 
 > Как сократить число системных вызовов с BufRead, тестировать потоки через std::io::Cursor, обрабатывать сбои .lines() и возвращать коды выхода в CLI.
 
@@ -367,7 +376,7 @@
 - **Markdown URL для агентов:** `https://eagle2000.space/rust/rust-io-bufread-and-errors/llm.md`
 
 
-### 40. [Режимы открытия файлов, Builder и типы Path / PathBuf в Rust](https://eagle2000.space/rust/rust-files-tempfile-and-docs/llm.md)
+### 41. [Режимы открытия файлов, Builder и типы Path / PathBuf в Rust](https://eagle2000.space/rust/rust-files-tempfile-and-docs/llm.md)
 
 > Практическое руководство по работе с файлами и путями в Rust: настройка флагов через File::options(), трансляция в POSIX, разница Path vs PathBuf и удобные API с impl AsRef<Path>.
 
@@ -376,7 +385,7 @@
 - **Markdown URL для агентов:** `https://eagle2000.space/rust/rust-files-tempfile-and-docs/llm.md`
 
 
-### 41. [Arc в Rust: потокобезопасное разделённое владение](https://eagle2000.space/rust/rust-arc/llm.md)
+### 42. [Arc в Rust: потокобезопасное разделённое владение](https://eagle2000.space/rust/rust-arc/llm.md)
 
 > Узнайте, как использовать Arc в Rust для безопасного разделения данных между потоками. Примеры с Arc, Rc, Mutex и практические советы.
 
@@ -385,7 +394,7 @@
 - **Markdown URL для агентов:** `https://eagle2000.space/rust/rust-arc/llm.md`
 
 
-### 42. [Ввод данных от пользователя в Rust: как использовать stdin](https://eagle2000.space/rust/rust-stdio/llm.md)
+### 43. [Ввод данных от пользователя в Rust: как использовать stdin](https://eagle2000.space/rust/rust-stdio/llm.md)
 
 > Как считывать строки через std::io::stdin().read_line, обрабатывать Result<usize>, удалять перенос строки и делать надёжные CLI-утилиты.
 
@@ -394,7 +403,7 @@
 - **Markdown URL для агентов:** `https://eagle2000.space/rust/rust-stdio/llm.md`
 
 
-### 43. [Поиск данных в файле - Cli хелпер для мастера с помощью Rust](https://eagle2000.space/rust/rust-cli-sh/llm.md)
+### 44. [Поиск данных в файле - Cli хелпер для мастера с помощью Rust](https://eagle2000.space/rust/rust-cli-sh/llm.md)
 
 > Пишу утилиту командной строки для поиска устройств в конфигах: чтение аргументов, построчный парсинг блоков текста и фильтрация вывода.
 
@@ -403,7 +412,7 @@
 - **Markdown URL для агентов:** `https://eagle2000.space/rust/rust-cli-sh/llm.md`
 
 
-### 44. [BufReader в Rust: ускоряем ввод-вывод](https://eagle2000.space/rust/bufreader/llm.md)
+### 45. [BufReader в Rust: ускоряем ввод-вывод](https://eagle2000.space/rust/bufreader/llm.md)
 
 > Показываю, как снизить число системных вызовов при чтении файлов, использовать BufRead и Read, а также ускорить построчный парсинг.
 
@@ -412,7 +421,7 @@
 - **Markdown URL для агентов:** `https://eagle2000.space/rust/bufreader/llm.md`
 
 
-### 45. [Как работает Vec в Rust: устройство, методы, оптимизация](https://eagle2000.space/rust/rust-vec/llm.md)
+### 46. [Как работает Vec в Rust: устройство, методы, оптимизация](https://eagle2000.space/rust/rust-vec/llm.md)
 
 > Космическая история капитана и робота RUST-Y о динамических массивах: разбор работы с памятью, защита от паники и избежание лишних аллокаций.
 
@@ -421,7 +430,7 @@
 - **Markdown URL для агентов:** `https://eagle2000.space/rust/rust-vec/llm.md`
 
 
-### 46. [Rust async и Tokio: В ожидании будущего](https://eagle2000.space/rust/future-async/llm.md)
+### 47. [Rust async и Tokio: В ожидании будущего](https://eagle2000.space/rust/future-async/llm.md)
 
 > Наглядное объяснение асинхронности, отличий от параллелизма и практики Tokio: spawn, spawn_blocking, join! и кооперативная многозадачность.
 
@@ -430,7 +439,7 @@
 - **Markdown URL для агентов:** `https://eagle2000.space/rust/future-async/llm.md`
 
 
-### 47. [ESP32 + Rust: Быстрый старт с нуля (помигаем светодиодом)](https://eagle2000.space/rust/esp32-rust-blink/llm.md)
+### 48. [ESP32 + Rust: Быстрый старт с нуля (помигаем светодиодом)](https://eagle2000.space/rust/esp32-rust-blink/llm.md)
 
 > Практическое руководство по первому запуску Rust на ESP32: настройка тулчейна (нативно и через Docker), генерация проекта и прошивка через espflash.
 
@@ -439,7 +448,7 @@
 - **Markdown URL для агентов:** `https://eagle2000.space/rust/esp32-rust-blink/llm.md`
 
 
-### 48. [Грабли дня: два CryptoProvider в rustls и паника на ровном месте](https://eagle2000.space/rust/rustls-crypto-provider-conflict/llm.md)
+### 49. [Грабли дня: два CryptoProvider в rustls и паника на ровном месте](https://eagle2000.space/rust/rustls-crypto-provider-conflict/llm.md)
 
 > Почему сервер на Rust может спокойно стартовать, а потом упасть на первом же TLS-соединении, и как одной строкой в main() выбрать криптобэкенд для rustls.
 
@@ -448,7 +457,7 @@
 - **Markdown URL для агентов:** `https://eagle2000.space/rust/rustls-crypto-provider-conflict/llm.md`
 
 
-### 49. [Карта статей по Rust: от переменных и Ownership до Tokio и файлов](https://eagle2000.space/rust/rust-roadmap/llm.md)
+### 50. [Карта статей по Rust: от переменных и Ownership до Tokio и файлов](https://eagle2000.space/rust/rust-roadmap/llm.md)
 
 > Пошаговый маршрут по всем статьям о Rust в EagleBlog: синтаксис, владение и лайфтаймы, трейты, работа с файлами, BufReader, асинхронность и крейты.
 
@@ -457,16 +466,16 @@
 - **Markdown URL для агентов:** `https://eagle2000.space/rust/rust-roadmap/llm.md`
 
 
-### 50. [Грабли дня: сервер ответил 202 Accepted... через 9 секунд, и клиент упал по таймауту](https://eagle2000.space/rust/http-202-async-email-timeout/llm.md)
+### 51. [Грабли дня: 202 Accepted через 9 секунд и таймаут клиента](https://eagle2000.space/rust/http-202-async-email-timeout/llm.md)
 
-> Почему асинхронный эндпоинт отправки письма заставляет мобильное приложение падать с TimeoutException, и как правильно выносить отправку по SMTP в фоновую задачу через tokio::spawn.
+> Почему асинхронный эндпоинт 202 Accepted приводит к TimeoutException у клиента и как вынести отправку SMTP в фоновую задачу через tokio::spawn.
 
 - **Дата:** 2026-11-25
 - **Теги:** rust, tokio, axum, flutter, debugging
 - **Markdown URL для агентов:** `https://eagle2000.space/rust/http-202-async-email-timeout/llm.md`
 
 
-### 51. [Ускоряем ускоряемое: SIMD и при чём тут GTA](https://eagle2000.space/rust/rust-simd-and-gta/llm.md)
+### 52. [Ускоряем ускоряемое: SIMD и при чём тут GTA](https://eagle2000.space/rust/rust-simd-and-gta/llm.md)
 
 > Разбираюсь, как работает SIMD, почему одна ошибка в парсере JSON замедлила GTA Online на 5–10 минут, как устроен simdjson и какие способы векторизации есть в Rust.
 
@@ -475,7 +484,7 @@
 - **Markdown URL для агентов:** `https://eagle2000.space/rust/rust-simd-and-gta/llm.md`
 
 
-### 52. [Крейт дня: Strum — перебор и конвертация enum в Rust](https://eagle2000.space/rust/crate-of-the-day-strum/llm.md)
+### 53. [Крейт дня: Strum — перебор и конвертация enum в Rust](https://eagle2000.space/rust/crate-of-the-day-strum/llm.md)
 
 > Разбираем популярный крейт strum: как итерироваться по вариантам enum, конвертировать enum в строки и обратно на реальном примере из инструмента esp-generate.
 
@@ -484,7 +493,7 @@
 - **Markdown URL для агентов:** `https://eagle2000.space/rust/crate-of-the-day-strum/llm.md`
 
 
-### 53. [Крейт дня: Rayon - параллельные вычисления в одну строку](https://eagle2000.space/rust/crate-of-the-day-rayon/llm.md)
+### 54. [Крейт дня: Rayon - параллельные вычисления в одну строку](https://eagle2000.space/rust/crate-of-the-day-rayon/llm.md)
 
 > Показываю, как замена .iter() на .par_iter() ускоряет обработку данных на всех ядрах CPU благодаря балансировке нагрузки Work-Stealing.
 

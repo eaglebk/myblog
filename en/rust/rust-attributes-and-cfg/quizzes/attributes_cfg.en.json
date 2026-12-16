@@ -1,0 +1,82 @@
+[
+  {
+    "question": "What is the main difference between an outer attribute `#[...]` and an inner attribute `#![...]`?",
+    "options": [
+      "`#[...]` runs at compile time, while `#![...]` is evaluated at runtime",
+      "`#[...]` applies to the item below, while `#![...]` applies to the whole module or crate",
+      "`#[...]` is only valid on structs, while `#![...]` is only valid on functions and traits"
+    ],
+    "answer": 1,
+    "explanation": "`#![...]` (with `!`) configures the enclosing container (`lib.rs`, `main.rs`, or a `mod` block), whereas `#[...]` annotates the item directly beneath it."
+  },
+  {
+    "question": "How does `#[cfg(target_os = \"windows\")]` differ from `if cfg!(target_os = \"windows\")`?",
+    "options": [
+      "`#[cfg]` strips non-matching code from the AST, while `cfg!` type-checks both branches",
+      "`cfg!` only works inside `Cargo.toml`, while `#[cfg]` is used inside `.rs` source files",
+      "`#[cfg]` picks a branch at runtime, while `cfg!` evaluates the target at compile time"
+    ],
+    "answer": 0,
+    "explanation": "When `#[cfg(...)]` is false, the code is removed before type checking, so Windows-only APIs can live inside it on Linux. With `if cfg!(...)`, both branches must compile on the current target."
+  },
+  {
+    "question": "Why use `#[cfg_attr(feature = \"serde\", derive(Serialize))]` instead of plain `#[cfg]`?",
+    "options": [
+      "To speed up compilation by skipping type checking on the annotated struct",
+      "To defer checking the Cargo feature flag until the binary starts running",
+      "To attach an attribute conditionally without duplicating the struct definition"
+    ],
+    "answer": 2,
+    "explanation": "`#[cfg_attr(cond, attr)]` applies `attr` only when `cond` holds true, avoiding copy-pasting the whole struct under two opposite `#[cfg]` blocks."
+  },
+  {
+    "question": "What happens when a caller ignores the return value of a `#[must_use]` function?",
+    "options": [
+      "Compilation always fails with a hard error, just like `#![deny(warnings)]`",
+      "The compiler emits a warning about the unused return value",
+      "The binary triggers a runtime `panic!` when the returned value is dropped"
+    ],
+    "answer": 1,
+    "explanation": "`#[must_use]` triggers the `unused_must_use` compiler warning so callers don't accidentally drop important results like `Result`, `Future`, or a guard."
+  },
+  {
+    "question": "What is the real downside of overusing `#[inline(always)]`?",
+    "options": [
+      "The function can no longer be called across crate boundaries without LTO",
+      "It bloats the binary size and can hurt instruction cache (I-cache) locality",
+      "The compiler disables borrow checking inside the inlined function body"
+    ],
+    "answer": 1,
+    "explanation": "Forcing inlining everywhere duplicates machine code at every call site, inflating binary size and evicting hot code from the CPU instruction cache."
+  },
+  {
+    "question": "What does `#[repr(C)]` guarantee on a Rust struct?",
+    "options": [
+      "Fixed field order and alignment following the platform's C ABI rules",
+      "Zero padding bytes between any fields in the struct's memory layout",
+      "Automatic generation of a matching C `.h` header file during `cargo build`"
+    ],
+    "answer": 0,
+    "explanation": "`#[repr(C)]` prevents `rustc` from reordering fields and uses C-compatible alignment. Removing padding bytes is done by `#[repr(packed)]`, not `#[repr(C)]`."
+  },
+  {
+    "question": "What problem does `#[non_exhaustive]` solve on a public library `enum`?",
+    "options": [
+      "It prevents downstream crates from using `match` on the enum altogether",
+      "It automatically injects an `Unknown` variant during `serde` deserialization",
+      "It requires a `_ => ...` arm in external `match`es so new variants don't break SemVer"
+    ],
+    "answer": 2,
+    "explanation": "`#[non_exhaustive]` lets crate authors add new enum variants in minor releases without breaking downstream `match` expressions."
+  },
+  {
+    "question": "When does the `unexpected_cfgs` lint trigger?",
+    "options": [
+      "On a typo in a feature name or an undeclared custom `cfg` flag",
+      "When combining more than two predicates inside `#[cfg(all(...))]`",
+      "When `Cargo.toml` defines a feature that is never referenced in `#[cfg]`"
+    ],
+    "answer": 0,
+    "explanation": "`unexpected_cfgs` catches typos like `#[cfg(feature = \"serd\")]` and flags custom conditions (like `cfg(loom)`) unless they are declared via `check-cfg`."
+  }
+]

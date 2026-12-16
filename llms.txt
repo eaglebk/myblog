@@ -3,7 +3,7 @@
 > Блог неунывающего программиста
 
 ## Sections
-- [Rust](https://eagle2000.space/rust/llm.md): Мой путь в изучении языка Rust: от первых экспериментов и базового синтаксиса до асинхронности Tokio и разработки на микроконтроллерах ESP32. (53 articles)
+- [Rust](https://eagle2000.space/rust/llm.md): Мой путь в изучении языка Rust: от первых экспериментов и базового синтаксиса до асинхронности Tokio и разработки на микроконтроллерах ESP32. (54 articles)
 - [О фотографии](https://eagle2000.space/photography/llm.md): Статьи, практические руководства и интерактивные симуляторы по фотографии: композиция, правило третей, цветокоррекция кривыми и выбор фототехники. (4 articles)
 - [Dart](https://eagle2000.space/dart/llm.md): Все о dart (1 articles)
 - [Иностранные языки](https://eagle2000.space/languages/llm.md): Иностранные языки (2 articles)
@@ -13,11 +13,12 @@
 
 
 ## Key Articles
-- [Unsafe Rust и FFI: работа с сырыми указателями, Undefined Behavior и интеграция с C](https://eagle2000.space/rust/rust-unsafe-and-ffi/llm.md): Изучаем Unsafe Rust и FFI: сырые указатели, контракты безопасности, Undefined Behavior (UB), Miri, C ABI, repr(C) и управление памятью на границе Rust и C.
+- [Атрибуты и условная компиляция в Rust на практике](https://eagle2000.space/rust/rust-attributes-and-cfg/llm.md): Как собирать Rust-код под разные ОС, работать с feature-флагами, настраивать линтер и управлять памятью для FFI. Разбор на примерах и исходниках Tokio.
+- [Unsafe Rust и FFI: сырые указатели, UB и интеграция с C](https://eagle2000.space/rust/rust-unsafe-and-ffi/llm.md): Изучаем Unsafe Rust и FFI: сырые указатели, контракты безопасности, Undefined Behavior (UB), Miri, C ABI, repr(C) и управление памятью на границе Rust и C.
 - [Грабли дня: два CryptoProvider в rustls и паника на ровном месте](https://eagle2000.space/rust/rustls-crypto-provider-conflict/llm.md): Почему сервер на Rust может спокойно стартовать, а потом упасть на первом же TLS-соединении, и как одной строкой в main() выбрать криптобэкенд для rustls.
 - [Карта статей по Rust: от переменных и Ownership до Tokio и файлов](https://eagle2000.space/rust/rust-roadmap/llm.md): Пошаговый маршрут по всем статьям о Rust в EagleBlog: синтаксис, владение и лайфтаймы, трейты, работа с файлами, BufReader, асинхронность и крейты.
 - [Режимы открытия файлов, Builder и типы Path / PathBuf в Rust](https://eagle2000.space/rust/rust-files-tempfile-and-docs/llm.md): Практическое руководство по работе с файлами и путями в Rust: настройка флагов через File::options(), трансляция в POSIX, разница Path vs PathBuf и удобные API с impl AsRef<Path>.
-- [Грабли дня: сервер ответил 202 Accepted... через 9 секунд, и клиент упал по таймауту](https://eagle2000.space/rust/http-202-async-email-timeout/llm.md): Почему асинхронный эндпоинт отправки письма заставляет мобильное приложение падать с TimeoutException, и как правильно выносить отправку по SMTP в фоновую задачу через tokio::spawn.
+- [Грабли дня: 202 Accepted через 9 секунд и таймаут клиента](https://eagle2000.space/rust/http-202-async-email-timeout/llm.md): Почему асинхронный эндпоинт 202 Accepted приводит к TimeoutException у клиента и как вынести отправку SMTP в фоновую задачу через tokio::spawn.
 - [Ускоряем ускоряемое: SIMD и при чём тут GTA](https://eagle2000.space/rust/rust-simd-and-gta/llm.md): Разбираюсь, как работает SIMD, почему одна ошибка в парсере JSON замедлила GTA Online на 5–10 минут, как устроен simdjson и какие способы векторизации есть в Rust.
 - [Быстрый ввод-вывод в Rust: буферизация, тесты и ошибки](https://eagle2000.space/rust/rust-io-bufread-and-errors/llm.md): Как сократить число системных вызовов с BufRead, тестировать потоки через std::io::Cursor, обрабатывать сбои .lines() и возвращать коды выхода в CLI.
 - [Итераторы в Rust: ленивая обработка данных без лишних аллокаций](https://eagle2000.space/rust/rust-iterators-deep-dive/llm.md): Устройство цикла for и IntoIterator, разница между .iter() и .into_iter(), собственный генератор пагинации и оптимизации компилятора LLVM.
@@ -42,5 +43,4 @@
 - [Система типов в Rust: почему компилятор — ваш лучший друг](https://eagle2000.space/rust/rust-type-system/llm.md): Объясняю статическую и строгую типизацию, а также показываю, как проектировать бизнес-логику через Type-Driven Development для защиты от багов.
 - [Перечисления (Enums) в Rust: от синтаксиса до сопоставления](https://eagle2000.space/rust/rust-enums/llm.md): Разбор перечислений (enums) в языке Rust: варианты с данными, незаселенные типы, паттерн Option и сопоставление с образцом match на реальных примерах.
 - [Низкоуровневое представление типов в памяти в Rust (Type Layout)](https://eagle2000.space/rust/rust-type-layout/llm.md): Как компилятор Rust располагает типы в памяти: выравнивание, размер, паддинг, оптимизации переупорядочивания полей и атрибуты представления (repr).
-- [Циклы и диапазоны в Rust: loop, while и for на практике](https://eagle2000.space/rust/rust-loops/llm.md): Пошаговый гайд по циклам в Rust: синтаксис loop, while, for, работа с диапазонами range, итераторами и досрочным выходом break/continue с примерами.
 

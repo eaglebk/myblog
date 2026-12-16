@@ -9,9 +9,52 @@
     <description>Свежие статьи и публикации Eagle blog</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en</language>
-    <lastBuildDate>Wed, 09 Dec 2026 22:00:00 +0300</lastBuildDate>
+    <lastBuildDate>Sun, 13 Dec 2026 23:30:00 +0300</lastBuildDate>
     
     <atom:link href="https://eagle2000.space/en/tags/index.xml" rel="self" type="application/rss+xml" />
+    
+    
+    
+    
+    <item>
+      <title>Rust Attributes and Conditional Compilation in Practice</title>
+      <link>https://eagle2000.space/en/rust/rust-attributes-and-cfg/</link>
+      <pubDate>Sun, 13 Dec 2026 23:30:00 +0300</pubDate>
+      <guid>https://eagle2000.space/en/rust/rust-attributes-and-cfg/</guid>
+      
+      <description>How to compile Rust code for multiple OSes, work with Cargo features, configure lints, and control FFI memory layout, with real examples from Tokio.</description>
+      
+      <category>rust</category>
+      
+      <category>dev</category>
+      
+      <category>attributes</category>
+      
+      <category>cfg</category>
+      
+      <category>inline</category>
+      
+      <category>lints</category>
+      
+      <category>repr-c</category>
+      
+      <category>ffi</category>
+      
+      
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+      
+      <media:content url="https://eagle2000.space/rust/rust-attributes-and-cfg/featured.png" medium="image"/>
+      
+    </item>
     
     
     
@@ -58,12 +101,12 @@
     
     
     <item>
-      <title>Interactive Rust Quiz Trainer: 120&#43; Questions with Explanations</title>
+      <title>Interactive Rust Quiz Trainer: 140&#43; Questions with Explanations</title>
       <link>https://eagle2000.space/en/rust-quiz/</link>
       <pubDate>Tue, 08 Dec 2026 14:00:00 +0300</pubDate>
       <guid>https://eagle2000.space/en/rust-quiz/</guid>
       
-      <description>Free interactive Rust quiz trainer with 120+ questions across ownership, traits, async Tokio, SIMD, files, and memory safety, with instant explanations and exam mode.</description>
+      <description>Free interactive Rust quiz trainer with 140+ questions across ownership, traits, async Tokio, SIMD, files, and memory safety, with instant explanations and exam mode.</description>
       
       <category>rust</category>
       

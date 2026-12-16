@@ -9,7 +9,7 @@
     <description>Свежие статьи и публикации Eagle blog</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>ru</language>
-    <lastBuildDate>Wed, 09 Dec 2026 22:00:00 +0300</lastBuildDate>
+    <lastBuildDate>Sun, 13 Dec 2026 23:30:00 +0300</lastBuildDate>
     
     <atom:link href="https://eagle2000.space/series/index.xml" rel="self" type="application/rss+xml" />
     
@@ -17,7 +17,50 @@
     
     
     <item>
-      <title>Unsafe Rust и FFI: работа с сырыми указателями, Undefined Behavior и интеграция с C</title>
+      <title>Атрибуты и условная компиляция в Rust на практике</title>
+      <link>https://eagle2000.space/rust/rust-attributes-and-cfg/</link>
+      <pubDate>Sun, 13 Dec 2026 23:30:00 +0300</pubDate>
+      <guid>https://eagle2000.space/rust/rust-attributes-and-cfg/</guid>
+      
+      <description>Как собирать Rust-код под разные ОС, работать с feature-флагами, настраивать линтер и управлять памятью для FFI. Разбор на примерах и исходниках Tokio.</description>
+      
+      <category>rust</category>
+      
+      <category>dev</category>
+      
+      <category>attributes</category>
+      
+      <category>cfg</category>
+      
+      <category>inline</category>
+      
+      <category>lints</category>
+      
+      <category>repr-c</category>
+      
+      <category>ffi</category>
+      
+      
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+      
+      <media:content url="https://eagle2000.space/rust/rust-attributes-and-cfg/featured.png" medium="image"/>
+      
+    </item>
+    
+    
+    
+    
+    <item>
+      <title>Unsafe Rust и FFI: сырые указатели, UB и интеграция с C</title>
       <link>https://eagle2000.space/rust/rust-unsafe-and-ffi/</link>
       <pubDate>Wed, 09 Dec 2026 22:00:00 +0300</pubDate>
       <guid>https://eagle2000.space/rust/rust-unsafe-and-ffi/</guid>
@@ -58,12 +101,12 @@
     
     
     <item>
-      <title>Тренажёр по Rust: 220&#43; интерактивных вопросов с разборами</title>
+      <title>Тренажёр по Rust: 240&#43; интерактивных вопросов с разборами</title>
       <link>https://eagle2000.space/rust-quiz/</link>
       <pubDate>Tue, 08 Dec 2026 14:00:00 +0300</pubDate>
       <guid>https://eagle2000.space/rust-quiz/</guid>
       
-      <description>Бесплатный интерактивный тренажёр по языку Rust: более 220 вопросов по 30+ темам с подробными объяснениями, режимом экзамена и фильтрами по уровню.</description>
+      <description>Бесплатный интерактивный тренажёр по языку Rust: более 240 вопросов по 30+ темам с подробными объяснениями, режимом экзамена и фильтрами по уровню.</description>
       
       <category>rust</category>
       
@@ -212,12 +255,12 @@
     
     
     <item>
-      <title>Грабли дня: сервер ответил 202 Accepted... через 9 секунд, и клиент упал по таймауту</title>
+      <title>Грабли дня: 202 Accepted через 9 секунд и таймаут клиента</title>
       <link>https://eagle2000.space/rust/http-202-async-email-timeout/</link>
       <pubDate>Wed, 25 Nov 2026 21:13:00 +0300</pubDate>
       <guid>https://eagle2000.space/rust/http-202-async-email-timeout/</guid>
       
-      <description>Почему асинхронный эндпоинт отправки письма заставляет мобильное приложение падать с TimeoutException, и как правильно выносить отправку по SMTP в фоновую задачу через tokio::spawn.</description>
+      <description>Почему асинхронный эндпоинт 202 Accepted приводит к TimeoutException у клиента и как вынести отправку SMTP в фоновую задачу через tokio::spawn.</description>
       
       <category>rust</category>
       
@@ -1150,7 +1193,7 @@
       <pubDate>Fri, 31 Jul 2026 00:00:00 +0300</pubDate>
       <guid>https://eagle2000.space/photography/composition-basics/</guid>
       
-      <description>Разбор базового правила композиции в фотографии: как сбалансировать кадр с помощью сетки третей.</description>
+      <description>Разбор базового правила композиции в фотографии: как сбалансировать кадр с помощью сетки третей, расставить акценты и избежать типичных ошибок.</description>
       
       <category>фото</category>
       
@@ -1269,7 +1312,7 @@
     
     
     <item>
-      <title>Галерея фотографий</title>
+      <title>Галерея фотографий: стрит, пейзажи и архивные кадры</title>
       <link>https://eagle2000.space/my-gallery/</link>
       <pubDate>Mon, 20 Apr 2026 20:28:39 +0300</pubDate>
       <guid>https://eagle2000.space/my-gallery/</guid>

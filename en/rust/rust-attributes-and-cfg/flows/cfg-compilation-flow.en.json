@@ -1,0 +1,92 @@
+{
+  "title": "How <code>#[cfg]</code> Strips Code Before Type Checking",
+  "interval": 2600,
+  "code": [
+    "#[cfg(target_os = \"windows\")]",
+    "fn platform_init() { win32_api(); }",
+    "#[cfg(not(target_os = \"windows\"))]",
+    "fn platform_init() { posix_init(); }",
+    "fn main() { platform_init(); }"
+  ],
+  "nodes": [
+    {
+      "id": "src",
+      "name": "Source Code",
+      "role": "token parsing",
+      "kind": "state",
+      "defaultState": "all branches in file"
+    },
+    {
+      "id": "ast",
+      "name": "#[cfg] Filter",
+      "role": "rustc (Linux build)",
+      "kind": "chips",
+      "chips": ["win32", "posix", "main"]
+    },
+    {
+      "id": "bin",
+      "name": "Machine Code",
+      "role": "final binary",
+      "kind": "state",
+      "defaultState": "waiting for AST"
+    }
+  ],
+  "links": [
+    { "id": "sa", "downLabel": "↓ parse AST", "upLabel": "↑ strip branches" },
+    { "id": "ab", "downLabel": "↓ typecheck", "upLabel": "↑ clean IR" }
+  ],
+  "steps": [
+    {
+      "label": "Parse source",
+      "explain": "The compiler parses both <code>platform_init</code> definitions, even though <code>win32_api()</code> does not exist on Linux.",
+      "lines": { "0": "active", "1": "active", "2": "active", "3": "active" },
+      "nodes": {
+        "src": { "tone": "active", "state": "2 function defs" },
+        "ast": { "tone": "active", "chips": { "0": "current", "1": "current", "2": "current" } },
+        "bin": { "state": "waiting for AST" }
+      },
+      "arrows": {
+        "sa": { "dir": "down", "tone": "active", "label": "↓ full AST into rustc" }
+      }
+    },
+    {
+      "label": "Evaluate #[cfg]",
+      "explain": "On Linux, <code>target_os = \"windows\"</code> is false. The <code>win32_api()</code> branch is removed from the AST before name resolution or type checking.",
+      "lines": { "0": "drop", "1": "drop", "2": "ok", "3": "ok" },
+      "nodes": {
+        "src": { "state": "filtered" },
+        "ast": { "tone": "active", "chips": { "0": "dropped", "1": "accepted", "2": "current" } },
+        "bin": { "state": "type analysis" }
+      },
+      "arrows": {
+        "sa": { "dir": "up", "tone": "drop", "label": "↑ win32 dropped" }
+      }
+    },
+    {
+      "label": "Type check",
+      "explain": "Next stages only see a single <code>platform_init</code> calling <code>posix_init()</code> — no duplicate symbol error.",
+      "lines": { "2": "ok", "3": "ok", "4": "ok" },
+      "nodes": {
+        "src": { "tone": "ok", "state": "POSIX branch only" },
+        "ast": { "tone": "ok", "chips": { "0": "dropped", "1": "accepted", "2": "accepted" } },
+        "bin": { "tone": "active", "state": "typecheck + LLVM" }
+      },
+      "arrows": {
+        "ab": { "dir": "down", "tone": "ok", "label": "↓ posix_init() only" }
+      }
+    },
+    {
+      "label": "Final binary",
+      "explain": "The resulting binary contains zero runtime <code>if</code> checks and zero bytes of Windows-specific code.",
+      "lines": { "4": "ok" },
+      "nodes": {
+        "src": { "tone": "ok", "state": "clean build" },
+        "ast": { "tone": "ok", "chips": { "0": "dropped", "1": "accepted", "2": "accepted" } },
+        "bin": { "tone": "ok", "state": "0 bytes dead code" }
+      },
+      "arrows": {
+        "ab": { "dir": "down", "tone": "ok", "label": "↓ optimal binary" }
+      }
+    }
+  ]
+}

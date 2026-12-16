@@ -158,7 +158,8 @@ if (typeof window.RustPlayground === "undefined") {
           currentArticle: "📌 Эта статья",
           blogArticle: "✍️ Статья в блоге: ",
           compiling: "Компилируется...",
-          running: "⏳ Запуск...",
+          retrying: "Повторное подключение",
+          running: "Запуск...",
           connError: "Ошибка подключения: "
         },
         en: {
@@ -168,30 +169,81 @@ if (typeof window.RustPlayground === "undefined") {
           currentArticle: "📌 Current Article",
           blogArticle: "✍️ Blog Post: ",
           compiling: "Compiling...",
-          running: "⏳ Running...",
+          retrying: "Retrying connection",
+          running: "Running...",
           connError: "Connection error: "
         }
       };
       return dict[lang] || dict.ru;
     }
 
+    async fetchPlaygroundWithRetry(payload, maxAttempts, onRetry) {
+      const delays = [700, 1500];
+      let lastError = null;
+
+      for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+        const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+        const timeoutId = controller
+          ? setTimeout(() => controller.abort(), 25000)
+          : null;
+
+        try {
+          const response = await fetch(
+            "https://play.rust-lang.org/evaluate.json",
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(payload),
+              signal: controller ? controller.signal : undefined,
+            }
+          );
+
+          if (!response.ok) {
+            const httpErr = new Error(`HTTP ${response.status}`);
+            if ((response.status >= 500 || response.status === 429) && attempt < maxAttempts) {
+              throw httpErr;
+            }
+            throw httpErr;
+          }
+
+          return await response.json();
+        } catch (err) {
+          lastError = err;
+          if (attempt < maxAttempts) {
+            if (typeof onRetry === "function") {
+              onRetry(attempt + 1, maxAttempts);
+            }
+            const waitMs = delays[attempt - 1] || 1500;
+            await new Promise((resolve) => setTimeout(resolve, waitMs));
+          }
+        } finally {
+          if (timeoutId) clearTimeout(timeoutId);
+        }
+      }
+
+      throw lastError || new Error("Failed to fetch");
+    }
+
     async runCurrentSlide(container) {
       if (this.isCodeRunning) return;
-      this.isCodeRunning = true;
 
       const i18n = this.getI18n();
       const currentSlide = container.querySelector(".slide:not([hidden])");
+      if (!currentSlide) return;
+
       const codeBlock = currentSlide.querySelector("pre code");
       const outputContainer = currentSlide.querySelector(".output-container");
       const outputContent = currentSlide.querySelector(".output-content");
       const runButton = container.querySelector(".run-button");
+
+      if (!codeBlock || !outputContainer || !outputContent || !runButton) return;
+
+      this.isCodeRunning = true;
       const originalText = runButton.innerHTML;
 
-      if (!codeBlock || !outputContainer || !outputContent) return;
-
       const lines = Array.from(
-      currentSlide.querySelectorAll(".line:not(.gap-line) > .cl")
-        ).map(cl => cl.textContent);
+        currentSlide.querySelectorAll(".line:not(.gap-line) > .cl")
+      ).map((cl) => cl.textContent);
 
       const cleanedLines = lines.map((line) => {
         // 1. Номера строк в начале (с пробелами или без)
@@ -205,9 +257,9 @@ if (typeof window.RustPlayground === "undefined") {
 
       runButton.disabled = true;
       runButton.innerHTML = i18n.running;
-      runButton.classList.add("bg-blue-600", "cursor-wait");
-      runButton.classList.remove("bg-blue-500", "hover:bg-blue-600");
+      runButton.classList.add("cursor-wait", "opacity-75");
 
+      outputContent.classList.remove("text-red-400", "text-green-400");
       outputContent.textContent = i18n.compiling;
       outputContainer.classList.remove("hidden");
 
@@ -216,21 +268,19 @@ if (typeof window.RustPlayground === "undefined") {
           code.includes("#![feature(") || code.includes("// ?nightly")
             ? "nightly"
             : "stable";
-        const response = await fetch(
-          "https://play.rust-lang.org/evaluate.json",
+
+        const data = await this.fetchPlaygroundWithRetry(
           {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              version,
-              optimize: "0",
-              edition: "2024",
-              code: code,
-            }),
+            version,
+            optimize: "0",
+            edition: "2024",
+            code: code,
+          },
+          3,
+          (nextAttempt, total) => {
+            outputContent.textContent = `${i18n.retrying} (${nextAttempt}/${total})...`;
           }
         );
-
-        const data = await response.json();
 
         if (data.error) {
           outputContent.textContent = data.error;
@@ -242,14 +292,14 @@ if (typeof window.RustPlayground === "undefined") {
           outputContent.classList.remove("text-red-400");
         }
       } catch (error) {
-        outputContent.textContent = `${i18n.connError}${error.message}`;
+        const msg = error && error.name === "AbortError" ? "Timeout" : (error && error.message ? error.message : String(error));
+        outputContent.textContent = `${i18n.connError}${msg}`;
         outputContent.classList.add("text-red-400");
       } finally {
         this.isCodeRunning = false;
         runButton.disabled = false;
         runButton.innerHTML = originalText;
-        runButton.classList.remove("bg-blue-600", "cursor-wait");
-        runButton.classList.add("bg-blue-500", "hover:bg-blue-600");
+        runButton.classList.remove("cursor-wait", "opacity-75");
       }
     }
 

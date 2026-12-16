@@ -1,0 +1,92 @@
+{
+  "title": "Как <code>#[cfg]</code> отсекает код до проверки типов",
+  "interval": 2600,
+  "code": [
+    "#[cfg(target_os = \"windows\")]",
+    "fn platform_init() { win32_api(); }",
+    "#[cfg(not(target_os = \"windows\"))]",
+    "fn platform_init() { posix_init(); }",
+    "fn main() { platform_init(); }"
+  ],
+  "nodes": [
+    {
+      "id": "src",
+      "name": "Исходный код",
+      "role": "парсинг токенов",
+      "kind": "state",
+      "defaultState": "все ветки в файле"
+    },
+    {
+      "id": "ast",
+      "name": "Фильтр #[cfg]",
+      "role": "rustc (сборка на Linux)",
+      "kind": "chips",
+      "chips": ["win32", "posix", "main"]
+    },
+    {
+      "id": "bin",
+      "name": "Машинный код",
+      "role": "бинарник",
+      "kind": "state",
+      "defaultState": "ожидает AST"
+    }
+  ],
+  "links": [
+    { "id": "sa", "downLabel": "↓ разбор AST", "upLabel": "↑ отброс веток" },
+    { "id": "ab", "downLabel": "↓ проверка типов", "upLabel": "↑ чистый код" }
+  ],
+  "steps": [
+    {
+      "label": "Парсинг файла",
+      "explain": "Компилятор читает оба объявления <code>platform_init</code>, даже если <code>win32_api()</code> вообще не существует на Linux.",
+      "lines": { "0": "active", "1": "active", "2": "active", "3": "active" },
+      "nodes": {
+        "src": { "tone": "active", "state": "2 версии функции" },
+        "ast": { "tone": "active", "chips": { "0": "current", "1": "current", "2": "current" } },
+        "bin": { "state": "ожидает AST" }
+      },
+      "arrows": {
+        "sa": { "dir": "down", "tone": "active", "label": "↓ весь AST в rustc" }
+      }
+    },
+    {
+      "label": "Проверка #[cfg]",
+      "explain": "На Linux условие <code>target_os = \"windows\"</code> ложно. Ветка с <code>win32_api()</code> удаляется из AST ещё до проверки типов и имён.",
+      "lines": { "0": "drop", "1": "drop", "2": "ok", "3": "ok" },
+      "nodes": {
+        "src": { "state": "отфильтровано" },
+        "ast": { "tone": "active", "chips": { "0": "dropped", "1": "accepted", "2": "current" } },
+        "bin": { "state": "анализ типов" }
+      },
+      "arrows": {
+        "sa": { "dir": "up", "tone": "drop", "label": "↑ win32 отброшен" }
+      }
+    },
+    {
+      "label": "Проверка типов",
+      "explain": "Дальше компилятор видит только одну функцию <code>platform_init</code> с вызовом <code>posix_init()</code> — конфликта имён нет.",
+      "lines": { "2": "ok", "3": "ok", "4": "ok" },
+      "nodes": {
+        "src": { "tone": "ok", "state": "только POSIX-ветка" },
+        "ast": { "tone": "ok", "chips": { "0": "dropped", "1": "accepted", "2": "accepted" } },
+        "bin": { "tone": "active", "state": "typecheck + LLVM" }
+      },
+      "arrows": {
+        "ab": { "dir": "down", "tone": "ok", "label": "↓ только posix_init()" }
+      }
+    },
+    {
+      "label": "Готовый бинарник",
+      "explain": "В итоговом исполняемом файле нет ни единой лишней проверки <code>if</code> и ни байта Windows-кода.",
+      "lines": { "4": "ok" },
+      "nodes": {
+        "src": { "tone": "ok", "state": "чистая сборка" },
+        "ast": { "tone": "ok", "chips": { "0": "dropped", "1": "accepted", "2": "accepted" } },
+        "bin": { "tone": "ok", "state": "0 байт лишнего кода" }
+      },
+      "arrows": {
+        "ab": { "dir": "down", "tone": "ok", "label": "↓ оптимальный бинарник" }
+      }
+    }
+  ]
+}

@@ -12,7 +12,7 @@
 ### 🔹 [Rust](https://eagle2000.space/rust/llm.md)
 > Мой путь в изучении языка Rust: от первых экспериментов и базового синтаксиса до асинхронности Tokio и разработки на микроконтроллерах ESP32.
 
-- **Статей:** 53
+- **Статей:** 54
 - **Каталог раздела для LLM:** `https://eagle2000.space/rust/llm.md`
 
 ### 🔹 [О фотографии](https://eagle2000.space/photography/llm.md)
@@ -56,11 +56,12 @@
 
 ## 🚀 Последние публикации:
 
-- [Unsafe Rust и FFI: работа с сырыми указателями, Undefined Behavior и интеграция с C](https://eagle2000.space/rust/rust-unsafe-and-ffi/llm.md) (2026-12-09) — *rust*
+- [Атрибуты и условная компиляция в Rust на практике](https://eagle2000.space/rust/rust-attributes-and-cfg/llm.md) (2026-12-13) — *rust*
+- [Unsafe Rust и FFI: сырые указатели, UB и интеграция с C](https://eagle2000.space/rust/rust-unsafe-and-ffi/llm.md) (2026-12-09) — *rust*
 - [Грабли дня: два CryptoProvider в rustls и паника на ровном месте](https://eagle2000.space/rust/rustls-crypto-provider-conflict/llm.md) (2026-12-05) — *rust*
 - [Карта статей по Rust: от переменных и Ownership до Tokio и файлов](https://eagle2000.space/rust/rust-roadmap/llm.md) (2026-12-03) — *rust*
 - [Режимы открытия файлов, Builder и типы Path / PathBuf в Rust](https://eagle2000.space/rust/rust-files-tempfile-and-docs/llm.md) (2026-12-03) — *rust*
-- [Грабли дня: сервер ответил 202 Accepted... через 9 секунд, и клиент упал по таймауту](https://eagle2000.space/rust/http-202-async-email-timeout/llm.md) (2026-11-25) — *rust*
+- [Грабли дня: 202 Accepted через 9 секунд и таймаут клиента](https://eagle2000.space/rust/http-202-async-email-timeout/llm.md) (2026-11-25) — *rust*
 - [Ускоряем ускоряемое: SIMD и при чём тут GTA](https://eagle2000.space/rust/rust-simd-and-gta/llm.md) (2026-11-23) — *rust*
 - [Быстрый ввод-вывод в Rust: буферизация, тесты и ошибки](https://eagle2000.space/rust/rust-io-bufread-and-errors/llm.md) (2026-11-18) — *rust*
 - [Итераторы в Rust: ленивая обработка данных без лишних аллокаций](https://eagle2000.space/rust/rust-iterators-deep-dive/llm.md) (2026-11-13) — *rust*
@@ -80,5 +81,4 @@
 - [Управление памятью в Rust: RAII, Box<T> и Deref Coercion](https://eagle2000.space/rust/rust-raii-box-deref/llm.md) (2026-08-12) — *rust*
 - [ESP32 + Rust: Быстрый старт с нуля (помигаем светодиодом)](https://eagle2000.space/rust/esp32-rust-blink/llm.md) (2026-08-10) — *rust*
 - [Трейты в Rust: от первых шагов до понятного мономорфного кода](https://eagle2000.space/rust/rust-traits/llm.md) (2026-08-07) — *rust*
-- [Операторы let-else и пропагации ошибок в Rust](https://eagle2000.space/rust/rust-flow-control/llm.md) (2026-08-02) — *rust*
 
